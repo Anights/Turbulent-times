@@ -1,0 +1,42 @@
+{
+  "title": "丹方大全",
+  "subtitle": "丹药配方、材料获取与成品效果整理。",
+  "entries": [
+    {
+      "id": "pill-yangqi",
+      "title": "养气丹",
+      "materials": "灵芝 ×2、人参 ×1、清水 ×1",
+      "effect": "服用后立即恢复 200 内息，10 分钟内内功回复速度提升 10%。"
+    },
+    {
+      "id": "pill-huoluo",
+      "title": "活络丹",
+      "materials": "当归 ×2、川芎 ×1、白酒 ×1",
+      "effect": "解除僵直状态，并在 5 分钟内免受一次肢体类负面效果。"
+    },
+    {
+      "id": "pill-dahuan",
+      "title": "大还丹",
+      "materials": "雪莲 ×1、何首乌 ×2、蜂蜜 ×1",
+      "effect": "生命归零时自动复活并恢复 50% 生命（每场战斗限一次）。"
+    },
+    {
+      "id": "pill-qingxin",
+      "title": "清心丹",
+      "materials": "薄荷 ×3、莲子 ×1",
+      "effect": ""
+    },
+    {
+      "id": "pill-zhuanggu",
+      "title": "壮骨丹",
+      "materials": "杜仲 ×2、牛膝 ×1、黄酒 ×1",
+      "effect": "服用后 30 分钟内生命成长临时 +0.05（不可叠加）。"
+    },
+    {
+      "id": "pill-bigu",
+      "title": "避毒丹",
+      "materials": "雄黄 ×1、甘草 ×2、清水 ×1",
+      "effect": "服用后 20 分钟内免疫瘴气与蛇毒类伤害。"
+    }
+  ]
+}

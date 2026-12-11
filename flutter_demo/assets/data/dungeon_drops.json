@@ -1,0 +1,50 @@
+[
+  {
+    "id": "dungeon-huxiaolin",
+    "name": "虎啸林",
+    "bosses": [
+      {
+        "id": "boss-hxl-1",
+        "name": "林间虎王",
+        "drops": [
+          { "name": "虎啸刀法残页", "attribute": "刀法·残页", "method": "宝箱掉落" },
+          { "name": "兽皮护腕", "attribute": "装备·手腕", "method": "宝箱掉落" },
+          { "name": "虎骨膏", "attribute": "丹药·回复", "method": "飘字掉落" }
+        ]
+      },
+      {
+        "id": "boss-hxl-2",
+        "name": "黑风寨主",
+        "drops": [
+          { "name": "黑风令", "attribute": "任务道具", "method": "Boss掉落" },
+          { "name": "精铁剑胚", "attribute": "材料·锻造", "method": "Boss掉落" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dungeon-xuanwudao",
+    "name": "玄武岛",
+    "bosses": [
+      {
+        "id": "boss-xwd-1",
+        "name": "盗神 袁幽冥",
+        "drops": [
+          { "name": "A百胜刀法残页", "attribute": "宝箱掉落", "method": "宝箱掉落" },
+          { "name": "A残月刀", "attribute": "宝箱掉落", "method": "宝箱掉落" },
+          { "name": "盗神宝箱概率获得 S擒龙功", "attribute": "飘字掉落", "method": "飘字掉落" },
+          { "name": "八卦图解-贰", "attribute": "飘字掉落", "method": "飘字掉落" }
+        ]
+      },
+      {
+        "id": "boss-xwd-2",
+        "name": "漕帮帮主 魏鸿",
+        "drops": [
+          { "name": "漕运图谱", "attribute": "书法·残卷", "method": "宝箱掉落" },
+          { "name": "缴获的税银箱", "attribute": "货币·银两", "method": "Boss掉落" },
+          { "name": "玄武鳞片", "attribute": "材料·锻造", "method": "Boss掉落" }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "title": "菜谱大全",
+  "subtitle": "按线上原版整理的菜名与材料配方。",
+  "entries": [
+    {
+      "id": "recipe-shaoji",
+      "title": "烧鸡",
+      "materials": "鸡肉 ×1、酱油 ×1、辣椒 ×1、竹笋 ×1、蒜苗 ×1、荷叶 ×2",
+      "effect": "食用后恢复 30% 生命，并在 10 分钟内攻击提升 5%。"
+    },
+    {
+      "id": "recipe-chaoqingcai",
+      "title": "炒青菜",
+      "materials": "青菜 ×4",
+      "effect": ""
+    },
+    {
+      "id": "recipe-huigourou",
+      "title": "回锅肉",
+      "materials": "酱油 ×1、猪肉 ×2、蒜苗 ×2",
+      "effect": "食用后 10 分钟内暴击率提升 3%。"
+    },
+    {
+      "id": "recipe-lengchitu",
+      "title": "冷吃兔",
+      "materials": "酱油 ×2、辣椒 ×2、兔肉 ×4",
+      "effect": "食用后恢复 20% 内息，并解除轻微饥饿状态。"
+    },
+    {
+      "id": "recipe-jiangyouzhengdan",
+      "title": "酱油蒸蛋",
+      "materials": "酱油 ×2、鸡蛋 ×4",
+      "effect": ""
+    },
+    {
+      "id": "recipe-hongshaoliyu",
+      "title": "红烧鲤鱼",
+      "materials": "酱油 ×2、鲤鱼 ×3",
+      "effect": "食用后 10 分钟内防御提升 4%。"
+    },
+    {
+      "id": "recipe-jiyudoufutang",
+      "title": "鲫鱼豆腐汤",
+      "materials": "鲫鱼 ×2、豆腐 ×2",
+      "effect": ""
+    }
+  ]
+}

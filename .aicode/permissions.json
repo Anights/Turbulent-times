@@ -1,0 +1,12 @@
+{
+    "permissions": {
+        "allow": [
+            "writeFile",
+            "editFile",
+            "Bash(sed)",
+            "Bash(grep)",
+            "Bash(head)"
+        ],
+        "deny": []
+    }
+}
