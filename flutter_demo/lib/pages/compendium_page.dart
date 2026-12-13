@@ -19,7 +19,6 @@ class CompendiumPage extends StatefulWidget {
   static const _characterSorts = ['综合成长降序', '生命成长', '攻击成长'];
   static const _skillSorts = ['威力降序', '速度'];
   static const _characterProfessions = ['全部', '拳法', '剑法', '刀法', '棍法'];
-  static const _skillGrades = ['全部等级', '绝学', '上乘', '中阶', '下阶'];
 
   @override
   State<CompendiumPage> createState() => _CompendiumPageState();
@@ -208,8 +207,12 @@ class _CompendiumPageState extends State<CompendiumPage> {
                     : isDungeon
                         ? data.dungeonDrops.length
                         : data.crafts.length;
-    final slots = data.equipment.map((e) => e.slot).toSet().toList();
-    final professions = data.skills.map((s) => s.profession).toSet().toList();
+    final slots = data.filterOptions['装备']?.slots ?? const <String>[];
+    final professions = data.filterOptions['武学']?.professions ??
+        const <String>[];
+    final skillGrades = data.filterOptions['武学']?.grades ?? const <String>[];
+    final neigongGrades = data.filterOptions['内功']?.grades ??
+        const <String>[];
     final sorts =
         isCharacter ? CompendiumPage._characterSorts : CompendiumPage._skillSorts;
     return Scaffold(
@@ -249,7 +252,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
                   child: Text(
                     '分类',
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 13,
                       fontWeight: FontWeight.w700,
                       color: ink,
                     ),
@@ -267,7 +270,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
                     child: Text(
                       '职业',
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: ink,
                       ),
@@ -305,7 +308,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
                     child: Text(
                       '职业',
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: ink,
                       ),
@@ -333,7 +336,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
                     child: Text(
                       '等级',
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: ink,
                       ),
@@ -341,11 +344,8 @@ class _CompendiumPageState extends State<CompendiumPage> {
                   ),
                   Expanded(
                     child: _dropdown(
-                      value: CompendiumPage._skillGrades
-                              .contains(_gradeFilter)
-                          ? _gradeFilter
-                          : '全部等级',
-                      options: CompendiumPage._skillGrades,
+                      value: ['全部等级', ...skillGrades].contains(_gradeFilter) ? _gradeFilter : '全部等级',
+                      options: ['全部等级', ...skillGrades],
                       display: (v) => v,
                       onChanged: (v) => setState(() => _gradeFilter = v),
                     ),
@@ -362,7 +362,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
                     child: Text(
                       '等级',
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: ink,
                       ),
@@ -370,11 +370,8 @@ class _CompendiumPageState extends State<CompendiumPage> {
                   ),
                   Expanded(
                     child: _dropdown(
-                      value: CompendiumPage._skillGrades
-                              .contains(_gradeFilter)
-                          ? _gradeFilter
-                          : '全部等级',
-                      options: CompendiumPage._skillGrades,
+                      value: ['全部等级', ...neigongGrades].contains(_gradeFilter) ? _gradeFilter : '全部等级',
+                      options: ['全部等级', ...neigongGrades],
                       display: (v) => v,
                       onChanged: (v) => setState(() => _gradeFilter = v),
                     ),
@@ -391,7 +388,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
                     child: Text(
                       '部位',
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: ink,
                       ),
@@ -420,7 +417,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  const Text('排序：', style: TextStyle(fontSize: 12, color: sub)),
+                  const Text('排序：', style: TextStyle(fontSize: 13, color: sub)),
                   const SizedBox(width: 4),
                   Expanded(
                     child: Wrap(
@@ -484,7 +481,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
     required String Function(String) display,
     required ValueChanged<String> onChanged,
   }) {
-    return _AnimatedDropdown(
+    return AnimatedDropdown(
       value: value,
       options: options,
       display: display,
@@ -510,7 +507,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
       borderRadius: BorderRadius.circular(8),
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
         decoration: BoxDecoration(
           color: selected ? primary : Colors.transparent,
           borderRadius: BorderRadius.circular(8),
@@ -518,7 +515,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
         child: Text(
           label,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: 13,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
             color: selected ? Colors.white : ink,
           ),
@@ -686,7 +683,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
         const Text(
           '搜索',
           style: TextStyle(
-              fontSize: 12, fontWeight: FontWeight.w700, color: ink),
+              fontSize: 13, fontWeight: FontWeight.w700, color: ink),
         ),
         const SizedBox(height: 4),
         TextField(
@@ -699,7 +696,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
             fillColor: Colors.white,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 10,
-              vertical: 6,
+              vertical: 4,
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
@@ -1158,7 +1155,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
     return _expandableCard(
       id: 'neigong:${entry.id}',
       name: entry.name,
-      badge: entry.grade,
+      badge: entry.grade.isEmpty ? null : entry.grade,
       summary: entry.rows.firstOrNull?.$2 ?? '',
       rows: entry.rows,
     );
@@ -1168,7 +1165,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
     return _expandableCard(
       id: 'equipment:${entry.id}',
       name: entry.name,
-      badge: entry.slot,
+      badge: entry.grade.isEmpty ? null : entry.grade,
       summary: entry.rows.firstOrNull?.$2 ?? '',
       rows: entry.rows,
     );
@@ -1190,242 +1187,13 @@ class _CompendiumPageState extends State<CompendiumPage> {
       name: skill.name,
       badges: [
         (skill.profession, true),
-        (skill.grade == '绝学' ? '孤本' : skill.grade, skill.grade == '绝学'),
+        if (skill.loneBook) ('孤本', true),
       ],
-      summary: '威力 ${skill.power} · 速度 ${skill.speed} · ${skill.obtain}',
+      summary:
+          '${skill.grade.isEmpty ? '?' : skill.grade} · 威力 ${skill.power} · 速度 ${skill.speed} · ${skill.range}',
       onOpen: () => Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => SkillDetailPage(skill: skill),
-        ),
-      ),
-    );
-  }
-}
-
-class _AnimatedDropdown extends StatefulWidget {
-  const _AnimatedDropdown({
-    required this.value,
-    required this.options,
-    required this.display,
-    required this.onChanged,
-  });
-
-  final String value;
-  final List<String> options;
-  final String Function(String) display;
-  final ValueChanged<String> onChanged;
-
-  @override
-  State<_AnimatedDropdown> createState() => _AnimatedDropdownState();
-}
-
-class _AnimatedDropdownState extends State<_AnimatedDropdown> {
-  final LayerLink _link = LayerLink();
-  final GlobalKey _buttonKey = GlobalKey();
-  OverlayEntry? _entry;
-  bool _open = false;
-  double _buttonWidth = 0;
-
-  void _toggle() {
-    if (_open) {
-      _close();
-    } else {
-      _openMenu();
-    }
-  }
-
-  void _openMenu() {
-    final box =
-        _buttonKey.currentContext?.findRenderObject() as RenderBox?;
-    if (box == null) return;
-    _buttonWidth = box.size.width;
-    final overlay = Overlay.of(context);
-    _entry = OverlayEntry(
-      builder: (context) => Stack(
-        children: [
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: _close,
-            child: const SizedBox.expand(),
-          ),
-          CompositedTransformFollower(
-            link: _link,
-            targetAnchor: Alignment.bottomLeft,
-            followerAnchor: Alignment.topLeft,
-            offset: const Offset(0, 4),
-            child: _MenuPanel(
-              width: _buttonWidth,
-              options: widget.options,
-              value: widget.value,
-              display: widget.display,
-              onSelect: (v) {
-                _close();
-                widget.onChanged(v);
-              },
-            ),
-          ),
-        ],
-      ),
-    );
-    overlay.insert(_entry!);
-    setState(() => _open = true);
-  }
-
-  void _close() {
-    _entry?.remove();
-    _entry = null;
-    if (mounted) setState(() => _open = false);
-  }
-
-  @override
-  void dispose() {
-    _entry?.remove();
-    _entry = null;
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return CompositedTransformTarget(
-      link: _link,
-      child: OutlinedButton(
-        key: _buttonKey,
-        onPressed: _toggle,
-        style: OutlinedButton.styleFrom(
-          foregroundColor: ink,
-          backgroundColor: const Color(0xFFF9F1EA),
-          side: BorderSide(color: _open ? primary : cardBorder),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          minimumSize: const Size(0, 0),
-          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                widget.display(widget.value),
-                style: const TextStyle(fontSize: 13, color: ink),
-                overflow: TextOverflow.ellipsis,
-                maxLines: 1,
-              ),
-            ),
-            AnimatedRotation(
-              turns: _open ? 0.5 : 0,
-              duration: const Duration(milliseconds: 200),
-              child: const Icon(
-                Icons.keyboard_arrow_down,
-                color: primary,
-                size: 20,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _MenuPanel extends StatefulWidget {
-  const _MenuPanel({
-    required this.width,
-    required this.options,
-    required this.value,
-    required this.display,
-    required this.onSelect,
-  });
-
-  final double width;
-  final List<String> options;
-  final String value;
-  final String Function(String) display;
-  final ValueChanged<String> onSelect;
-
-  @override
-  State<_MenuPanel> createState() => _MenuPanelState();
-}
-
-class _MenuPanelState extends State<_MenuPanel>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 200),
-    reverseDuration: const Duration(milliseconds: 150),
-  );
-  late final Animation<double> _fade = CurvedAnimation(
-    parent: _controller,
-    curve: Curves.easeOut,
-    reverseCurve: Curves.easeIn,
-  );
-
-  @override
-  void initState() {
-    super.initState();
-    _controller.forward();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final menuWidth = widget.width.clamp(140.0, screenWidth - 24);
-    return FadeTransition(
-      opacity: _fade,
-      child: ScaleTransition(
-        scale: Tween<double>(begin: 0.96, end: 1.0).animate(_fade),
-        alignment: Alignment.topCenter,
-        child: Material(
-          color: const Color(0xFFF9F1EA),
-          elevation: 4,
-          shadowColor: Colors.black26,
-          borderRadius: BorderRadius.circular(10),
-          child: Container(
-            width: menuWidth,
-            decoration: BoxDecoration(
-              border: Border.all(color: cardBorder),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final (i, option) in widget.options.indexed) ...[
-                  if (i > 0)
-                    Container(height: 1, color: cardBorder),
-                  InkWell(
-                    onTap: () => widget.onSelect(option),
-                    child: Container(
-                      color: option == widget.value
-                          ? primary
-                          : Colors.transparent,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 12,
-                      ),
-                      child: Text(
-                        widget.display(option),
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: option == widget.value
-                              ? FontWeight.w700
-                              : FontWeight.w500,
-                          color:
-                              option == widget.value ? Colors.white : ink,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
         ),
       ),
     );

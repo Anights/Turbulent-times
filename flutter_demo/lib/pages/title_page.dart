@@ -3,12 +3,46 @@ import 'package:flutter/material.dart';
 import '../data/app_data.dart';
 import '../data/titles_store.dart';
 import '../ui/theme.dart';
+import '../ui/widgets.dart';
 
 class TitlePage extends StatefulWidget {
   const TitlePage({super.key});
 
   @override
   State<TitlePage> createState() => _TitlePageState();
+}
+
+class _BackArrow extends StatelessWidget {
+  const _BackArrow();
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      size: const Size(14, 24),
+      painter: _BackArrowPainter(),
+    );
+  }
+}
+
+class _BackArrowPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = primary
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.2
+      ..strokeCap = StrokeCap.butt;
+    final h = size.height;
+    final midY = h / 2;
+    final path = Path()
+      ..moveTo(size.width - 1, 4)
+      ..lineTo(1, midY)
+      ..lineTo(size.width - 1, h - 4);
+    canvas.drawPath(path, paint..strokeJoin = StrokeJoin.miter);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class _TitlePageState extends State<TitlePage> {
@@ -37,8 +71,7 @@ class _TitlePageState extends State<TitlePage> {
       return true;
     }).toList();
     final unlockedCount = titles.where((t) => statusOf(t.id)).length;
-    final progress =
-        titles.isEmpty ? 0.0 : unlockedCount / titles.length;
+    final progress = titles.isEmpty ? 0.0 : unlockedCount / titles.length;
 
     return Scaffold(
       body: SafeArea(
@@ -50,12 +83,18 @@ class _TitlePageState extends State<TitlePage> {
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
                 children: [
                   Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
+                      GestureDetector(
+                        onTap: () => Navigator.of(context).maybePop(),
+                        child: const Padding(
+                          padding: EdgeInsets.only(right: 8),
+                          child: _BackArrow(),
+                        ),
+                      ),
                       const Text(
                         '称号橱窗',
                         style: TextStyle(
-                          fontSize: 30,
+                          fontSize: 22,
                           fontWeight: FontWeight.w800,
                           color: ink,
                         ),
@@ -66,11 +105,6 @@ class _TitlePageState extends State<TitlePage> {
                         style: const TextStyle(fontSize: 14, color: sub),
                       ),
                     ],
-                  ),
-                  const SizedBox(height: 24),
-                  const Align(
-                    alignment: Alignment.centerLeft,
-                    child: BackButton(color: primary),
                   ),
                   const SizedBox(height: 8),
                   ClipRRect(
@@ -108,14 +142,14 @@ class _TitlePageState extends State<TitlePage> {
                       fillColor: Colors.white,
                       contentPadding: const EdgeInsets.symmetric(
                         horizontal: 14,
-                        vertical: 14,
+                        vertical: 12,
                       ),
                       enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(8),
                         borderSide: const BorderSide(color: cardBorder),
                       ),
                       focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(8),
                         borderSide: const BorderSide(color: primary),
                       ),
                     ),
@@ -124,28 +158,24 @@ class _TitlePageState extends State<TitlePage> {
                   Row(
                     children: [
                       Expanded(
-                        child: _dropdown(
-                          label: _category == '全部分类'
-                              ? '全部分类'
-                              : '$_category · '
-                                  '${titles.where((t) => t.category == _category).where((t) => statusOf(t.id)).length}'
-                                  '/${titles.where((t) => t.category == _category).length}',
+                        child: AnimatedDropdown(
                           value: _category,
                           options: ['全部分类', ...categories],
+                          display: (v) => v,
                           onChanged: (value) =>
                               setState(() => _category = value),
                         ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: _dropdown(
-                          label: _status,
+                        child: AnimatedDropdown(
                           value: _status,
                           options: const [
                             '全部状态',
                             '已收集',
                             '未收集',
                           ],
+                          display: (v) => v,
                           onChanged: (value) => setState(() => _status = value),
                         ),
                       ),
@@ -165,7 +195,7 @@ class _TitlePageState extends State<TitlePage> {
                     margin: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   for (final (i, title) in filtered.indexed) ...[
-                    if (i > 0) const SizedBox(height: 4),
+                    if (i > 0) const SizedBox(height: 2),
                     _titleRow(title, statusOf(title.id)),
                     if (i < filtered.length - 1)
                       Container(height: 1, color: cardBorder),
@@ -189,43 +219,6 @@ class _TitlePageState extends State<TitlePage> {
     );
   }
 
-  Widget _dropdown({
-    required String label,
-    required String value,
-    required List<String> options,
-    required ValueChanged<String> onChanged,
-  }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF9F1EA),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: cardBorder),
-      ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<String>(
-          value: value,
-          isExpanded: true,
-          icon: const Icon(Icons.keyboard_arrow_down, color: primary),
-          items: [
-            for (final option in options)
-              DropdownMenuItem(
-                value: option,
-                child: Text(
-                  option,
-                  style: const TextStyle(fontSize: 15, color: ink),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-          ],
-          onChanged: (v) {
-            if (v != null) onChanged(v);
-          },
-        ),
-      ),
-    );
-  }
-
   Widget _titleRow(TitleEntry title, bool unlocked) {
     return Row(
       children: [
@@ -234,8 +227,7 @@ class _TitlePageState extends State<TitlePage> {
           height: 44,
           child: Checkbox(
             value: unlocked,
-            onChanged: (_) =>
-                TitlesScope.of(context).toggle(title.id),
+            onChanged: (_) => TitlesScope.of(context).toggle(title.id),
             activeColor: primary,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(6),
@@ -245,7 +237,7 @@ class _TitlePageState extends State<TitlePage> {
         const SizedBox(width: 6),
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
+            padding: const EdgeInsets.symmetric(vertical: 8),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -254,7 +246,7 @@ class _TitlePageState extends State<TitlePage> {
                     Text(
                       title.name,
                       style: TextStyle(
-                        fontSize: 17,
+                        fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: unlocked ? ink : sub,
                       ),
@@ -269,7 +261,7 @@ class _TitlePageState extends State<TitlePage> {
                     ],
                   ],
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 3),
                 Text(
                   '${title.category} · ${title.desc}',
                   style: const TextStyle(fontSize: 13, color: sub),

@@ -165,7 +165,7 @@ class SkillDetailPage extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            '${skill.profession} · ${skill.grade} · 威力 ${skill.power} · 速度 ${skill.speed}',
+            '${skill.profession} · ${skill.grade.isEmpty ? '?' : skill.grade} · 威力 ${skill.power} · 速度 ${skill.speed} · ${skill.range}',
             style: const TextStyle(fontSize: 14, color: sub),
           ),
           const SizedBox(height: 20),
@@ -267,7 +267,7 @@ class EquipmentDetailPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          Text(entry.slot, style: const TextStyle(fontSize: 14, color: sub)),
+          Text(entry.grade.isEmpty ? '?' : entry.grade, style: const TextStyle(fontSize: 14, color: sub)),
           const SizedBox(height: 20),
           for (final (i, (label, value)) in entry.rows.indexed) ...[
             if (value.isEmpty) const SizedBox.shrink() else ...[

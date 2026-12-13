@@ -104,9 +104,11 @@ class SkillEntry {
     required this.id,
     required this.name,
     required this.profession,
-    required this.grade,
+    this.grade = '',
+    this.loneBook = false,
     required this.power,
     required this.speed,
+    this.range = '',
     required this.effect,
     required this.obtain,
   });
@@ -115,8 +117,10 @@ class SkillEntry {
   final String name;
   final String profession;
   final String grade;
+  final bool loneBook;
   final int power;
   final int speed;
+  final String range;
   final String effect;
   final String obtain;
 
@@ -124,9 +128,11 @@ class SkillEntry {
         id: json['id'] as String,
         name: json['name'] as String,
         profession: json['profession'] as String,
-        grade: json['grade'] as String? ?? '中阶',
+        grade: json['grade'] as String? ?? '',
+        loneBook: json['loneBook'] as bool? ?? false,
         power: json['power'] as int? ?? 0,
         speed: json['speed'] as int? ?? 0,
+        range: json['range'] as String? ?? '',
         effect: json['effect'] as String,
         obtain: json['obtain'] as String,
       );
@@ -350,12 +356,14 @@ class EquipmentEntry {
     required this.id,
     required this.name,
     required this.slot,
+    this.grade = '',
     required this.rows,
   });
 
   final String id;
   final String name;
   final String slot;
+  final String grade;
   final List<(String, String)> rows;
 
   factory EquipmentEntry.fromJson(Map<String, dynamic> json) =>
@@ -363,12 +371,32 @@ class EquipmentEntry {
         id: json['id'] as String,
         name: json['name'] as String,
         slot: json['slot'] as String? ?? '其他',
+        grade: json['grade'] as String? ?? '',
         rows: (json['rows'] as List<dynamic>? ?? const <dynamic>[])
             .map((r) => (
                   r['label'] as String,
                   r['value'] as String? ?? '',
                 ))
             .toList(),
+      );
+}
+
+class FilterOptions {
+  const FilterOptions({
+    this.professions = const [],
+    this.grades = const [],
+    this.slots = const [],
+  });
+
+  final List<String> professions;
+  final List<String> grades;
+  final List<String> slots;
+
+  factory FilterOptions.fromJson(Map<String, dynamic> json) => FilterOptions(
+        professions: (json['professions'] as List<dynamic>? ?? const [])
+            .cast<String>(),
+        grades: (json['grades'] as List<dynamic>? ?? const []).cast<String>(),
+        slots: (json['slots'] as List<dynamic>? ?? const []).cast<String>(),
       );
 }
 
@@ -472,7 +500,11 @@ class AppData {
     required this.equipment,
     required this.crafts,
     required this.dungeonDrops,
+    required this.mapAreas,
+    required this.resourceTypes,
+    required this.mapEntries,
     required this.dataErrors,
+    this.filterOptions = const {},
   });
 
   final SiteMeta meta;
@@ -489,9 +521,15 @@ class AppData {
   final List<EquipmentEntry> equipment;
   final List<CraftEntry> crafts;
   final List<DungeonDropEntry> dungeonDrops;
+  final List<MapArea> mapAreas;
+  final List<ResourceType> resourceTypes;
+  final List<MapEntry> mapEntries;
 
   /// 每个解析失败的文件一条「文件名：原因」，为空表示全部正常。
   final List<String> dataErrors;
+
+  /// 各分类的筛选选项，来源 assets/data/filters.json，与图鉴数据对比筛选。
+  final Map<String, FilterOptions> filterOptions;
 
   static Future<dynamic> _decode(String asset) async {
     final raw = await rootBundle.loadString('assets/data/$asset');
@@ -615,6 +653,38 @@ class AppData {
       () => _decodeList('dungeon_drops.json', DungeonDropEntry.fromJson),
       const [],
     );
+    final mapAreas = await _loadOr<List<MapArea>>(
+      errors,
+      'maps.json',
+      () => _decodeList('maps.json', MapArea.fromJson),
+      const [],
+    );
+    final resourceTypes = await _loadOr<List<ResourceType>>(
+      errors,
+      'resource_types.json',
+      () => _decodeList('resource_types.json', ResourceType.fromJson),
+      const [],
+    );
+    final mapEntries = await _loadOr<List<MapEntry>>(
+      errors,
+      'map_entries.json',
+      () => _decodeList('map_entries.json', MapEntry.fromJson),
+      const [],
+    );
+
+    final filterOptions = <String, FilterOptions>{};
+    await _loadOr<void>(
+      errors,
+      'filters.json',
+      () async {
+        final decoded = await _decode('filters.json') as Map<String, dynamic>;
+        decoded.forEach((key, value) {
+          filterOptions[key] =
+              FilterOptions.fromJson(value as Map<String, dynamic>);
+        });
+      },
+      null,
+    );
 
     return AppData(
       meta: meta,
@@ -631,7 +701,84 @@ class AppData {
       equipment: equipment,
       crafts: crafts,
       dungeonDrops: dungeonDrops,
+      mapAreas: mapAreas,
+      resourceTypes: resourceTypes,
+      mapEntries: mapEntries,
       dataErrors: errors,
+      filterOptions: filterOptions,
+    );
+  }
+}
+
+class MapArea {
+  const MapArea({required this.id, required this.name});
+
+  final String id;
+  final String name;
+
+  factory MapArea.fromJson(Map<String, dynamic> json) => MapArea(
+        id: json['id'] as String,
+        name: json['name'] as String,
+      );
+}
+
+class ResourceType {
+  const ResourceType({required this.id, required this.name});
+
+  final String id;
+  final String name;
+
+  factory ResourceType.fromJson(Map<String, dynamic> json) => ResourceType(
+        id: json['id'] as String,
+        name: json['name'] as String,
+      );
+}
+
+class MapEntry {
+  const MapEntry({
+    required this.id,
+    required this.name,
+    required this.map,
+    required this.type,
+    required this.desc,
+    required this.location,
+    this.materials = '',
+    this.effects = const <String>[],
+  });
+
+  final String id;
+  final String name;
+  final String map;
+  final String type;
+  final String desc;
+  final String location;
+  final String materials;
+  final List<String> effects;
+
+  factory MapEntry.fromJson(Map<String, dynamic> json) {
+    final desc = json['desc'] as String? ?? '';
+    final location = json['location'] as String? ?? '';
+    final parsedEffects = (json['effects'] as List<dynamic>? ?? const <dynamic>[])
+        .cast<String>()
+        .toList();
+    // 兼容旧数据：无 effects 时用 desc（再空则用 location）补一条介绍。
+    final effectiveEffects = <String>[];
+    if (parsedEffects.isNotEmpty) {
+      effectiveEffects.addAll(parsedEffects);
+    } else if (desc.isNotEmpty) {
+      effectiveEffects.add(desc);
+    } else if (location.isNotEmpty) {
+      effectiveEffects.add(location);
+    }
+    return MapEntry(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      map: json['map'] as String,
+      type: json['type'] as String,
+      desc: desc,
+      location: location,
+      materials: json['materials'] as String? ?? '',
+      effects: effectiveEffects,
     );
   }
 }

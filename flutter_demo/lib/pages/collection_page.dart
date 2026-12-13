@@ -1,0 +1,388 @@
+import 'package:flutter/material.dart';
+
+import '../data/app_data.dart';
+import '../data/collection_store.dart';
+import '../ui/theme.dart';
+import '../ui/widgets.dart';
+
+class CollectionPage extends StatefulWidget {
+  const CollectionPage({super.key});
+
+  @override
+  State<CollectionPage> createState() => _CollectionPageState();
+}
+
+class _BackArrow extends StatelessWidget {
+  const _BackArrow();
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      size: const Size(14, 24),
+      painter: _BackArrowPainter(),
+    );
+  }
+}
+
+class _BackArrowPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = primary
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.2
+      ..strokeCap = StrokeCap.butt;
+    final h = size.height;
+    final midY = h / 2;
+    final path = Path()
+      ..moveTo(size.width - 1, 4)
+      ..lineTo(1, midY)
+      ..lineTo(size.width - 1, h - 4);
+    canvas.drawPath(path, paint..strokeJoin = StrokeJoin.miter);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _Item {
+  const _Item({
+    required this.id,
+    required this.name,
+    required this.subtitle,
+    required this.badgeLabel,
+    required this.badgeValue,
+    this.grade = '',
+  });
+
+  final String id;
+  final String name;
+  final String subtitle;
+  final String badgeLabel;
+  final String badgeValue;
+  final String grade;
+}
+
+class _CollectionPageState extends State<CollectionPage> {
+  String _query = '';
+  String _category = '武学'; // 默认武学
+  String _subFilter = '全部';
+  String _gradeFilter = '全部品级';
+  String _status = '全部状态';
+
+  List<String> _subOptions(List<_Item> items, String allLabel) {
+    final vals = items.map((e) => e.badgeValue).toSet().toList();
+    vals.sort();
+    return [allLabel, ...vals];
+  }
+
+  List<_Item> _itemsForCategory(AppData data) {
+    switch (_category) {
+      case '武学':
+        return data.skills
+            .map(
+              (s) => _Item(
+                id: 'skill:${s.id}',
+                name: s.name,
+                subtitle: '${s.profession} · ${s.grade.isEmpty ? '?' : s.grade} · ${s.range}',
+                badgeLabel: s.profession,
+                badgeValue: s.profession,
+                grade: s.grade.isEmpty ? '?' : s.grade,
+              ),
+            )
+            .toList();
+      case '内功':
+        return data.neigong
+            .map(
+              (n) => _Item(
+                id: 'neigong:${n.id}',
+                name: n.name,
+                subtitle: '内功 · ${n.grade}',
+                badgeLabel: n.grade,
+                badgeValue: n.grade,
+              ),
+            )
+            .toList();
+      default:
+        return data.equipment
+            .map(
+              (e) => _Item(
+                id: 'equipment:${e.id}',
+                name: e.name,
+                subtitle: '${e.slot} · ${e.grade.isEmpty ? '?' : e.grade}',
+                badgeLabel: e.slot,
+                badgeValue: e.slot,
+              ),
+            )
+            .toList();
+    }
+  }
+
+  String get _subAllLabel {
+    switch (_category) {
+      case '武学':
+        return '全部流派';
+      case '内功':
+        return '全部品级';
+      default:
+        return '全部部位';
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final data = AppDataScope.of(context);
+    final store = CollectionScope.of(context);
+
+    bool collectedOf(String id) => store.isCollected(id);
+
+    // 当前大类全部 items
+    final allItems = _itemsForCategory(data);
+    final options = _subOptions(allItems, _subAllLabel);
+    final query = _query.trim();
+
+    // 若当前 _subFilter 不在 options 中（含切大类后），回退为全部
+    final effectiveSub = options.contains(_subFilter) ? _subFilter : _subAllLabel;
+
+    // 武学专用品级选项
+    final gradeOptions = _category == '武学'
+        ? ['全部品级', ...data.skills.map((s) => s.grade.isEmpty ? '?' : s.grade).toSet().toList()..sort()]
+        : <String>[];
+
+    final filtered = allItems.where((it) {
+      if (effectiveSub != _subAllLabel && it.badgeValue != effectiveSub) return false;
+      if (_category == '武学' && _gradeFilter != '全部品级' && it.grade != _gradeFilter) return false;
+      if (_status == '已收集' && !collectedOf(it.id)) return false;
+      if (_status == '未收集' && collectedOf(it.id)) return false;
+      if (query.isNotEmpty && !it.name.contains(query) && !it.subtitle.contains(query)) return false;
+      return true;
+    }).toList();
+
+    // 全部三类的总进度
+    final allSkills = data.skills.map((s) => 'skill:${s.id}');
+    final allNeigong = data.neigong.map((n) => 'neigong:${n.id}');
+    final allEquipment = data.equipment.map((e) => 'equipment:${e.id}');
+    final totalAll = data.skills.length + data.neigong.length + data.equipment.length;
+    final collectedAll = [
+      ...allSkills,
+      ...allNeigong,
+      ...allEquipment,
+    ].where((id) => store.isCollected(id)).length;
+    final progress = totalAll == 0 ? 0.0 : collectedAll / totalAll;
+
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+                children: [
+                  Row(
+                    children: [
+                      GestureDetector(
+                        onTap: () => Navigator.of(context).maybePop(),
+                        child: const Padding(
+                          padding: EdgeInsets.only(right: 8),
+                          child: _BackArrow(),
+                        ),
+                      ),
+                      const Text(
+                        '收集记录',
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                          color: ink,
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        '$collectedAll / $totalAll 已收集',
+                        style: const TextStyle(fontSize: 14, color: sub),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: Stack(
+                      children: [
+                        LinearProgressIndicator(
+                          value: progress,
+                          minHeight: 10,
+                          backgroundColor: chipBg,
+                          valueColor: const AlwaysStoppedAnimation<Color>(primary),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      '${(progress * 100).toStringAsFixed(1)}%',
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: primary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  TextField(
+                    onChanged: (value) => setState(() => _query = value),
+                    decoration: InputDecoration(
+                      hintText: '搜索名称、流派、部位',
+                      filled: true,
+                      fillColor: Colors.white,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: const BorderSide(color: cardBorder),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: const BorderSide(color: primary),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: AnimatedDropdown(
+                          value: _category,
+                          options: const ['武学', '内功', '装备'],
+                          display: (v) => v,
+                          onChanged: (value) => setState(() {
+                            _category = value;
+                            _subFilter = '全部';
+                            _gradeFilter = '全部品级';
+                          }),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: AnimatedDropdown(
+                          value: effectiveSub,
+                          options: options,
+                          display: (v) => v,
+                          onChanged: (value) => setState(() => _subFilter = value),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: AnimatedDropdown(
+                          value: _status,
+                          options: const ['全部状态', '已收集', '未收集'],
+                          display: (v) => v,
+                          onChanged: (value) => setState(() => _status = value),
+                        ),
+                      ),
+                      if (_category == '武学') ...[
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: AnimatedDropdown(
+                            value: _gradeFilter,
+                            options: gradeOptions,
+                            display: (v) => v,
+                            onChanged: (value) =>
+                                setState(() => _gradeFilter = value),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      '${filtered.length} 项 · 勾选左侧方框标记为已收集',
+                      style: const TextStyle(fontSize: 13, color: sub),
+                    ),
+                  ),
+                  Container(
+                    height: 1,
+                    color: cardBorder,
+                    margin: const EdgeInsets.symmetric(vertical: 12),
+                  ),
+                  for (final (i, item) in filtered.indexed) ...[
+                    if (i > 0) const SizedBox(height: 2),
+                    _collectionRow(item, collectedOf(item.id)),
+                    if (i < filtered.length - 1) Container(height: 1, color: cardBorder),
+                  ],
+                  if (filtered.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 40),
+                      child: Center(
+                        child: Text(
+                          '没有匹配的条目',
+                          style: TextStyle(fontSize: 14, color: sub),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _collectionRow(_Item item, bool collected) {
+    return Row(
+      children: [
+        SizedBox(
+          width: 44,
+          height: 44,
+          child: Checkbox(
+            value: collected,
+            onChanged: (_) => CollectionScope.of(context).toggle(item.id),
+            activeColor: primary,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(6),
+            ),
+          ),
+        ),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      item.name,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: collected ? ink : sub,
+                      ),
+                    ),
+                    if (collected) ...[
+                      const SizedBox(width: 8),
+                      const Icon(Icons.check_circle, size: 16, color: primary),
+                    ],
+                  ],
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  item.subtitle,
+                  style: const TextStyle(fontSize: 13, color: sub),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

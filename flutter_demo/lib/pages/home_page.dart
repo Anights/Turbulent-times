@@ -7,6 +7,7 @@ import 'data_error_page.dart';
 import 'favorites_page.dart';
 import 'guide_pages.dart';
 import 'title_page.dart';
+import 'collection_page.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 
@@ -75,6 +76,11 @@ class _HomePageState extends State<HomePage> {
         MaterialPageRoute<void>(builder: (_) => const TitlePage()));
   }
 
+  void _openCollection() {
+    Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const CollectionPage()));
+  }
+
   @override
   Widget build(BuildContext context) {
     final data = AppDataScope.of(context);
@@ -127,6 +133,14 @@ class _HomePageState extends State<HomePage> {
         '称号橱窗',
         '${data.titles.where((t) => TitlesScope.of(context).isUnlocked(t.id)).length} / ${data.titles.length} 已收集',
         _openAchievements,
+      ),
+      (
+        Icons.library_books_outlined,
+        const Color(0xFFE8EEF6),
+        const Color(0xFF4A6FA5),
+        '收集记录',
+        '武学、内功与装备收集进度',
+        _openCollection,
       ),
     ];
 

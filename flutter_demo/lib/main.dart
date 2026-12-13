@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import 'data/app_data.dart';
 import 'data/favorites.dart';
 import 'data/titles_store.dart';
+import 'data/collection_store.dart';
 import 'pages/compendium_page.dart';
+
 import 'pages/data_error_page.dart';
 import 'pages/guide_directory_page.dart';
 import 'pages/home_page.dart';
-import 'pages/stub_page.dart';
+import 'pages/map_page.dart';
 import 'ui/theme.dart';
 
 void main() {
@@ -36,7 +38,7 @@ class RootLoader extends StatefulWidget {
 }
 
 class _RootLoaderState extends State<RootLoader> {
-  late final Future<(AppData, FavoritesStore, TitlesStore)> _future;
+  late final Future<(AppData, FavoritesStore, TitlesStore, CollectionStore)> _future;
 
   @override
   void initState() {
@@ -44,16 +46,17 @@ class _RootLoaderState extends State<RootLoader> {
     _future = _load();
   }
 
-  Future<(AppData, FavoritesStore, TitlesStore)> _load() async {
+  Future<(AppData, FavoritesStore, TitlesStore, CollectionStore)> _load() async {
     final data = await AppData.load();
     final favorites = await FavoritesStore.load();
     final titles = await TitlesStore.load();
-    return (data, favorites, titles);
+    final collection = await CollectionStore.load();
+    return (data, favorites, titles, collection);
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<(AppData, FavoritesStore, TitlesStore)>(
+    return FutureBuilder<(AppData, FavoritesStore, TitlesStore, CollectionStore)>(
       future: _future,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
@@ -66,7 +69,7 @@ class _RootLoaderState extends State<RootLoader> {
             body: Center(child: CircularProgressIndicator()),
           );
         }
-        final (data, favorites, titles) = snapshot.data!;
+        final (data, favorites, titles, collection) = snapshot.data!;
         return MaterialApp(
           title: '浊世江湖·手册',
           debugShowCheckedModeBanner: false,
@@ -75,7 +78,13 @@ class _RootLoaderState extends State<RootLoader> {
             data: data,
             child: FavoritesScope(
               store: favorites,
-              child: TitlesScope(store: titles, child: child!),
+              child: TitlesScope(
+                store: titles,
+                child: CollectionScope(
+                  store: collection,
+                  child: child!,
+                ),
+              ),
             ),
           ),
           home: const RootShell(),
@@ -98,7 +107,7 @@ class _RootShellState extends State<RootShell> {
 
   void _openCompendium(String category) {
     setState(() {
-      _index = 3;
+      _index = 2;
       _compendiumCategory = category;
     });
   }
@@ -109,20 +118,25 @@ class _RootShellState extends State<RootShell> {
       selectedIcon: Icon(Icons.home),
       label: '主页',
     ),
-    NavigationDestination(
-      icon: Icon(Icons.calculate_outlined),
-      selectedIcon: Icon(Icons.calculate),
-      label: '计算',
-    ),
-    NavigationDestination(
-      icon: Icon(Icons.group_outlined),
-      selectedIcon: Icon(Icons.group),
-      label: '配队',
-    ),
+    // NavigationDestination(
+    //   icon: Icon(Icons.calculate_outlined),
+    //   selectedIcon: Icon(Icons.calculate),
+    //   label: '计算',
+    // ),
+    // NavigationDestination(
+    //   icon: Icon(Icons.group_outlined),
+    //   selectedIcon: Icon(Icons.group),
+    //   label: '配队',
+    // ),
     NavigationDestination(
       icon: Icon(Icons.menu_book_outlined),
       selectedIcon: Icon(Icons.menu_book),
       label: '图鉴',
+    ),
+    NavigationDestination(
+      icon: Icon(Icons.map_outlined),
+      selectedIcon: Icon(Icons.map),
+      label: '地图',
     ),
     NavigationDestination(
       icon: Icon(Icons.article_outlined),
@@ -143,12 +157,13 @@ class _RootShellState extends State<RootShell> {
         index: _index,
         children: [
           HomePage(onOpenCompendium: _openCompendium),
-          const StubPage(label: '计算'),
-          const StubPage(label: '配队'),
+          // const StubPage(label: '计算'),
+          // const StubPage(label: '配队'),
           CompendiumPage(
             key: ValueKey(_compendiumCategory),
             initialCategory: _compendiumCategory,
           ),
+          const MapPage(),
           const GuideDirectoryPage(),
         ],
       ),

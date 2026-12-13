@@ -5,7 +5,8 @@
             "editFile",
             "Bash(sed)",
             "Bash(grep)",
-            "Bash(head)"
+            "Bash(head)",
+            "terminal"
         ],
         "deny": []
     }

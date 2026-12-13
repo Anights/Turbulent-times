@@ -18,6 +18,8 @@ class FavoritesStore extends ChangeNotifier {
 
   bool contains(String id) => _ids.contains(id);
 
+  bool isCollected(String id) => contains(id);
+
   void toggle(String id) {
     if (!_ids.remove(id)) _ids.add(id);
     _persist();

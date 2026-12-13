@@ -1,0 +1,361 @@
+import 'package:flutter/material.dart';
+
+import '../data/app_data.dart';
+import '../ui/theme.dart';
+import '../ui/widgets.dart';
+
+class MapPage extends StatefulWidget {
+  const MapPage({super.key});
+
+  @override
+  State<MapPage> createState() => _MapPageState();
+}
+
+class _MapPageState extends State<MapPage> {
+  String _query = '';
+  String _mapFilter = '全部地图';
+  String _typeFilter = '全部类型';
+
+  @override
+  Widget build(BuildContext context) {
+    final data = AppDataScope.of(context);
+    final mapAreas = data.mapAreas;
+    final resourceTypes = data.resourceTypes;
+    final query = _query.trim();
+
+    final effectiveMap =
+        mapAreas.any((a) => a.name == _mapFilter) ? _mapFilter : '全部地图';
+    final effectiveType =
+        resourceTypes.any((t) => t.name == _typeFilter)
+            ? _typeFilter
+            : '全部类型';
+
+    final filtered = data.mapEntries.where((e) {
+      if (effectiveMap != '全部地图' && e.map != effectiveMap) return false;
+      if (effectiveType != '全部类型' && e.type != effectiveType) return false;
+      if (query.isNotEmpty &&
+          !e.name.contains(query) &&
+          !e.desc.contains(query) &&
+          !e.location.contains(query)) {
+        return false;
+      }
+      return true;
+    }).toList();
+
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+                children: [
+                  Row(
+                    children: [
+                      GestureDetector(
+                        onTap: () => Navigator.of(context).maybePop(),
+                        child: const Padding(
+                          padding: EdgeInsets.only(right: 8),
+                          child: _BackArrow(),
+                        ),
+                      ),
+                      const Text(
+                        '地图',
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                          color: ink,
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        '${filtered.length} / ${data.mapEntries.length} 条',
+                        style: const TextStyle(fontSize: 14, color: sub),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  TextField(
+                    onChanged: (value) => setState(() => _query = value),
+                    decoration: InputDecoration(
+                      hintText: '搜索名称、获取途径',
+                      filled: true,
+                      fillColor: Colors.white,
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 12,
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: const BorderSide(color: cardBorder),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: const BorderSide(color: primary),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: AnimatedDropdown(
+                          value: effectiveMap,
+                          options: mapAreas.map((a) => a.name).toList(),
+                          display: (v) => v,
+                          onChanged: (value) =>
+                              setState(() => _mapFilter = value),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: AnimatedDropdown(
+                          value: effectiveType,
+                          options:
+                              resourceTypes.map((t) => t.name).toList(),
+                          display: (v) => v,
+                          onChanged: (value) =>
+                              setState(() => _typeFilter = value),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      '${filtered.length} 项',
+                      style: const TextStyle(fontSize: 13, color: sub),
+                    ),
+                  ),
+                  Container(
+                    height: 1,
+                    color: cardBorder,
+                    margin: const EdgeInsets.symmetric(vertical: 12),
+                  ),
+                  if (filtered.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 40),
+                      child: Center(
+                        child: Text(
+                          '没有匹配的条目',
+                          style: TextStyle(fontSize: 14, color: sub),
+                        ),
+                      ),
+                    )
+                  else
+                    ListView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: filtered.length,
+                      itemBuilder: (context, index) {
+                        final entry = filtered[index];
+                        return Column(
+                          children: [
+                            if (index > 0) const SizedBox(height: 2),
+                            _MapEntryCard(entry: entry),
+                            if (index < filtered.length - 1)
+                              Container(height: 1, color: cardBorder),
+                          ],
+                        );
+                      },
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 地图条目卡片：点击标题原地展开/折叠，不进入详情页，不显示收藏按钮。
+/// 介绍（effects）支持一条或多条，按内容自适应高度。
+class _MapEntryCard extends StatefulWidget {
+  const _MapEntryCard({required this.entry});
+
+  final MapEntry entry;
+
+  @override
+  State<_MapEntryCard> createState() => _MapEntryCardState();
+}
+
+class _MapEntryCardState extends State<_MapEntryCard> {
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () => setState(() => _expanded = !_expanded),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    widget.entry.name,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      color: ink,
+                    ),
+                  ),
+                ),
+                AnimatedRotation(
+                  turns: _expanded ? 0.5 : 0,
+                  duration: const Duration(milliseconds: 200),
+                  child: const Icon(
+                    Icons.keyboard_arrow_up,
+                    size: 20,
+                    color: sub,
+                  ),
+                ),
+              ],
+            ),
+            if (widget.entry.materials.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Text(
+                widget.entry.materials,
+                style: const TextStyle(fontSize: 13, color: sub),
+              ),
+            ],
+            const SizedBox(height: 10),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeInOut,
+              child: _expanded
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(height: 1, color: cardBorder),
+                        const SizedBox(height: 10),
+                        const Text(
+                          '效果',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: achievementGold,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        ...widget.entry.effects.map(
+                          (e) => Padding(
+                            padding: const EdgeInsets.only(bottom: 6),
+                            child: Text(
+                              e,
+                              style: const TextStyle(
+                                fontSize: 15,
+                                height: 1.7,
+                                color: ink,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                  : const SizedBox.shrink(),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 保留供“收藏”页地图条目跳转使用；地图本身不展示收藏按钮，故此处无操作项。
+class MapDetailPage extends StatelessWidget {
+  const MapDetailPage({super.key, required this.entry});
+
+  final MapEntry entry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(entry.name),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          Text(
+            entry.name,
+            style: const TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.w800,
+              color: ink,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '${entry.map} · ${entry.type}',
+            style: const TextStyle(fontSize: 14, color: sub),
+          ),
+          const SizedBox(height: 20),
+          const Text(
+            '位置',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            entry.location.isEmpty ? '未记录' : entry.location,
+            style: const TextStyle(fontSize: 15, height: 1.7, color: ink),
+          ),
+          const SizedBox(height: 20),
+          const Text(
+            '描述',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            entry.desc.isEmpty ? '暂无描述' : entry.desc,
+            style: const TextStyle(fontSize: 15, height: 1.7, color: ink),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BackArrow extends StatelessWidget {
+  const _BackArrow();
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      size: const Size(14, 24),
+      painter: _BackArrowPainter(),
+    );
+  }
+}
+
+class _BackArrowPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = primary
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.2
+      ..strokeCap = StrokeCap.butt;
+    final h = size.height;
+    final midY = h / 2;
+    final path = Path()
+      ..moveTo(size.width - 1, 4)
+      ..lineTo(1, midY)
+      ..lineTo(size.width - 1, h - 4);
+    canvas.drawPath(path, paint..strokeJoin = StrokeJoin.miter);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}

@@ -1,0 +1,6 @@
+[
+  { "id": "all", "name": "全部地图" },
+  { "id": "jianghu", "name": "江湖地图" },
+  { "id": "hideout", "name": "隐藏据点" },
+  { "id": "secret", "name": "秘境副本" }
+]

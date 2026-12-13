@@ -3,88 +3,104 @@
     "id": "skill-taiji",
     "name": "太极剑意",
     "profession": "剑法",
-    "grade": "绝学",
+    "loneBook": true,
     "type": "主动",
     "power": 260,
     "speed": 65,
+    "range": "邻1",
     "effect": "剑气成圆，对前方敌人造成三段伤害，最后一击附带 1 秒眩晕。",
-    "obtain": "武当观星台悟剑（隐藏奇遇）"
+    "obtain": "武当观星台悟剑（隐藏奇遇）",
+    "grade": "S"
   },
   {
     "id": "skill-pojun",
     "name": "破军刀法",
     "profession": "刀法",
-    "grade": "上乘",
+    "loneBook": false,
     "type": "主动",
     "power": 235,
     "speed": 60,
+    "range": "邻1",
     "effect": "挥出两道交叉刀气，对血量低于 30% 的目标伤害提高 40%。",
-    "obtain": "雁门关守将好感度 5 级"
+    "obtain": "雁门关守将好感度 5 级",
+    "grade": "A"
   },
   {
     "id": "skill-liuyun",
     "name": "流云剑法",
     "profession": "剑法",
-    "grade": "上乘",
+    "loneBook": false,
     "type": "主动",
     "power": 220,
     "speed": 70,
+    "range": "邻1",
     "effect": "连续突刺四次，每次命中提升 5% 速度，最多叠加三层。",
-    "obtain": "主线第七章通关奖励"
+    "obtain": "主线第七章通关奖励",
+    "grade": "A"
   },
   {
     "id": "skill-fumo",
     "name": "伏魔棍法",
     "profession": "棍法",
-    "grade": "上乘",
+    "loneBook": false,
     "type": "主动",
     "power": 215,
     "speed": 55,
+    "range": "周围",
     "effect": "横扫周围敌人并击退，命中三人以上时自身获得护盾。",
-    "obtain": "少林藏经阁二层兑换"
+    "obtain": "少林藏经阁二层兑换",
+    "grade": "A"
   },
   {
     "id": "skill-jizhong",
     "name": "金钟罩",
     "profession": "拳法",
-    "grade": "绝学",
+    "loneBook": false,
     "type": "被动",
     "power": 150,
     "speed": 40,
+    "range": "自身",
     "effect": "受到致命伤害时保留 1 点生命并进入 3 秒无敌（每场战斗一次）。",
-    "obtain": "达摩洞面壁七日（隐藏奇遇）"
+    "obtain": "达摩洞面壁七日（隐藏奇遇）",
+    "grade": "S"
   },
   {
     "id": "skill-jifeng",
     "name": "疾风连斩",
     "profession": "刀法",
-    "grade": "中阶",
+    "loneBook": false,
     "type": "主动",
     "power": 190,
     "speed": 80,
+    "range": "邻1",
     "effect": "快速斩击五次，暴击时立即刷新下一次出手。",
-    "obtain": "黑风寨匪首掉落"
+    "obtain": "黑风寨匪首掉落",
+    "grade": "B"
   },
   {
     "id": "skill-fuhu",
     "name": "伏虎拳",
     "profession": "拳法",
-    "grade": "中阶",
+    "loneBook": false,
     "type": "主动",
     "power": 180,
     "speed": 75,
+    "range": "邻1",
     "effect": "重拳出击，对护盾类敌人额外造成 50% 伤害。",
-    "obtain": "拳法宗师切磋获胜"
+    "obtain": "拳法宗师切磋获胜",
+    "grade": "B"
   },
   {
     "id": "skill-hengsao",
     "name": "横扫千军",
     "profession": "棍法",
-    "grade": "中阶",
+    "loneBook": false,
     "type": "终结技",
     "power": 175,
     "speed": 70,
+    "range": "周围",
     "effect": "大范围横扫，击中人数越多威力越高，每增加一人提高 15%。",
-    "obtain": "帮会商店兑换"
+    "obtain": "帮会商店兑换",
+    "grade": "B"
   }
 ]

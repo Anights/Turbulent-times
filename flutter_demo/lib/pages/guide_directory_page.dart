@@ -90,8 +90,8 @@ class GuideDirectoryPage extends StatelessWidget {
           child: Row(
             children: [
               Container(
-                width: 40,
-                height: 40,
+                width: 50,
+                height: 50,
                 decoration: BoxDecoration(
                   color: entry.bg,
                   borderRadius: BorderRadius.circular(10),
@@ -140,8 +140,8 @@ class GuideDirectoryPage extends StatelessWidget {
           child: Row(
             children: [
               Container(
-                width: 40,
-                height: 40,
+                width: 50,
+                height: 50,
                 decoration: BoxDecoration(
                   color: entry.bg,
                   borderRadius: BorderRadius.circular(10),
@@ -189,8 +189,8 @@ class GuideDirectoryPage extends StatelessWidget {
           child: Row(
             children: [
               Container(
-                width: 40,
-                height: 40,
+                width: 50,
+                height: 50,
                 decoration: BoxDecoration(
                   color: entry.bg,
                   borderRadius: BorderRadius.circular(10),
@@ -236,8 +236,8 @@ class GuideDirectoryPage extends StatelessWidget {
           child: Row(
             children: [
               Container(
-                width: 40,
-                height: 40,
+                width: 50,
+                height: 50,
                 decoration: BoxDecoration(
                   color: entry.bg,
                   borderRadius: BorderRadius.circular(10),

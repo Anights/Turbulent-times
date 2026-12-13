@@ -12,7 +12,10 @@ bool _matches(SearchEntry entry, String query) {
 }
 
 class OriginalSearchPage extends StatefulWidget {
-  const OriginalSearchPage({super.key});
+  const OriginalSearchPage({super.key, this.initialQuery});
+
+  /// 收藏页点击“任务”类条目时，预填该任务的主标题，并让其排在检索首位。
+  final String? initialQuery;
 
   @override
   State<OriginalSearchPage> createState() => _OriginalSearchPageState();
@@ -20,6 +23,20 @@ class OriginalSearchPage extends StatefulWidget {
 
 class _OriginalSearchPageState extends State<OriginalSearchPage> {
   String _query = '';
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _query = widget.initialQuery ?? '';
+    _controller = TextEditingController(text: _query);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -101,6 +118,7 @@ class _OriginalSearchPageState extends State<OriginalSearchPage> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
               child: TextField(
+                controller: _controller,
                 onChanged: (value) => setState(() => _query = value),
                 decoration: InputDecoration(
                   hintText: '搜索原版攻略任务、NPC 或地点',
@@ -190,7 +208,11 @@ class _OriginalSearchPageState extends State<OriginalSearchPage> {
               if (i > 0) const SizedBox(height: 8),
               Text(
                 line,
-                style: const TextStyle(fontSize: 14, height: 1.7, color: ink),
+                style: const TextStyle(
+                  fontSize: 14,
+                  height: 1.7,
+                  color: ink,
+                ),
               ),
             ],
           ],

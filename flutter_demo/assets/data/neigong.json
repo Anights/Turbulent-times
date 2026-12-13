@@ -2,7 +2,7 @@
   {
     "id": "ng-test-1",
     "name": "测试内功·一行",
-    "grade": "绝学",
+    "grade": "S",
     "rows": [
       {
         "label": "内功效果",
@@ -13,7 +13,7 @@
   {
     "id": "ng-test-2",
     "name": "测试内功·两行",
-    "grade": "上乘",
+    "grade": "A",
     "rows": [
       {
         "label": "内功效果",
@@ -28,7 +28,7 @@
   {
     "id": "ng-test-3",
     "name": "测试内功·三行",
-    "grade": "中阶",
+    "grade": "C",
     "rows": [
       {
         "label": "内功效果",
@@ -47,7 +47,7 @@
   {
     "id": "ng-test-4",
     "name": "测试内功·四行",
-    "grade": "下阶",
+    "grade": "?",
     "rows": [
       {
         "label": "内功效果",

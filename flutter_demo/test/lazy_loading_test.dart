@@ -61,6 +61,9 @@ void main() {
       equipment: data.equipment,
       crafts: data.crafts,
       dungeonDrops: data.dungeonDrops,
+      mapAreas: data.mapAreas,
+      resourceTypes: data.resourceTypes,
+      mapEntries: data.mapEntries,
       dataErrors: data.dataErrors,
     );
 

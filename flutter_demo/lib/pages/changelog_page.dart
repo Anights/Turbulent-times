@@ -106,31 +106,29 @@ class _ChangelogPageState extends State<ChangelogPage> {
                       style: TextStyle(fontSize: 15, color: ink),
                     ),
                     const Spacer(),
-                    DropdownButtonHideUnderline(
-                      child: DropdownButton<String>(
-                        value: versions.contains(_version) || _version == '全部版本'
+                    // 固定宽度：AnimatedDropdown 内部含 Expanded，无界宽度下布局报错。
+                    SizedBox(
+                      width: 140,
+                      child: AnimatedDropdown(
+                        value: versions.contains(_version) ||
+                                _version == '全部版本'
                             ? _version
                             : '全部版本',
-                        icon: const Icon(
-                          Icons.keyboard_arrow_down,
-                          color: primary,
+                        options: ['全部版本', ...versions],
+                        display: (v) => v,
+                        onChanged: (value) =>
+                            setState(() => _version = value),
+                        // 收起态保持原原生下拉（透明底、无可见边框、15 号字）；仅展开菜单用图二的米色面板风格。
+                        buttonBackgroundColor: Colors.transparent,
+                        buttonBorderColor: Colors.transparent,
+                        buttonFontSize: 15,
+                        buttonIconSize: 24,
+                        menuRadius: 18,
+                        menuItemFontSize: 17,
+                        menuItemPadding: const EdgeInsets.symmetric(
+                          horizontal: 24,
+                          vertical: 20,
                         ),
-                        items: [
-                          for (final version in ['全部版本', ...versions])
-                            DropdownMenuItem(
-                              value: version,
-                              child: Text(
-                                version,
-                                style: const TextStyle(
-                                  fontSize: 15,
-                                  color: ink,
-                                ),
-                              ),
-                            ),
-                        ],
-                        onChanged: (value) {
-                          if (value != null) setState(() => _version = value);
-                        },
                       ),
                     ),
                   ],

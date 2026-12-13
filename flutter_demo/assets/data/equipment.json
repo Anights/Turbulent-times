@@ -12,7 +12,8 @@
         "label": "获取",
         "value": "龙泉铁匠铺锻造（需玄铁 ×3）"
       }
-    ]
+    ],
+    "grade": "S"
   },
   {
     "id": "eq-hanshuang",
@@ -27,7 +28,8 @@
         "label": "获取",
         "value": "北境雪山宝箱"
       }
-    ]
+    ],
+    "grade": "A"
   },
   {
     "id": "eq-xuanyue",
@@ -42,7 +44,8 @@
         "label": "获取",
         "value": "金陵裁缝铺定制"
       }
-    ]
+    ],
+    "grade": "B"
   },
   {
     "id": "eq-zhuiyun",
@@ -57,7 +60,8 @@
         "label": "获取",
         "value": "轻功挑战赛优胜奖励"
       }
-    ]
+    ],
+    "grade": "B"
   },
   {
     "id": "eq-pingluan",
@@ -72,7 +76,8 @@
         "label": "获取",
         "value": "平乱战役功勋兑换"
       }
-    ]
+    ],
+    "grade": "A"
   },
   {
     "id": "eq-xiuou",
@@ -87,6 +92,7 @@
         "label": "获取",
         "value": "苏绣坊任务奖励"
       }
-    ]
+    ],
+    "grade": "D"
   }
 ]

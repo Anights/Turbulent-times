@@ -1,0 +1,8 @@
+[
+  { "id": "all", "name": "全部类型" },
+  { "id": "herb", "name": "药材" },
+  { "id": "ore", "name": "矿石" },
+  { "id": "chest", "name": "宝箱" },
+  { "id": "npc", "name": "NPC" },
+  { "id": "quest", "name": "任务点" }
+]
