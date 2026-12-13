@@ -150,15 +150,7 @@ class _MapPageState extends State<MapPage> {
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: filtered.length,
                       itemBuilder: (context, index) {
-                        final entry = filtered[index];
-                        return Column(
-                          children: [
-                            if (index > 0) const SizedBox(height: 2),
-                            _MapEntryCard(entry: entry),
-                            if (index < filtered.length - 1)
-                              Container(height: 1, color: cardBorder),
-                          ],
-                        );
+                        return _MapEntryCard(entry: filtered[index]);
                       },
                     ),
                 ],
@@ -187,78 +179,87 @@ class _MapEntryCardState extends State<_MapEntryCard> {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () => setState(() => _expanded = !_expanded),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: cardBorder),
+        ),
+        clipBehavior: Clip.antiAlias,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    widget.entry.name,
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w800,
-                      color: ink,
-                    ),
-                  ),
-                ),
-                AnimatedRotation(
-                  turns: _expanded ? 0.5 : 0,
-                  duration: const Duration(milliseconds: 200),
-                  child: const Icon(
-                    Icons.keyboard_arrow_up,
-                    size: 20,
-                    color: sub,
-                  ),
-                ),
-              ],
-            ),
-            if (widget.entry.materials.isNotEmpty) ...[
-              const SizedBox(height: 6),
-              Text(
-                widget.entry.materials,
-                style: const TextStyle(fontSize: 13, color: sub),
-              ),
-            ],
-            const SizedBox(height: 10),
-            AnimatedSize(
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.easeInOut,
-              child: _expanded
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+            InkWell(
+              onTap: () => setState(() => _expanded = !_expanded),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
                       children: [
-                        Container(height: 1, color: cardBorder),
-                        const SizedBox(height: 10),
-                        const Text(
-                          '效果',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: achievementGold,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        ...widget.entry.effects.map(
-                          (e) => Padding(
-                            padding: const EdgeInsets.only(bottom: 6),
-                            child: Text(
-                              e,
-                              style: const TextStyle(
-                                fontSize: 15,
-                                height: 1.7,
-                                color: ink,
-                              ),
+                        Expanded(
+                          child: Text(
+                            widget.entry.name,
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                              color: ink,
                             ),
                           ),
                         ),
+                        AnimatedRotation(
+                          turns: _expanded ? 0.5 : 0,
+                          duration: const Duration(milliseconds: 200),
+                          child: const Icon(
+                            Icons.keyboard_arrow_down,
+                            size: 20,
+                            color: sub,
+                          ),
+                        ),
                       ],
+                    ),
+                    if (widget.entry.materials.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        widget.entry.materials,
+                        style: const TextStyle(fontSize: 13, color: sub),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeInOut,
+              alignment: Alignment.topCenter,
+              child: _expanded
+                  ? Container(
+                      padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+                      alignment: Alignment.centerLeft,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ...widget.entry.effects.map(
+                            (e) => Padding(
+                              padding: const EdgeInsets.only(bottom: 6),
+                              child: Text(
+                                e,
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  height: 1.7,
+                                  color: ink,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     )
-                  : const SizedBox.shrink(),
+                  : const SizedBox(width: double.infinity),
             ),
           ],
         ),
