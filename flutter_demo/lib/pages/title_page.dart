@@ -76,143 +76,160 @@ class _TitlePageState extends State<TitlePage> {
     return Scaffold(
       body: SafeArea(
         bottom: false,
-        child: Column(
-          children: [
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-                children: [
-                  Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () => Navigator.of(context).maybePop(),
-                        child: const Padding(
-                          padding: EdgeInsets.only(right: 8),
-                          child: _BackArrow(),
-                        ),
-                      ),
-                      const Text(
-                        '称号橱窗',
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w800,
-                          color: ink,
-                        ),
-                      ),
-                      const Spacer(),
-                      Text(
-                        '$unlockedCount / ${titles.length} 已收集',
-                        style: const TextStyle(fontSize: 14, color: sub),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(6),
-                    child: Stack(
+        child: CustomScrollView(
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+              sliver: SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
                       children: [
-                        LinearProgressIndicator(
-                          value: progress,
-                          minHeight: 10,
-                          backgroundColor: chipBg,
-                          valueColor:
-                              const AlwaysStoppedAnimation<Color>(primary),
+                        GestureDetector(
+                          onTap: () => Navigator.of(context).maybePop(),
+                          child: const Padding(
+                            padding: EdgeInsets.only(right: 8),
+                            child: _BackArrow(),
+                          ),
+                        ),
+                        const Text(
+                          '称号橱窗',
+                          style: TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w800,
+                            color: ink,
+                          ),
+                        ),
+                        const Spacer(),
+                        Text(
+                          '$unlockedCount / ${titles.length} 已收集',
+                          style: const TextStyle(fontSize: 14, color: sub),
                         ),
                       ],
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: Text(
-                      '${(progress * 100).toStringAsFixed(1)}%',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: primary,
+                    const SizedBox(height: 8),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(6),
+                      child: Stack(
+                        children: [
+                          LinearProgressIndicator(
+                            value: progress,
+                            minHeight: 10,
+                            backgroundColor: chipBg,
+                            valueColor:
+                                const AlwaysStoppedAnimation<Color>(primary),
+                          ),
+                        ],
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 14),
-                  TextField(
-                    onChanged: (value) => setState(() => _query = value),
-                    decoration: InputDecoration(
-                      hintText: '搜索名称、获取途径',
-                      filled: true,
-                      fillColor: Colors.white,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 12,
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                        borderSide: const BorderSide(color: cardBorder),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                        borderSide: const BorderSide(color: primary),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: AnimatedDropdown(
-                          value: _category,
-                          options: ['全部分类', ...categories],
-                          display: (v) => v,
-                          onChanged: (value) =>
-                              setState(() => _category = value),
+                    const SizedBox(height: 6),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: Text(
+                        '${(progress * 100).toStringAsFixed(1)}%',
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: primary,
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: AnimatedDropdown(
-                          value: _status,
-                          options: const [
-                            '全部状态',
-                            '已收集',
-                            '未收集',
-                          ],
-                          display: (v) => v,
-                          onChanged: (value) => setState(() => _status = value),
+                    ),
+                    const SizedBox(height: 14),
+                    TextField(
+                      onChanged: (value) => setState(() => _query = value),
+                      decoration: InputDecoration(
+                        hintText: '搜索名称、获取途径',
+                        filled: true,
+                        fillColor: Colors.white,
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 12,
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: const BorderSide(color: cardBorder),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: const BorderSide(color: primary),
                         ),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      '${filtered.length} 项 · 勾选左侧方框标记为已收集',
-                      style: const TextStyle(fontSize: 13, color: sub),
                     ),
-                  ),
-                  Container(
-                    height: 1,
-                    color: cardBorder,
-                    margin: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                  for (final (i, title) in filtered.indexed) ...[
-                    if (i > 0) const SizedBox(height: 2),
-                    _titleRow(title, statusOf(title.id)),
-                    if (i < filtered.length - 1)
-                      Container(height: 1, color: cardBorder),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: AnimatedDropdown(
+                            value: _category,
+                            options: ['全部分类', ...categories],
+                            display: (v) => v,
+                            onChanged: (value) =>
+                                setState(() => _category = value),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: AnimatedDropdown(
+                            value: _status,
+                            options: const [
+                              '全部状态',
+                              '已收集',
+                              '未收集',
+                            ],
+                            display: (v) => v,
+                            onChanged: (value) =>
+                                setState(() => _status = value),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        '${filtered.length} 项 · 勾选左侧方框标记为已收集',
+                        style: const TextStyle(fontSize: 13, color: sub),
+                      ),
+                    ),
+                    Container(
+                      height: 1,
+                      color: cardBorder,
+                      margin: const EdgeInsets.symmetric(vertical: 12),
+                    ),
                   ],
-                  if (filtered.isEmpty)
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 40),
-                      child: Center(
-                        child: Text(
-                          '没有匹配的称号',
-                          style: TextStyle(fontSize: 14, color: sub),
-                        ),
-                      ),
-                    ),
-                ],
+                ),
               ),
             ),
+            if (filtered.isEmpty)
+              const SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 40),
+                  child: Center(
+                    child: Text(
+                      '没有匹配的称号',
+                      style: TextStyle(fontSize: 14, color: sub),
+                    ),
+                  ),
+                ),
+              )
+            else
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                sliver: SliverList.builder(
+                  itemCount: filtered.length,
+                  itemBuilder: (context, i) {
+                    return Column(
+                      children: [
+                        if (i > 0) const SizedBox(height: 2),
+                        _titleRow(filtered[i], statusOf(filtered[i].id)),
+                        if (i < filtered.length - 1)
+                          Container(height: 1, color: cardBorder),
+                      ],
+                    );
+                  },
+                ),
+              ),
           ],
         ),
       ),

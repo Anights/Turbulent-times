@@ -160,14 +160,17 @@ class _OriginalSearchPageState extends State<OriginalSearchPage> {
                         style: const TextStyle(fontSize: 14, color: sub),
                       ),
                     )
-                  : ListView(
+                  : ListView.builder(
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                      children: [
-                        for (final (i, entry) in results.indexed) ...[
-                          if (i > 0) const SizedBox(height: 12),
-                          _entryCard(entry),
-                        ],
-                      ],
+                      itemCount: results.length,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: EdgeInsets.only(
+                            bottom: index == results.length - 1 ? 0 : 12,
+                          ),
+                          child: _entryCard(results[index]),
+                        );
+                      },
                     ),
             ),
           ],

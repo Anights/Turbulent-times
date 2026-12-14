@@ -38,9 +38,14 @@ class _FormulaPageState extends State<FormulaPage> {
     return Scaffold(
       body: SafeArea(
         bottom: false,
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-          children: [
+        child: CustomScrollView(
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
+              sliver: SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
             Align(
               alignment: Alignment.centerLeft,
               child: BackButton(color: primary),
@@ -92,18 +97,32 @@ class _FormulaPageState extends State<FormulaPage> {
               color: cardBorder,
               margin: const EdgeInsets.symmetric(vertical: 14),
             ),
+                  ],
+                ),
+              ),
+            ),
             if (entries.isEmpty)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 40),
-                child: Center(
-                  child: Text(
-                    '数据文件尚无条目',
-                    style: TextStyle(fontSize: 14, color: sub),
+              const SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 40),
+                  child: Center(
+                    child: Text(
+                      '数据文件尚无条目',
+                      style: TextStyle(fontSize: 14, color: sub),
+                    ),
                   ),
                 ),
               )
             else
-              for (final entry in entries) _entryCard(entry),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                sliver: SliverList.builder(
+                  itemCount: entries.length,
+                  itemBuilder: (context, index) {
+                    return _entryCard(entries[index]);
+                  },
+                ),
+              ),
           ],
         ),
       ),

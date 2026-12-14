@@ -33,6 +33,7 @@ const _entries = <_DirectoryEntry>[
       'changelog'),
   _DirectoryEntry(Icons.sync_outlined, Color(0xFFF7E3DC), Color(0xFFA03A2E),
       'enlightenment-exchange'),
+  if (false)
   _DirectoryEntry(Icons.calculate_outlined, Color(0xFFE7EDF5),
       Color(0xFF3D5C8C), 'stat-calc'),
 ];

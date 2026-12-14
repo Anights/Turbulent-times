@@ -174,28 +174,24 @@ class _CompendiumPageState extends State<CompendiumPage> {
   @override
   Widget build(BuildContext context) {
     final data = AppDataScope.of(context);
-    final characters = _filteredCharacters(data);
-    final skills = _filteredSkills(data);
-    final neigong = _filteredNeigong(data);
-    final equipment = _filteredEquipment(data);
-    final crafts = _filteredCrafts(data);
-    final dungeonDrops = _filteredDungeonDrops(data);
     final isCharacter = _category == '角色';
     final isSkill = _category == '武学';
     final isNeigong = _category == '内功';
     final isEquipment = _category == '装备';
     final isDungeon = _category == '副本掉落';
-    final shown = isCharacter
-        ? characters.length
+    // 只计算当前分类的过滤结果，避免每次 setState 都处理全部六类数据。
+    final List<Object> shownList = isCharacter
+        ? _filteredCharacters(data)
         : isSkill
-            ? skills.length
+            ? _filteredSkills(data)
             : isNeigong
-                ? neigong.length
+                ? _filteredNeigong(data)
                 : isEquipment
-                    ? equipment.length
+                    ? _filteredEquipment(data)
                     : isDungeon
-                        ? dungeonDrops.length
-                        : crafts.length;
+                        ? _filteredDungeonDrops(data)
+                        : _filteredCrafts(data);
+    final shown = shownList.length;
     final total = isCharacter
         ? data.characters.length
         : isSkill
@@ -460,12 +456,13 @@ class _CompendiumPageState extends State<CompendiumPage> {
                       ),
                     );
                   }
-                  if (isCharacter) return _characterCard(characters[index]);
-                  if (isSkill) return _skillCard(skills[index]);
-                  if (isNeigong) return _neigongCard(neigong[index]);
-                  if (isEquipment) return _equipmentCard(equipment[index]);
-                  if (isDungeon) return _dungeonCard(dungeonDrops[index]);
-                  return _craftCard(crafts[index]);
+                  final item = shownList[index];
+                  if (isCharacter) return _characterCard(item as CharacterInfo);
+                  if (isSkill) return _skillCard(item as SkillEntry);
+                  if (isNeigong) return _neigongCard(item as NeigongEntry);
+                  if (isEquipment) return _equipmentCard(item as EquipmentEntry);
+                  if (isDungeon) return _dungeonCard(item as DungeonDropEntry);
+                  return _craftCard(item as CraftEntry);
                 },
               ),
             ),

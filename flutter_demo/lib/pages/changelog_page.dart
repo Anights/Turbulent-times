@@ -127,7 +127,7 @@ class _ChangelogPageState extends State<ChangelogPage> {
                         menuItemFontSize: 17,
                         menuItemPadding: const EdgeInsets.symmetric(
                           horizontal: 24,
-                          vertical: 20,
+                          vertical: 12,
                         ),
                       ),
                     ),

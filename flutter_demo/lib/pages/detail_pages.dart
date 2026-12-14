@@ -145,48 +145,266 @@ class SkillDetailPage extends StatelessWidget {
 
   final SkillEntry skill;
 
+  static const _cardBg = Color(0xFFF7F4EE);
+
   @override
   Widget build(BuildContext context) {
+    final effectItems = skill.effect.isEmpty
+        ? <String>[]
+        : skill.effect.split(';').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
     return Scaffold(
       appBar: AppBar(
-        title: Text(skill.name),
+        title: const Text('武学资料'),
+        centerTitle: true,
         actions: [FavoriteButton(id: 'skill:${skill.id}')],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          Text(
-            skill.name,
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w800,
-              color: ink,
+          // 名称与标签卡片
+          Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: cardBorder),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                  child: Text(
+                    skill.name,
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w800,
+                      color: ink,
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  child: Row(
+                    children: [
+                      _pill(skill.profession),
+                      const SizedBox(width: 8),
+                      _pill(skill.grade.isEmpty ? '?' : skill.grade),
+                    ],
+                  ),
+                ),
+                Container(height: 1, color: cardBorder),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+                  child: Row(
+                    children: [
+                      const Text(
+                        '【获取途径】',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: primary,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          skill.obtain.isEmpty ? '暂未记录' : skill.obtain,
+                          style: const TextStyle(fontSize: 14, color: ink),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
+          // 基础数值卡片
+          Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: cardBorder),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                  child: Text(
+                    '武学基础数值',
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                      color: primary,
+                    ),
+                  ),
+                ),
+                Container(height: 1, color: cardBorder),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                  child: Table(
+                    border: TableBorder(
+                      horizontalInside: BorderSide(color: cardBorder, width: 1),
+                      verticalInside: BorderSide(color: cardBorder, width: 1),
+                    ),
+                    children: [
+                      TableRow(
+                        children: [
+                          _statCellBox(_statLabels[0], _statValues[0], true),
+                          _statCellBox(_statLabels[1], _statValues[1], false),
+                          _statCellBox(_statLabels[2], _statValues[2], false),
+                        ],
+                      ),
+                      TableRow(
+                        children: [
+                          _statCellBox(_statLabels[3], _statValues[3], false),
+                          _statCellBox(_statLabels[4], _statValues[4], false),
+                          _statCellBox(_statLabels[5], _statValues[5], false),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          // 特殊效果卡片（浅灰背景）
+          Container(
+            decoration: BoxDecoration(
+              color: _cardBg,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: cardBorder),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+                  child: Text(
+                    '特殊效果',
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                      color: primary,
+                    ),
+                  ),
+                ),
+                Container(height: 1, color: cardBorder),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final (i, e) in effectItems.indexed) ...[
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: 4,
+                                height: 4,
+                                margin: const EdgeInsets.only(top: 8, right: 8),
+                                decoration: BoxDecoration(
+                                  color: primary,
+                                  borderRadius: BorderRadius.circular(2),
+                                ),
+                              ),
+                              Expanded(
+                                child: Text(
+                                  e,
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                    height: 1.5,
+                                    color: ink,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (i < effectItems.length - 1)
+                          Container(height: 1, color: cardBorder),
+                      ],
+                      if (effectItems.isEmpty)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          child: Text(
+                            '暂无特殊效果',
+                            style: const TextStyle(fontSize: 15, color: sub),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _pill(String text) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: primary,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        text,
+        style: const TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w700,
+          color: Colors.white,
+        ),
+      ),
+    );
+  }
+
+  static const _statLabels = <String>['威力', '速度', '范围', '破防属性', '暴击率', '暴击倍率'];
+
+  List<String> get _statValues => <String>[
+        skill.power.toString(),
+        skill.speed.toString(),
+        skill.range,
+        skill.defenseBreak.isEmpty ? '-' : skill.defenseBreak,
+        skill.critRate.isEmpty ? '-' : skill.critRate,
+        skill.critDamage.isEmpty ? '-' : skill.critDamage,
+      ];
+
+  Widget _statCellBox(String label, String value, bool highlight) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
           Text(
-            '${skill.profession} · ${skill.grade.isEmpty ? '?' : skill.grade} · 威力 ${skill.power} · 速度 ${skill.speed} · ${skill.range}',
-            style: const TextStyle(fontSize: 14, color: sub),
+            label,
+            style: const TextStyle(fontSize: 13, color: sub),
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
-          const SizedBox(height: 20),
-          const Text(
-            '效果',
-            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           Text(
-            skill.effect,
-            style: const TextStyle(fontSize: 15, height: 1.7, color: ink),
-          ),
-          const SizedBox(height: 20),
-          const Text(
-            '获取途径',
-            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            skill.obtain,
-            style: const TextStyle(fontSize: 15, height: 1.7, color: ink),
+            value,
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
+              color: highlight ? primary : ink,
+            ),
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
         ],
       ),

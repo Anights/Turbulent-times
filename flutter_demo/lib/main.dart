@@ -107,7 +107,7 @@ class _RootShellState extends State<RootShell> {
 
   void _openCompendium(String category) {
     setState(() {
-      _index = 2;
+      _index = 1;
       _compendiumCategory = category;
     });
   }

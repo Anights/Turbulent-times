@@ -111,6 +111,9 @@ class SkillEntry {
     this.range = '',
     required this.effect,
     required this.obtain,
+    this.defenseBreak = '',
+    this.critRate = '',
+    this.critDamage = '',
   });
 
   final String id;
@@ -123,6 +126,12 @@ class SkillEntry {
   final String range;
   final String effect;
   final String obtain;
+  /// 破防属性（如「破招」）
+  final String defenseBreak;
+  /// 暴击率（如「10%」）
+  final String critRate;
+  /// 暴击倍率（如「3」）
+  final String critDamage;
 
   factory SkillEntry.fromJson(Map<String, dynamic> json) => SkillEntry(
         id: json['id'] as String,
@@ -135,6 +144,9 @@ class SkillEntry {
         range: json['range'] as String? ?? '',
         effect: json['effect'] as String,
         obtain: json['obtain'] as String,
+        defenseBreak: json['defenseBreak'] as String? ?? '',
+        critRate: json['critRate'] as String? ?? '',
+        critDamage: json['critDamage'] as String? ?? '',
       );
 }
 

@@ -45,117 +45,123 @@ class _MapPageState extends State<MapPage> {
     return Scaffold(
       body: SafeArea(
         bottom: false,
-        child: Column(
-          children: [
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-                children: [
-                  Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () => Navigator.of(context).maybePop(),
-                        child: const Padding(
-                          padding: EdgeInsets.only(right: 8),
-                          child: _BackArrow(),
+        child: CustomScrollView(
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+              sliver: SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        GestureDetector(
+                          onTap: () => Navigator.of(context).maybePop(),
+                          child: const Padding(
+                            padding: EdgeInsets.only(right: 8),
+                            child: _BackArrow(),
+                          ),
                         ),
-                      ),
-                      const Text(
-                        '地图',
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w800,
-                          color: ink,
+                        const Text(
+                          '地图',
+                          style: TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w800,
+                            color: ink,
+                          ),
                         ),
-                      ),
-                      const Spacer(),
-                      Text(
-                        '${filtered.length} / ${data.mapEntries.length} 条',
-                        style: const TextStyle(fontSize: 14, color: sub),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 14),
-                  TextField(
-                    onChanged: (value) => setState(() => _query = value),
-                    decoration: InputDecoration(
-                      hintText: '搜索名称、获取途径',
-                      filled: true,
-                      fillColor: Colors.white,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 12,
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                        borderSide: const BorderSide(color: cardBorder),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                        borderSide: const BorderSide(color: primary),
+                        const Spacer(),
+                        Text(
+                          '${filtered.length} / ${data.mapEntries.length} 条',
+                          style: const TextStyle(fontSize: 14, color: sub),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    TextField(
+                      onChanged: (value) => setState(() => _query = value),
+                      decoration: InputDecoration(
+                        hintText: '搜索名称、获取途径',
+                        filled: true,
+                        fillColor: Colors.white,
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 12,
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: const BorderSide(color: cardBorder),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: const BorderSide(color: primary),
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: AnimatedDropdown(
-                          value: effectiveMap,
-                          options: mapAreas.map((a) => a.name).toList(),
-                          display: (v) => v,
-                          onChanged: (value) =>
-                              setState(() => _mapFilter = value),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: AnimatedDropdown(
+                            value: effectiveMap,
+                            options: mapAreas.map((a) => a.name).toList(),
+                            display: (v) => v,
+                            onChanged: (value) =>
+                                setState(() => _mapFilter = value),
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: AnimatedDropdown(
-                          value: effectiveType,
-                          options:
-                              resourceTypes.map((t) => t.name).toList(),
-                          display: (v) => v,
-                          onChanged: (value) =>
-                              setState(() => _typeFilter = value),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: AnimatedDropdown(
+                            value: effectiveType,
+                            options:
+                                resourceTypes.map((t) => t.name).toList(),
+                            display: (v) => v,
+                            onChanged: (value) =>
+                                setState(() => _typeFilter = value),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      '${filtered.length} 项',
-                      style: const TextStyle(fontSize: 13, color: sub),
+                      ],
                     ),
-                  ),
-                  Container(
-                    height: 1,
-                    color: cardBorder,
-                    margin: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                  if (filtered.isEmpty)
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 40),
-                      child: Center(
-                        child: Text(
-                          '没有匹配的条目',
-                          style: TextStyle(fontSize: 14, color: sub),
-                        ),
+                    const SizedBox(height: 6),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        '${filtered.length} 项',
+                        style: const TextStyle(fontSize: 13, color: sub),
                       ),
-                    )
-                  else
-                    ListView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: filtered.length,
-                      itemBuilder: (context, index) {
-                        return _MapEntryCard(entry: filtered[index]);
-                      },
                     ),
-                ],
+                    Container(
+                      height: 1,
+                      color: cardBorder,
+                      margin: const EdgeInsets.symmetric(vertical: 12),
+                    ),
+                  ],
+                ),
               ),
             ),
+            if (filtered.isEmpty)
+              const SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 40),
+                  child: Center(
+                    child: Text(
+                      '没有匹配的条目',
+                      style: TextStyle(fontSize: 14, color: sub),
+                    ),
+                  ),
+                ),
+              )
+            else
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                sliver: SliverList.builder(
+                  itemCount: filtered.length,
+                  itemBuilder: (context, index) {
+                    return _MapEntryCard(entry: filtered[index]);
+                  },
+                ),
+              ),
           ],
         ),
       ),

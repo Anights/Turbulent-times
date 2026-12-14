@@ -84,7 +84,8 @@ class _CollectionPageState extends State<CollectionPage> {
               (s) => _Item(
                 id: 'skill:${s.id}',
                 name: s.name,
-                subtitle: '${s.profession} · ${s.grade.isEmpty ? '?' : s.grade} · ${s.range}',
+                subtitle:
+                    '${s.profession} · ${s.grade.isEmpty ? '?' : s.grade} · ${s.range}',
                 badgeLabel: s.profession,
                 badgeValue: s.profession,
                 grade: s.grade.isEmpty ? '?' : s.grade,
@@ -142,19 +143,32 @@ class _CollectionPageState extends State<CollectionPage> {
     final query = _query.trim();
 
     // 若当前 _subFilter 不在 options 中（含切大类后），回退为全部
-    final effectiveSub = options.contains(_subFilter) ? _subFilter : _subAllLabel;
+    final effectiveSub =
+        options.contains(_subFilter) ? _subFilter : _subAllLabel;
 
     // 武学专用品级选项
     final gradeOptions = _category == '武学'
-        ? ['全部品级', ...data.skills.map((s) => s.grade.isEmpty ? '?' : s.grade).toSet().toList()..sort()]
+        ? [
+            '全部品级',
+            ...data.skills
+                .map((s) => s.grade.isEmpty ? '?' : s.grade)
+                .toSet()
+                .toList()
+              ..sort()
+          ]
         : <String>[];
 
     final filtered = allItems.where((it) {
-      if (effectiveSub != _subAllLabel && it.badgeValue != effectiveSub) return false;
-      if (_category == '武学' && _gradeFilter != '全部品级' && it.grade != _gradeFilter) return false;
+      if (effectiveSub != _subAllLabel && it.badgeValue != effectiveSub)
+        return false;
+      if (_category == '武学' &&
+          _gradeFilter != '全部品级' &&
+          it.grade != _gradeFilter) return false;
       if (_status == '已收集' && !collectedOf(it.id)) return false;
       if (_status == '未收集' && collectedOf(it.id)) return false;
-      if (query.isNotEmpty && !it.name.contains(query) && !it.subtitle.contains(query)) return false;
+      if (query.isNotEmpty &&
+          !it.name.contains(query) &&
+          !it.subtitle.contains(query)) return false;
       return true;
     }).toList();
 
@@ -162,7 +176,8 @@ class _CollectionPageState extends State<CollectionPage> {
     final allSkills = data.skills.map((s) => 'skill:${s.id}');
     final allNeigong = data.neigong.map((n) => 'neigong:${n.id}');
     final allEquipment = data.equipment.map((e) => 'equipment:${e.id}');
-    final totalAll = data.skills.length + data.neigong.length + data.equipment.length;
+    final totalAll =
+        data.skills.length + data.neigong.length + data.equipment.length;
     final collectedAll = [
       ...allSkills,
       ...allNeigong,
@@ -173,162 +188,184 @@ class _CollectionPageState extends State<CollectionPage> {
     return Scaffold(
       body: SafeArea(
         bottom: false,
-        child: Column(
-          children: [
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-                children: [
-                  Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () => Navigator.of(context).maybePop(),
-                        child: const Padding(
-                          padding: EdgeInsets.only(right: 8),
-                          child: _BackArrow(),
-                        ),
-                      ),
-                      const Text(
-                        '收集记录',
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w800,
-                          color: ink,
-                        ),
-                      ),
-                      const Spacer(),
-                      Text(
-                        '$collectedAll / $totalAll 已收集',
-                        style: const TextStyle(fontSize: 14, color: sub),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(6),
-                    child: Stack(
+        child: CustomScrollView(
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+              sliver: SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
                       children: [
-                        LinearProgressIndicator(
-                          value: progress,
-                          minHeight: 10,
-                          backgroundColor: chipBg,
-                          valueColor: const AlwaysStoppedAnimation<Color>(primary),
+                        GestureDetector(
+                          onTap: () => Navigator.of(context).maybePop(),
+                          child: const Padding(
+                            padding: EdgeInsets.only(right: 8),
+                            child: _BackArrow(),
+                          ),
+                        ),
+                        const Text(
+                          '收集记录',
+                          style: TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w800,
+                            color: ink,
+                          ),
+                        ),
+                        const Spacer(),
+                        Text(
+                          '$collectedAll / $totalAll 已收集',
+                          style: const TextStyle(fontSize: 14, color: sub),
                         ),
                       ],
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: Text(
-                      '${(progress * 100).toStringAsFixed(1)}%',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: primary,
+                    const SizedBox(height: 8),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(6),
+                      child: Stack(
+                        children: [
+                          LinearProgressIndicator(
+                            value: progress,
+                            minHeight: 10,
+                            backgroundColor: chipBg,
+                            valueColor:
+                                const AlwaysStoppedAnimation<Color>(primary),
+                          ),
+                        ],
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 14),
-                  TextField(
-                    onChanged: (value) => setState(() => _query = value),
-                    decoration: InputDecoration(
-                      hintText: '搜索名称、流派、部位',
-                      filled: true,
-                      fillColor: Colors.white,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                        borderSide: const BorderSide(color: cardBorder),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                        borderSide: const BorderSide(color: primary),
+                    const SizedBox(height: 6),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: Text(
+                        '${(progress * 100).toStringAsFixed(1)}%',
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: primary,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: AnimatedDropdown(
-                          value: _category,
-                          options: const ['武学', '内功', '装备'],
-                          display: (v) => v,
-                          onChanged: (value) => setState(() {
-                            _category = value;
-                            _subFilter = '全部';
-                            _gradeFilter = '全部品级';
-                          }),
+                    const SizedBox(height: 14),
+                    TextField(
+                      onChanged: (value) => setState(() => _query = value),
+                      decoration: InputDecoration(
+                        hintText: '搜索名称、流派、部位',
+                        filled: true,
+                        fillColor: Colors.white,
+                        contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 12),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: const BorderSide(color: cardBorder),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: const BorderSide(color: primary),
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: AnimatedDropdown(
-                          value: effectiveSub,
-                          options: options,
-                          display: (v) => v,
-                          onChanged: (value) => setState(() => _subFilter = value),
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: AnimatedDropdown(
+                            value: _category,
+                            options: const ['武学', '内功', '装备'],
+                            display: (v) => v,
+                            onChanged: (value) => setState(() {
+                              _category = value;
+                              _subFilter = '全部';
+                              _gradeFilter = '全部品级';
+                            }),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: AnimatedDropdown(
-                          value: _status,
-                          options: const ['全部状态', '已收集', '未收集'],
-                          display: (v) => v,
-                          onChanged: (value) => setState(() => _status = value),
-                        ),
-                      ),
-                      if (_category == '武学') ...[
                         const SizedBox(width: 12),
                         Expanded(
                           child: AnimatedDropdown(
-                            value: _gradeFilter,
-                            options: gradeOptions,
+                            value: effectiveSub,
+                            options: options,
                             display: (v) => v,
                             onChanged: (value) =>
-                                setState(() => _gradeFilter = value),
+                                setState(() => _subFilter = value),
                           ),
                         ),
                       ],
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      '${filtered.length} 项 · 勾选左侧方框标记为已收集',
-                      style: const TextStyle(fontSize: 13, color: sub),
                     ),
-                  ),
-                  Container(
-                    height: 1,
-                    color: cardBorder,
-                    margin: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                  for (final (i, item) in filtered.indexed) ...[
-                    if (i > 0) const SizedBox(height: 2),
-                    _collectionRow(item, collectedOf(item.id)),
-                    if (i < filtered.length - 1) Container(height: 1, color: cardBorder),
-                  ],
-                  if (filtered.isEmpty)
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 40),
-                      child: Center(
-                        child: Text(
-                          '没有匹配的条目',
-                          style: TextStyle(fontSize: 14, color: sub),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: AnimatedDropdown(
+                            value: _status,
+                            options: const ['全部状态', '已收集', '未收集'],
+                            display: (v) => v,
+                            onChanged: (value) =>
+                                setState(() => _status = value),
+                          ),
                         ),
+                        if (_category == '武学') ...[
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: AnimatedDropdown(
+                              value: _gradeFilter,
+                              options: gradeOptions,
+                              display: (v) => v,
+                              onChanged: (value) =>
+                                  setState(() => _gradeFilter = value),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        '${filtered.length} 项 · 勾选左侧方框标记为已收集',
+                        style: const TextStyle(fontSize: 13, color: sub),
                       ),
                     ),
-                ],
+                    Container(
+                      height: 1,
+                      color: cardBorder,
+                      margin: const EdgeInsets.symmetric(vertical: 12),
+                    ),
+                  ],
+                ),
               ),
             ),
+            if (filtered.isEmpty)
+              const SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 40),
+                  child: Center(
+                    child: Text(
+                      '没有匹配的条目',
+                      style: TextStyle(fontSize: 14, color: sub),
+                    ),
+                  ),
+                ),
+              )
+            else
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                sliver: SliverList.builder(
+                  itemCount: filtered.length,
+                  itemBuilder: (context, i) {
+                    return Column(
+                      children: [
+                        if (i > 0) const SizedBox(height: 2),
+                        _collectionRow(
+                            filtered[i], collectedOf(filtered[i].id)),
+                        if (i < filtered.length - 1)
+                          Container(height: 1, color: cardBorder),
+                      ],
+                    );
+                  },
+                ),
+              ),
           ],
         ),
       ),

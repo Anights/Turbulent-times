@@ -94,6 +94,7 @@ class _HomePageState extends State<HomePage> {
         '开局选择、任务道具、令牌和版本机制的易错点',
         () => _openGuide(_guideOrFallback(context, 'avoid-guide')),
       ),
+      if (false) ...[
       (
         Icons.article_outlined,
         const Color(0xFFE7EDF5),
@@ -102,6 +103,7 @@ class _HomePageState extends State<HomePage> {
         '基础数值、生命、任督、攻击、面板属性与回复',
         () => _openGuide(_guideOrFallback(context, 'stat-calc')),
       ),
+      ],
       (
         Icons.menu_book_outlined,
         const Color(0xFFEDF1E7),
