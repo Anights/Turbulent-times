@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:flutter_demo/data/app_data.dart';
-import 'package:flutter_demo/data/favorites.dart';
-import 'package:flutter_demo/data/titles_store.dart';
-import 'package:flutter_demo/pages/compendium_page.dart';
-import 'package:flutter_demo/ui/theme.dart';
+import 'package:manual_turbid/data/app_data.dart';
+import 'package:manual_turbid/data/favorites.dart';
+import 'package:manual_turbid/data/titles_store.dart';
+import 'package:manual_turbid/pages/compendium_page.dart';
+import 'package:manual_turbid/ui/theme.dart';
 
 void main() {
   testWidgets('副本掉落图鉴：三级展开与搜索', (tester) async {

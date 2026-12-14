@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:flutter_demo/data/app_data.dart';
-import 'package:flutter_demo/data/favorites.dart';
-import 'package:flutter_demo/data/titles_store.dart';
-import 'package:flutter_demo/pages/compendium_page.dart';
-import 'package:flutter_demo/ui/theme.dart';
+import 'package:manual_turbid/data/app_data.dart';
+import 'package:manual_turbid/data/favorites.dart';
+import 'package:manual_turbid/data/titles_store.dart';
+import 'package:manual_turbid/pages/compendium_page.dart';
+import 'package:manual_turbid/ui/theme.dart';
 
 void main() {
   testWidgets('图鉴列表懒加载：离屏条目不渲染，滚动后出现', (tester) async {
@@ -93,7 +93,8 @@ void main() {
     expect(find.text('离屏条目150'), findsNothing);
     // 已渲染的卡片数量应远小于总数 200
     final viewportCards = find
-        .byWidgetPredicate((w) => w is Text && (w.data ?? '').startsWith('离屏条目'))
+        .byWidgetPredicate(
+            (w) => w is Text && (w.data ?? '').startsWith('离屏条目'))
         .evaluate()
         .length;
     expect(viewportCards, lessThan(30));

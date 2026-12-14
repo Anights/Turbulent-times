@@ -72,13 +72,13 @@ class _HomePageState extends State<HomePage> {
   }
 
   void _openAchievements() {
-    Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => const TitlePage()));
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const TitlePage()));
   }
 
   void _openCollection() {
-    Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => const CollectionPage()));
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const CollectionPage()));
   }
 
   @override
@@ -95,14 +95,14 @@ class _HomePageState extends State<HomePage> {
         () => _openGuide(_guideOrFallback(context, 'avoid-guide')),
       ),
       if (false) ...[
-      (
-        Icons.article_outlined,
-        const Color(0xFFE7EDF5),
-        const Color(0xFF3D5C8C),
-        '数值计算详情',
-        '基础数值、生命、任督、攻击、面板属性与回复',
-        () => _openGuide(_guideOrFallback(context, 'stat-calc')),
-      ),
+        (
+          Icons.article_outlined,
+          const Color(0xFFE7EDF5),
+          const Color(0xFF3D5C8C),
+          '数值计算详情',
+          '基础数值、生命、任督、攻击、面板属性与回复',
+          () => _openGuide(_guideOrFallback(context, 'stat-calc')),
+        ),
       ],
       (
         Icons.menu_book_outlined,
@@ -156,8 +156,7 @@ class _HomePageState extends State<HomePage> {
               ListCard(
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) =>
-                        DataErrorPage(errors: data.dataErrors),
+                    builder: (_) => DataErrorPage(errors: data.dataErrors),
                   ),
                 ),
                 child: const Padding(
@@ -244,7 +243,8 @@ class _HomePageState extends State<HomePage> {
               ],
             ),
             const SizedBox(height: 8),
-            Text(meta.authors, style: const TextStyle(fontSize: 12, color: sub)),
+            Text(meta.authors,
+                style: const TextStyle(fontSize: 12, color: sub)),
             Container(
               height: 1,
               margin: const EdgeInsets.symmetric(vertical: 12),

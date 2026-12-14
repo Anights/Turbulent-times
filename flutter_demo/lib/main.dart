@@ -38,7 +38,8 @@ class RootLoader extends StatefulWidget {
 }
 
 class _RootLoaderState extends State<RootLoader> {
-  late final Future<(AppData, FavoritesStore, TitlesStore, CollectionStore)> _future;
+  late final Future<(AppData, FavoritesStore, TitlesStore, CollectionStore)>
+      _future;
 
   @override
   void initState() {
@@ -46,7 +47,8 @@ class _RootLoaderState extends State<RootLoader> {
     _future = _load();
   }
 
-  Future<(AppData, FavoritesStore, TitlesStore, CollectionStore)> _load() async {
+  Future<(AppData, FavoritesStore, TitlesStore, CollectionStore)>
+      _load() async {
     final data = await AppData.load();
     final favorites = await FavoritesStore.load();
     final titles = await TitlesStore.load();
@@ -56,7 +58,8 @@ class _RootLoaderState extends State<RootLoader> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<(AppData, FavoritesStore, TitlesStore, CollectionStore)>(
+    return FutureBuilder<
+        (AppData, FavoritesStore, TitlesStore, CollectionStore)>(
       future: _future,
       builder: (context, snapshot) {
         if (snapshot.hasError) {

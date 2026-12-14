@@ -21,21 +21,21 @@ class _DirectoryEntry {
 const _entries = <_DirectoryEntry>[
   _DirectoryEntry(Icons.warning_amber_rounded, Color(0xFFF7E3DC),
       Color(0xFFA03A2E), 'avoid-guide'),
-  _DirectoryEntry(Icons.search, Color(0xFFF7E3DC), Color(0xFFA03A2E),
-      'original-search'),
+  _DirectoryEntry(
+      Icons.search, Color(0xFFF7E3DC), Color(0xFFA03A2E), 'original-search'),
   _DirectoryEntry(Icons.restaurant_outlined, Color(0xFFF6ECD7),
       Color(0xFFA8801E), 'recipes'),
-  _DirectoryEntry(Icons.medication_outlined, Color(0xFFF8E7ED),
-      Color(0xFFB0486E), 'pills'),
+  _DirectoryEntry(
+      Icons.medication_outlined, Color(0xFFF8E7ED), Color(0xFFB0486E), 'pills'),
   _DirectoryEntry(Icons.rate_review_outlined, Color(0xFFF6ECD7),
       Color(0xFFA8801E), 'skill-rating'),
-  _DirectoryEntry(Icons.info_outline, Color(0xFFEFECE6), Color(0xFF7A746C),
-      'changelog'),
+  _DirectoryEntry(
+      Icons.info_outline, Color(0xFFEFECE6), Color(0xFF7A746C), 'changelog'),
   _DirectoryEntry(Icons.sync_outlined, Color(0xFFF7E3DC), Color(0xFFA03A2E),
       'enlightenment-exchange'),
   if (false)
-  _DirectoryEntry(Icons.calculate_outlined, Color(0xFFE7EDF5),
-      Color(0xFF3D5C8C), 'stat-calc'),
+    _DirectoryEntry(Icons.calculate_outlined, Color(0xFFE7EDF5),
+        Color(0xFF3D5C8C), 'stat-calc'),
 ];
 
 class GuideDirectoryPage extends StatelessWidget {
