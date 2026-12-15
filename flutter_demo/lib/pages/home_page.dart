@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 
@@ -23,6 +25,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   String _syncStatus = '数据已是最新';
   bool _checking = false;
+  Timer? _copyCooldown;
 
   Future<void> _checkUpdate() async {
     if (_checking) return;
@@ -38,18 +41,32 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
-  void _copy(String number) async {
-    await Clipboard.setData(ClipboardData(text: number));
+  @override
+  void dispose() {
+    _copyCooldown?.cancel();
+    super.dispose();
+  }
+
+  void _copy(String number) {
+    if (_copyCooldown?.isActive ?? false) return;
+    _copyCooldown = Timer(const Duration(milliseconds: 600), () {});
+    Clipboard.setData(ClipboardData(text: number));
     if (!mounted) return;
-    final messenger = ScaffoldMessenger.of(context);
-    messenger
+    ScaffoldMessenger.of(context)
       ..clearSnackBars()
       ..showSnackBar(
         SnackBar(
-          content: Text('QQ群号 $number 已复制'),
-          duration: const Duration(milliseconds: 1200),
+          content: Text(
+            '已复制 $number',
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 13, color: Colors.white),
+          ),
+          duration: const Duration(milliseconds: 900),
           behavior: SnackBarBehavior.floating,
-          width: double.infinity,
+          elevation: 0,
+          backgroundColor: const Color(0xCC3A3A3A),
+          shape: const StadiumBorder(),
+          margin: const EdgeInsets.symmetric(horizontal: 60, vertical: 12),
         ),
       );
   }
@@ -241,13 +258,7 @@ class _HomePageState extends State<HomePage> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final group in meta.groups)
-                  ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxWidth: MediaQuery.of(context).size.width * 0.5 - 24,
-                    ),
-                    child: _groupCard(group.tag, group.number),
-                  ),
+                for (final group in meta.groups) _groupCard(group.tag, group.number),
               ],
             ),
             const SizedBox(height: 8),
@@ -322,10 +333,13 @@ class _HomePageState extends State<HomePage> {
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(8),
+        splashFactory: NoSplash.splashFactory,
+        highlightColor: Colors.transparent,
         onTap: () => _copy(number),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
           child: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
               Text(
                 tag,
@@ -336,9 +350,11 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
               const SizedBox(width: 6),
-              Expanded(
+              Flexible(
                 child: Text(
                   number,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -346,6 +362,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ),
+              const SizedBox(width: 4),
               const Text('复制', style: TextStyle(fontSize: 12, color: sub)),
             ],
           ),

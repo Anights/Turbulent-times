@@ -55,6 +55,9 @@ class ListCard extends StatelessWidget {
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
+        // 点击后立即 push 新路由会中断 ink 动画，返回后高亮残留呈灰色阴影
+        splashFactory: NoSplash.splashFactory,
+        highlightColor: Colors.transparent,
         onTap: onTap,
         child: child,
       ),

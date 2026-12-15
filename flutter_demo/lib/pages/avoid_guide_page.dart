@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../data/app_data.dart';
 import '../ui/theme.dart';
-import '../ui/widgets.dart';
 
 class AvoidGuidePage extends StatelessWidget {
   const AvoidGuidePage({super.key});
@@ -64,7 +63,6 @@ class AvoidGuidePage extends StatelessWidget {
                       ],
                     ),
                   ),
-                  FavoriteButton(id: 'guide:${guide.id}'),
                 ],
               ),
             ),

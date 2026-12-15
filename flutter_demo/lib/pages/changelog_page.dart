@@ -81,7 +81,6 @@ class _ChangelogPageState extends State<ChangelogPage> {
                       ],
                     ),
                   ),
-                  FavoriteButton(id: 'guide:changelog'),
                 ],
               ),
             ),
