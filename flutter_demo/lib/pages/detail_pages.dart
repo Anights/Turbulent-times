@@ -556,3 +556,50 @@ class CraftDetailPage extends StatelessWidget {
     );
   }
 }
+
+class TalentDetailPage extends StatelessWidget {
+  const TalentDetailPage({super.key, required this.entry});
+
+  final TalentEntry entry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(entry.name),
+        actions: [FavoriteButton(id: 'talent:${entry.id}')],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          Text(
+            entry.name,
+            style: const TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.w800,
+              color: ink,
+            ),
+          ),
+          const SizedBox(height: 20),
+          for (final (i, (label, value)) in entry.rows.indexed) ...[
+            if (value.isEmpty) const SizedBox.shrink() else ...[
+              Text(
+                label,
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                value,
+                style: const TextStyle(fontSize: 15, height: 1.7, color: ink),
+              ),
+              if (i < entry.rows.length - 1) const SizedBox(height: 20),
+            ],
+          ],
+        ],
+      ),
+    );
+  }
+}

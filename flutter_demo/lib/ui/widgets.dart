@@ -111,6 +111,7 @@ class AnimatedDropdown extends StatefulWidget {
     this.buttonBorderColor,
     this.buttonFontSize,
     this.buttonIconSize,
+    this.buttonPadding,
   });
 
   final String value;
@@ -128,6 +129,7 @@ class AnimatedDropdown extends StatefulWidget {
   final Color? buttonBorderColor;
   final double? buttonFontSize;
   final double? buttonIconSize;
+  final EdgeInsetsGeometry? buttonPadding;
 
   @override
   State<AnimatedDropdown> createState() => AnimatedDropdownState();
@@ -136,13 +138,12 @@ class AnimatedDropdown extends StatefulWidget {
 class AnimatedDropdownState extends State<AnimatedDropdown> {
   final LayerLink _link = LayerLink();
   final GlobalKey _buttonKey = GlobalKey();
-  OverlayEntry? _entry;
   bool _open = false;
   double _buttonWidth = 0;
 
   void _toggle() {
     if (_open) {
-      _close();
+      Navigator.of(context).pop();
     } else {
       _openMenu();
     }
@@ -153,52 +154,25 @@ class AnimatedDropdownState extends State<AnimatedDropdown> {
         _buttonKey.currentContext?.findRenderObject() as RenderBox?;
     if (box == null) return;
     _buttonWidth = box.size.width;
-    final overlay = Overlay.of(context);
-    _entry = OverlayEntry(
-      builder: (context) => Stack(
-        children: [
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: _close,
-            child: const SizedBox.expand(),
-          ),
-          CompositedTransformFollower(
-            link: _link,
-            targetAnchor: Alignment.bottomLeft,
-            followerAnchor: Alignment.topLeft,
-            offset: const Offset(0, 4),
-            child: _AnimatedDropdownMenuPanel(
-              width: _buttonWidth,
-              options: widget.options,
-              value: widget.value,
-              display: widget.display,
-              onSelect: (v) {
-                _close();
-                widget.onChanged(v);
-              },
-              menuRadius: widget.menuRadius,
-              menuItemFontSize: widget.menuItemFontSize,
-              menuItemPadding: widget.menuItemPadding,
-            ),
-          ),
-        ],
-      ),
-    );
-    overlay.insert(_entry!);
     setState(() => _open = true);
-  }
-
-  void _close() {
-    _entry?.remove();
-    _entry = null;
-    if (mounted) setState(() => _open = false);
-  }
-
-  @override
-  void dispose() {
-    _entry?.remove();
-    _entry = null;
-    super.dispose();
+    Navigator.of(context)
+        .push(_DropdownMenuRoute(
+          link: _link,
+          width: _buttonWidth,
+          options: widget.options,
+          value: widget.value,
+          display: widget.display,
+          onSelect: (v) {
+            Navigator.of(context).pop();
+            widget.onChanged(v);
+          },
+          menuRadius: widget.menuRadius,
+          menuItemFontSize: widget.menuItemFontSize,
+          menuItemPadding: widget.menuItemPadding,
+        ))
+        .whenComplete(() {
+          if (mounted) setState(() => _open = false);
+        });
   }
 
   @override
@@ -218,7 +192,8 @@ class AnimatedDropdownState extends State<AnimatedDropdown> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          padding: widget.buttonPadding ??
+              const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           minimumSize: const Size(0, 0),
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
@@ -247,6 +222,74 @@ class AnimatedDropdownState extends State<AnimatedDropdown> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _DropdownMenuRoute extends PopupRoute<void> {
+  _DropdownMenuRoute({
+    required this.link,
+    required this.width,
+    required this.options,
+    required this.value,
+    required this.display,
+    required this.onSelect,
+    this.menuRadius,
+    this.menuItemFontSize,
+    this.menuItemPadding,
+  });
+
+  final LayerLink link;
+  final double width;
+  final List<String> options;
+  final String value;
+  final String Function(String) display;
+  final ValueChanged<String> onSelect;
+  final double? menuRadius;
+  final double? menuItemFontSize;
+  final EdgeInsetsGeometry? menuItemPadding;
+
+  @override
+  Color? get barrierColor => null;
+
+  @override
+  bool get barrierDismissible => true;
+
+  @override
+  String? get barrierLabel => '关闭下拉菜单';
+
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 150);
+
+  @override
+  Widget buildPage(context, animation, secondaryAnimation) {
+    // Align 提供 loose 约束：route 默认全屏 tight 约束会把面板拉成全屏。
+    return Align(
+      alignment: Alignment.topLeft,
+      child: CompositedTransformFollower(
+        link: link,
+        targetAnchor: Alignment.bottomLeft,
+        followerAnchor: Alignment.topLeft,
+        offset: const Offset(0, 4),
+        child: _AnimatedDropdownMenuPanel(
+          width: width,
+          options: options,
+          value: value,
+          display: display,
+          onSelect: onSelect,
+          menuRadius: menuRadius,
+          menuItemFontSize: menuItemFontSize,
+          menuItemPadding: menuItemPadding,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget buildTransitions(context, animation, secondaryAnimation, child) {
+    return FadeTransition(
+      opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
+      child: child,
     );
   }
 }
@@ -316,8 +359,7 @@ class _AnimatedDropdownMenuPanelState extends State<_AnimatedDropdownMenuPanel>
         alignment: Alignment.topCenter,
         child: Material(
           color: const Color(0xFFF9F1EA),
-          elevation: 4,
-          shadowColor: Colors.black26,
+          elevation: 0,
           borderRadius: BorderRadius.circular(widget.menuRadius ?? 10),
           child: Container(
             width: menuWidth,

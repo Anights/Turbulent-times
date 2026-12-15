@@ -17,9 +17,57 @@ class FavoritesPage extends StatefulWidget {
   State<FavoritesPage> createState() => _FavoritesPageState();
 }
 
+class _BackArrow extends StatelessWidget {
+  const _BackArrow();
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      size: const Size(14, 24),
+      painter: _BackArrowPainter(),
+    );
+  }
+}
+
+class _BackArrowPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = primary
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.2
+      ..strokeCap = StrokeCap.butt;
+    final h = size.height;
+    final midY = h / 2;
+    final path = Path()
+      ..moveTo(size.width - 1, 4)
+      ..lineTo(1, midY)
+      ..lineTo(size.width - 1, h - 4);
+    canvas.drawPath(path, paint..strokeJoin = StrokeJoin.miter);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
 class _FavoritesPageState extends State<FavoritesPage> {
-  // 筛选类别：全部、攻略、角色、技能、内功、装备、技艺、检索
+  static const _fallbackCategories = [
+    '全部',
+    '角色',
+    '武学',
+    '内功',
+    '装备',
+    '技艺',
+    '天赋',
+    '攻略',
+    '地图',
+  ];
+
   String _filterType = '全部';
+
+  List<String> _categoriesOf(AppData data) {
+    return data.filterOptions['我的收藏']?.categories ?? _fallbackCategories;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +118,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
             items.add((
               id,
               skill.name,
-              '技能 · ${skill.profession}',
+              '武学 · ${skill.profession}',
               () => Navigator.of(context).push<void>(
                 MaterialPageRoute<void>(
                   builder: (_) => SkillDetailPage(skill: skill),
@@ -121,6 +169,21 @@ class _FavoritesPageState extends State<FavoritesPage> {
               () => Navigator.of(context).push<void>(
                 MaterialPageRoute<void>(
                   builder: (_) => CraftDetailPage(entry: craft),
+                ),
+              ),
+            ));
+          }
+          break;
+        case 'talent':
+          final talent = data.talents.where((t) => t.id == key).firstOrNull;
+          if (talent != null) {
+            items.add((
+              id,
+              talent.name,
+              '天赋',
+              () => Navigator.of(context).push<void>(
+                MaterialPageRoute<void>(
+                  builder: (_) => TalentDetailPage(entry: talent),
                 ),
               ),
             ));
@@ -186,40 +249,33 @@ class _FavoritesPageState extends State<FavoritesPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 2),
-              child: Row(
-                children: [
-                  const Text(
-                    'FAVORITES',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 1.2,
-                      color: sub,
-                    ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: 16, right: 16),
+                  child: GestureDetector(
+                    onTap: () => Navigator.of(context).maybePop(),
+                    child: const _BackArrow(),
                   ),
-                  const Spacer(),
-                  Text(
-                    '${filteredItems.length} 条',
-                    style: const TextStyle(
-                      fontSize: 13,
-                      color: sub,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const Padding(
-              padding: EdgeInsets.fromLTRB(16, 2, 16, 2),
-              child: Text(
-                '我的收藏',
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                  color: ink,
                 ),
-              ),
+                const Text(
+                  '我的收藏',
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    color: ink,
+                  ),
+                ),
+                const Spacer(),
+                Padding(
+                  padding: const EdgeInsets.only(right: 16),
+                  child: Text(
+                    '${filteredItems.length} 条',
+                    style: const TextStyle(fontSize: 13, color: sub),
+                  ),
+                ),
+              ],
             ),
             const Padding(
               padding: EdgeInsets.fromLTRB(16, 0, 16, 10),
@@ -231,26 +287,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
                 ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
-              child: InkWell(
-                onTap: () => Navigator.of(context).pop(),
-                child: const Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text('< ', style: TextStyle(fontSize: 13, color: primary)),
-                    Text(
-                      '返回主页',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: primary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
               child: Row(
@@ -269,16 +306,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
                   Expanded(
                     child: AnimatedDropdown(
                       value: _filterType,
-                      options: const [
-                        '全部',
-                        '攻略',
-                        '角色',
-                        '技能',
-                        '内功',
-                        '装备',
-                        '技艺',
-                        '地图',
-                      ],
+                      options: _categoriesOf(data),
                       display: (v) => v,
                       onChanged: (v) => setState(() => _filterType = v),
                     ),

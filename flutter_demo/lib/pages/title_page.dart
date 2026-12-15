@@ -46,14 +46,21 @@ class _BackArrowPainter extends CustomPainter {
 }
 
 class _TitlePageState extends State<TitlePage> {
+  static const _fallbackStatus = ['全部状态', '已收集', '未收集'];
+
   String _query = '';
   String _category = '全部分类';
   String _status = '全部状态';
+
+  List<String> _statusOptions(AppData data) {
+    return data.filterOptions['称号橱窗']?.status ?? _fallbackStatus;
+  }
 
   @override
   Widget build(BuildContext context) {
     final data = AppDataScope.of(context);
     final store = TitlesScope.of(context);
+    final statusOptions = _statusOptions(data);
     final titles = data.titles;
     final categories = titles.map((t) => t.category).toSet().toList();
     final query = _query.trim();
@@ -89,7 +96,7 @@ class _TitlePageState extends State<TitlePage> {
                         GestureDetector(
                           onTap: () => Navigator.of(context).maybePop(),
                           child: const Padding(
-                            padding: EdgeInsets.only(right: 8),
+                            padding: EdgeInsets.only(right: 16),
                             child: _BackArrow(),
                           ),
                         ),
@@ -144,7 +151,7 @@ class _TitlePageState extends State<TitlePage> {
                         fillColor: Colors.white,
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 14,
-                          vertical: 12,
+                          vertical: 10,
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
@@ -166,20 +173,24 @@ class _TitlePageState extends State<TitlePage> {
                             display: (v) => v,
                             onChanged: (value) =>
                                 setState(() => _category = value),
+                            buttonPadding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 10,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: AnimatedDropdown(
                             value: _status,
-                            options: const [
-                              '全部状态',
-                              '已收集',
-                              '未收集',
-                            ],
+                            options: statusOptions,
                             display: (v) => v,
                             onChanged: (value) =>
                                 setState(() => _status = value),
+                            buttonPadding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 10,
+                            ),
                           ),
                         ),
                       ],
@@ -195,7 +206,7 @@ class _TitlePageState extends State<TitlePage> {
                     Container(
                       height: 1,
                       color: cardBorder,
-                      margin: const EdgeInsets.symmetric(vertical: 12),
+                      margin: const EdgeInsets.fromLTRB(0, 12, 0, 0),
                     ),
                   ],
                 ),
@@ -258,25 +269,13 @@ class _TitlePageState extends State<TitlePage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Text(
-                      title.name,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: unlocked ? ink : sub,
-                      ),
-                    ),
-                    if (unlocked) ...[
-                      const SizedBox(width: 8),
-                      const Icon(
-                        Icons.check_circle,
-                        size: 16,
-                        color: primary,
-                      ),
-                    ],
-                  ],
+                Text(
+                  title.name,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: unlocked ? ink : sub,
+                  ),
                 ),
                 const SizedBox(height: 3),
                 Text(

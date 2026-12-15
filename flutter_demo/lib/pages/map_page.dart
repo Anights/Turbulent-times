@@ -13,26 +13,30 @@ class MapPage extends StatefulWidget {
 
 class _MapPageState extends State<MapPage> {
   String _query = '';
-  String _mapFilter = '全部地图';
-  String _typeFilter = '全部类型';
+  String _mapFilter = '';
+  String _typeFilter = '';
 
   @override
   Widget build(BuildContext context) {
     final data = AppDataScope.of(context);
+    final mapFilters = data.filterOptions['地图'] ??
+        const FilterOptions();
+    final allMapLabel = mapFilters.allMapLabel;
+    final allTypeLabel = mapFilters.allTypeLabel;
     final mapAreas = data.mapAreas;
     final resourceTypes = data.resourceTypes;
     final query = _query.trim();
 
     final effectiveMap =
-        mapAreas.any((a) => a.name == _mapFilter) ? _mapFilter : '全部地图';
+        mapAreas.any((a) => a.name == _mapFilter) ? _mapFilter : allMapLabel;
     final effectiveType =
         resourceTypes.any((t) => t.name == _typeFilter)
             ? _typeFilter
-            : '全部类型';
+            : allTypeLabel;
 
     final filtered = data.mapEntries.where((e) {
-      if (effectiveMap != '全部地图' && e.map != effectiveMap) return false;
-      if (effectiveType != '全部类型' && e.type != effectiveType) return false;
+      if (effectiveMap != allMapLabel && e.map != effectiveMap) return false;
+      if (effectiveType != allTypeLabel && e.type != effectiveType) return false;
       if (query.isNotEmpty &&
           !e.name.contains(query) &&
           !e.desc.contains(query) &&
@@ -169,8 +173,8 @@ class _MapPageState extends State<MapPage> {
   }
 }
 
-/// 地图条目卡片：点击标题原地展开/折叠，不进入详情页，不显示收藏按钮。
-/// 介绍（effects）支持一条或多条，按内容自适应高度。
+/// 地图条目卡片：样式参考图鉴内功条目（去左红条/S 标/红字），点击标题原地展开/折叠。
+/// 展开行显示位置、描述、材料与效果；整卡不显示收藏按钮（保留收藏页跳转入口 MapDetailPage）。
 class _MapEntryCard extends StatefulWidget {
   const _MapEntryCard({required this.entry});
 
@@ -185,22 +189,31 @@ class _MapEntryCardState extends State<_MapEntryCard> {
 
   @override
   Widget build(BuildContext context) {
+    final entry = widget.entry;
+    final summary = entry.desc.isNotEmpty ? entry.desc : entry.location;
+    final expandedRows = <(String, String)>[
+      if (entry.location.isNotEmpty) ('位置', entry.location),
+      if (entry.desc.isNotEmpty) ('描述', entry.desc),
+      if (entry.materials.isNotEmpty) ('材料', entry.materials),
+      for (var i = 0; i < entry.effects.length; i++)
+        ('效果${i + 1}', entry.effects[i]),
+    ];
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
+      child: Material(
+        color: Colors.white,
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: cardBorder),
+          side: const BorderSide(color: cardBorder),
         ),
         clipBehavior: Clip.antiAlias,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             InkWell(
               onTap: () => setState(() => _expanded = !_expanded),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+                padding: const EdgeInsets.fromLTRB(11, 10, 12, 10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -208,14 +221,16 @@ class _MapEntryCardState extends State<_MapEntryCard> {
                       children: [
                         Expanded(
                           child: Text(
-                            widget.entry.name,
+                            entry.name,
                             style: const TextStyle(
-                              fontSize: 20,
+                              fontSize: 15,
                               fontWeight: FontWeight.w800,
                               color: ink,
                             ),
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
+                        const SizedBox(width: 6),
                         AnimatedRotation(
                           turns: _expanded ? 0.5 : 0,
                           duration: const Duration(milliseconds: 200),
@@ -227,11 +242,13 @@ class _MapEntryCardState extends State<_MapEntryCard> {
                         ),
                       ],
                     ),
-                    if (widget.entry.materials.isNotEmpty) ...[
-                      const SizedBox(height: 6),
+                    if (summary.isNotEmpty) ...[
+                      const SizedBox(height: 5),
                       Text(
-                        widget.entry.materials,
-                        style: const TextStyle(fontSize: 13, color: sub),
+                        summary,
+                        style: const TextStyle(fontSize: 12, color: sub),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ],
@@ -242,26 +259,45 @@ class _MapEntryCardState extends State<_MapEntryCard> {
               duration: const Duration(milliseconds: 200),
               curve: Curves.easeInOut,
               alignment: Alignment.topCenter,
-              child: _expanded
+              child: _expanded && expandedRows.isNotEmpty
                   ? Container(
-                      padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
-                      alignment: Alignment.centerLeft,
+                      padding: const EdgeInsets.fromLTRB(14, 2, 14, 6),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          ...widget.entry.effects.map(
-                            (e) => Padding(
-                              padding: const EdgeInsets.only(bottom: 6),
-                              child: Text(
-                                e,
-                                style: const TextStyle(
-                                  fontSize: 15,
-                                  height: 1.7,
-                                  color: ink,
-                                ),
+                          for (final (i, (label, value))
+                              in expandedRows.indexed) ...[
+                            if (i > 0)
+                              Container(height: 1, color: cardBorder),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  SizedBox(
+                                    width: 72,
+                                    child: Text(
+                                      label,
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w700,
+                                        color: primary,
+                                      ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Text(
+                                      value,
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        height: 1.5,
+                                        color: ink,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                          ),
+                          ],
                         ],
                       ),
                     )

@@ -64,11 +64,22 @@ class _Item {
 }
 
 class _CollectionPageState extends State<CollectionPage> {
+  static const _fallbackCategories = ['武学', '内功', '装备'];
+  static const _fallbackStatus = ['全部状态', '已收集', '未收集'];
+
   String _query = '';
   String _category = '武学'; // 默认武学
   String _subFilter = '全部';
   String _gradeFilter = '全部品级';
   String _status = '全部状态';
+
+  List<String> _categoriesOf(AppData data) {
+    return data.filterOptions['收集记录']?.categories ?? _fallbackCategories;
+  }
+
+  List<String> _statusOptions(AppData data) {
+    return data.filterOptions['收集记录']?.status ?? _fallbackStatus;
+  }
 
   List<String> _subOptions(List<_Item> items, String allLabel) {
     final vals = items.map((e) => e.badgeValue).toSet().toList();
@@ -134,6 +145,8 @@ class _CollectionPageState extends State<CollectionPage> {
   Widget build(BuildContext context) {
     final data = AppDataScope.of(context);
     final store = CollectionScope.of(context);
+    final categories = _categoriesOf(data);
+    final statusOptions = _statusOptions(data);
 
     bool collectedOf(String id) => store.isCollected(id);
 
@@ -201,7 +214,7 @@ class _CollectionPageState extends State<CollectionPage> {
                         GestureDetector(
                           onTap: () => Navigator.of(context).maybePop(),
                           child: const Padding(
-                            padding: EdgeInsets.only(right: 8),
+                            padding: EdgeInsets.only(right: 16),
                             child: _BackArrow(),
                           ),
                         ),
@@ -255,7 +268,9 @@ class _CollectionPageState extends State<CollectionPage> {
                         filled: true,
                         fillColor: Colors.white,
                         contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 12),
+                          horizontal: 14,
+                          vertical: 10,
+                        ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                           borderSide: const BorderSide(color: cardBorder),
@@ -272,13 +287,17 @@ class _CollectionPageState extends State<CollectionPage> {
                         Expanded(
                           child: AnimatedDropdown(
                             value: _category,
-                            options: const ['武学', '内功', '装备'],
+                            options: categories,
                             display: (v) => v,
                             onChanged: (value) => setState(() {
                               _category = value;
                               _subFilter = '全部';
                               _gradeFilter = '全部品级';
                             }),
+                            buttonPadding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 10,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -289,6 +308,10 @@ class _CollectionPageState extends State<CollectionPage> {
                             display: (v) => v,
                             onChanged: (value) =>
                                 setState(() => _subFilter = value),
+                            buttonPadding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 10,
+                            ),
                           ),
                         ),
                       ],
@@ -299,10 +322,14 @@ class _CollectionPageState extends State<CollectionPage> {
                         Expanded(
                           child: AnimatedDropdown(
                             value: _status,
-                            options: const ['全部状态', '已收集', '未收集'],
+                            options: statusOptions,
                             display: (v) => v,
                             onChanged: (value) =>
                                 setState(() => _status = value),
+                            buttonPadding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 10,
+                            ),
                           ),
                         ),
                         if (_category == '武学') ...[
@@ -314,6 +341,10 @@ class _CollectionPageState extends State<CollectionPage> {
                               display: (v) => v,
                               onChanged: (value) =>
                                   setState(() => _gradeFilter = value),
+                              buttonPadding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 10,
+                              ),
                             ),
                           ),
                         ],
@@ -330,7 +361,7 @@ class _CollectionPageState extends State<CollectionPage> {
                     Container(
                       height: 1,
                       color: cardBorder,
-                      margin: const EdgeInsets.symmetric(vertical: 12),
+                      margin: const EdgeInsets.fromLTRB(0, 12, 0, 0),
                     ),
                   ],
                 ),
@@ -394,21 +425,13 @@ class _CollectionPageState extends State<CollectionPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Text(
-                      item.name,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: collected ? ink : sub,
-                      ),
-                    ),
-                    if (collected) ...[
-                      const SizedBox(width: 8),
-                      const Icon(Icons.check_circle, size: 16, color: primary),
-                    ],
-                  ],
+                Text(
+                  item.name,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: collected ? ink : sub,
+                  ),
                 ),
                 const SizedBox(height: 3),
                 Text(

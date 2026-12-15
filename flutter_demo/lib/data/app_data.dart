@@ -398,17 +398,40 @@ class FilterOptions {
     this.professions = const [],
     this.grades = const [],
     this.slots = const [],
+    this.categories = const [],
+    this.status = const [],
+    this.characterSorts = const [],
+    this.skillSorts = const [],
+    this.allMapLabel = '全部地图',
+    this.allTypeLabel = '全部类型',
   });
 
   final List<String> professions;
   final List<String> grades;
   final List<String> slots;
 
+  /// 页面级筛选配置：下拉选项列表、状态选项与排序方式。
+  final List<String> categories;
+  final List<String> status;
+  final List<String> characterSorts;
+  final List<String> skillSorts;
+  final String allMapLabel;
+  final String allTypeLabel;
+
   factory FilterOptions.fromJson(Map<String, dynamic> json) => FilterOptions(
         professions: (json['professions'] as List<dynamic>? ?? const [])
             .cast<String>(),
         grades: (json['grades'] as List<dynamic>? ?? const []).cast<String>(),
         slots: (json['slots'] as List<dynamic>? ?? const []).cast<String>(),
+        categories: (json['categories'] as List<dynamic>? ?? const [])
+            .cast<String>(),
+        status: (json['status'] as List<dynamic>? ?? const []).cast<String>(),
+        characterSorts: (json['characterSorts'] as List<dynamic>? ?? const [])
+            .cast<String>(),
+        skillSorts: (json['skillSorts'] as List<dynamic>? ?? const [])
+            .cast<String>(),
+        allMapLabel: json['allMapLabel'] as String? ?? '全部地图',
+        allTypeLabel: json['allTypeLabel'] as String? ?? '全部类型',
       );
 }
 
@@ -424,6 +447,29 @@ class CraftEntry {
   final List<(String, String)> rows;
 
   factory CraftEntry.fromJson(Map<String, dynamic> json) => CraftEntry(
+        id: json['id'] as String,
+        name: json['name'] as String,
+        rows: (json['rows'] as List<dynamic>? ?? const <dynamic>[])
+            .map((r) => (
+                  r['label'] as String,
+                  r['value'] as String? ?? '',
+                ))
+            .toList(),
+      );
+}
+
+class TalentEntry {
+  const TalentEntry({
+    required this.id,
+    required this.name,
+    required this.rows,
+  });
+
+  final String id;
+  final String name;
+  final List<(String, String)> rows;
+
+  factory TalentEntry.fromJson(Map<String, dynamic> json) => TalentEntry(
         id: json['id'] as String,
         name: json['name'] as String,
         rows: (json['rows'] as List<dynamic>? ?? const <dynamic>[])
@@ -511,6 +557,7 @@ class AppData {
     required this.neigong,
     required this.equipment,
     required this.crafts,
+    required this.talents,
     required this.dungeonDrops,
     required this.mapAreas,
     required this.resourceTypes,
@@ -532,6 +579,7 @@ class AppData {
   final List<NeigongEntry> neigong;
   final List<EquipmentEntry> equipment;
   final List<CraftEntry> crafts;
+  final List<TalentEntry> talents;
   final List<DungeonDropEntry> dungeonDrops;
   final List<MapArea> mapAreas;
   final List<ResourceType> resourceTypes;
@@ -659,6 +707,12 @@ class AppData {
       () => _decodeList('crafts.json', CraftEntry.fromJson),
       const [],
     );
+    final talents = await _loadOr<List<TalentEntry>>(
+      errors,
+      'talents.json',
+      () => _decodeList('talents.json', TalentEntry.fromJson),
+      const [],
+    );
     final dungeonDrops = await _loadOr<List<DungeonDropEntry>>(
       errors,
       'dungeon_drops.json',
@@ -712,6 +766,7 @@ class AppData {
       neigong: neigong,
       equipment: equipment,
       crafts: crafts,
+      talents: talents,
       dungeonDrops: dungeonDrops,
       mapAreas: mapAreas,
       resourceTypes: resourceTypes,

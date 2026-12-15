@@ -15,10 +15,10 @@ class CompendiumPage extends StatefulWidget {
 
   final String initialCategory;
 
-  static const _categories = ['角色', '武学', '内功', '装备', '技艺', '副本掉落'];
-  static const _characterSorts = ['综合成长降序', '生命成长', '攻击成长'];
-  static const _skillSorts = ['威力降序', '速度'];
-  static const _characterProfessions = ['全部', '拳法', '剑法', '刀法', '棍法'];
+  static const _fallbackCategories = ['角色', '武学', '内功', '装备', '技艺', '天赋', '副本掉落'];
+  static const _fallbackCharacterSorts = ['综合成长降序', '生命成长', '攻击成长'];
+  static const _fallbackSkillSorts = ['威力降序', '速度'];
+  static const _fallbackProfessions = ['拳法', '剑法', '刀法', '棍法'];
 
   @override
   State<CompendiumPage> createState() => _CompendiumPageState();
@@ -30,7 +30,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
   String _professionFilter = '全部';
   String _gradeFilter = '全部等级';
   String _slotFilter = '全部部位';
-  String _sort = CompendiumPage._characterSorts.first;
+  String _sort = '';
   final Set<String> _expanded = <String>{};
   final FocusNode _searchFocusNode = FocusNode();
 
@@ -38,9 +38,6 @@ class _CompendiumPageState extends State<CompendiumPage> {
   void initState() {
     super.initState();
     _category = widget.initialCategory;
-    _sort = _category == '技能'
-        ? CompendiumPage._skillSorts.first
-        : CompendiumPage._characterSorts.first;
   }
 
   @override
@@ -49,7 +46,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
     super.dispose();
   }
 
-  List<CharacterInfo> _filteredCharacters(AppData data) {
+  List<CharacterInfo> _filteredCharacters(AppData data, String sort) {
     final query = _query.trim();
     final list = data.characters.where((c) {
       if (_professionFilter != '全部' && c.role != _professionFilter) {
@@ -58,9 +55,9 @@ class _CompendiumPageState extends State<CompendiumPage> {
       if (query.isEmpty) return true;
       return c.name.contains(query) || c.role.contains(query);
     }).toList();
-    if (_sort == '生命成长') {
+    if (sort == '生命成长') {
       list.sort((a, b) => b.hpCoef.compareTo(a.hpCoef));
-    } else if (_sort == '攻击成长') {
+    } else if (sort == '攻击成长') {
       list.sort((a, b) => b.atkCoef.compareTo(a.atkCoef));
     } else {
       list.sort((a, b) => b.totalCoef.compareTo(a.totalCoef));
@@ -68,7 +65,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
     return list;
   }
 
-  List<SkillEntry> _filteredSkills(AppData data) {
+  List<SkillEntry> _filteredSkills(AppData data, String sort) {
     final query = _query.trim();
     final list = data.skills.where((s) {
       if (_professionFilter != '全部' && s.profession != _professionFilter) {
@@ -82,7 +79,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
           s.effect.contains(query) ||
           s.obtain.contains(query);
     }).toList();
-    if (_sort == '速度') {
+    if (sort == '速度') {
       list.sort((a, b) => b.speed.compareTo(a.speed));
     } else {
       list.sort((a, b) => b.power.compareTo(a.power));
@@ -132,6 +129,18 @@ class _CompendiumPageState extends State<CompendiumPage> {
     return list;
   }
 
+  List<TalentEntry> _filteredTalents(AppData data) {
+    final query = _query.trim();
+    final list = data.talents.where((t) {
+      if (query.isEmpty) return true;
+      return t.name.contains(query) ||
+          t.rows.any((r) =>
+              r.$1.contains(query) || r.$2.contains(query));
+    }).toList()
+      ..sort((a, b) => a.name.compareTo(b.name));
+    return list;
+  }
+
   List<DungeonDropEntry> _filteredDungeonDrops(AppData data) {
     final query = _query.trim();
     final list = data.dungeonDrops.where((d) {
@@ -152,17 +161,27 @@ class _CompendiumPageState extends State<CompendiumPage> {
     return list;
   }
 
-  void _switchCategory(String value) {
+  void _switchCategory(String value, AppData data) {
     setState(() {
       _category = value;
       _professionFilter = '全部';
       _gradeFilter = '全部等级';
       _slotFilter = '全部部位';
       _expanded.clear();
-      _sort = value == '角色'
-          ? CompendiumPage._characterSorts.first
-          : CompendiumPage._skillSorts.first;
+      _sort = _sortsFor(value, data).firstOrNull ?? '';
     });
+  }
+
+  List<String> _categoriesOf(AppData data) {
+    return data.filterOptions['图鉴']?.categories ??
+        CompendiumPage._fallbackCategories;
+  }
+
+  List<String> _sortsFor(String category, AppData data) {
+    final sorts = data.filterOptions['图鉴'];
+    return category == '角色'
+        ? (sorts?.characterSorts ?? CompendiumPage._fallbackCharacterSorts)
+        : (sorts?.skillSorts ?? CompendiumPage._fallbackSkillSorts);
   }
 
   void _toggle(String id) {
@@ -179,18 +198,27 @@ class _CompendiumPageState extends State<CompendiumPage> {
     final isNeigong = _category == '内功';
     final isEquipment = _category == '装备';
     final isDungeon = _category == '副本掉落';
+    final isTalent = _category == '天赋';
+    final categories = _categoriesOf(data);
+    final sorts = _sortsFor(_category, data);
+    final sort = sorts.contains(_sort) ? _sort : sorts.firstOrNull ?? '';
+    final characterProfessions =
+        data.filterOptions['角色']?.professions ??
+            CompendiumPage._fallbackProfessions;
     // 只计算当前分类的过滤结果，避免每次 setState 都处理全部六类数据。
     final List<Object> shownList = isCharacter
-        ? _filteredCharacters(data)
+        ? _filteredCharacters(data, sort)
         : isSkill
-            ? _filteredSkills(data)
+            ? _filteredSkills(data, sort)
             : isNeigong
                 ? _filteredNeigong(data)
                 : isEquipment
                     ? _filteredEquipment(data)
-                    : isDungeon
-                        ? _filteredDungeonDrops(data)
-                        : _filteredCrafts(data);
+                    : isTalent
+                        ? _filteredTalents(data)
+                        : isDungeon
+                            ? _filteredDungeonDrops(data)
+                            : _filteredCrafts(data);
     final shown = shownList.length;
     final total = isCharacter
         ? data.characters.length
@@ -200,17 +228,17 @@ class _CompendiumPageState extends State<CompendiumPage> {
                 ? data.neigong.length
                 : isEquipment
                     ? data.equipment.length
-                    : isDungeon
-                        ? data.dungeonDrops.length
-                        : data.crafts.length;
+                    : isTalent
+                        ? data.talents.length
+                        : isDungeon
+                            ? data.dungeonDrops.length
+                            : data.crafts.length;
     final slots = data.filterOptions['装备']?.slots ?? const <String>[];
     final professions = data.filterOptions['武学']?.professions ??
         const <String>[];
     final skillGrades = data.filterOptions['武学']?.grades ?? const <String>[];
     final neigongGrades = data.filterOptions['内功']?.grades ??
         const <String>[];
-    final sorts =
-        isCharacter ? CompendiumPage._characterSorts : CompendiumPage._skillSorts;
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -254,7 +282,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
                     ),
                   ),
                 ),
-                Expanded(child: _categoryDropdown()),
+                Expanded(child: _categoryDropdown(categories)),
               ],
             ),
             const SizedBox(height: 8),
@@ -278,7 +306,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
                       child: Row(
                         children: [
                           for (final profession
-                              in CompendiumPage._characterProfessions)
+                              in ['全部', ...characterProfessions])
                             Padding(
                               padding: const EdgeInsets.only(right: 6),
                               child: _chip(
@@ -419,11 +447,11 @@ class _CompendiumPageState extends State<CompendiumPage> {
                     child: Wrap(
                       spacing: 6,
                       children: [
-                        for (final sort in sorts)
+                        for (final item in sorts)
                           _chip(
-                            sort,
-                            sort == _sort,
-                            () => setState(() => _sort = sort),
+                            item,
+                            item == sort,
+                            () => setState(() => _sort = item),
                           ),
                       ],
                     ),
@@ -461,6 +489,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
                   if (isSkill) return _skillCard(item as SkillEntry);
                   if (isNeigong) return _neigongCard(item as NeigongEntry);
                   if (isEquipment) return _equipmentCard(item as EquipmentEntry);
+                  if (isTalent) return _talentCard(item as TalentEntry);
                   if (isDungeon) return _dungeonCard(item as DungeonDropEntry);
                   return _craftCard(item as CraftEntry);
                 },
@@ -486,15 +515,15 @@ class _CompendiumPageState extends State<CompendiumPage> {
     );
   }
 
-  Widget _categoryDropdown() {
+  Widget _categoryDropdown(List<String> categories) {
     return _dropdown(
-      value: CompendiumPage._categories.contains(_category)
+      value: categories.contains(_category)
           ? _category
-          : CompendiumPage._categories.first,
-      options: CompendiumPage._categories,
+          : categories.firstOrNull ?? _category,
+      options: categories,
       display: (v) => v,
       onChanged: (v) {
-        if (v != _category) _switchCategory(v);
+        if (v != _category) _switchCategory(v, AppDataScope.of(context));
       },
     );
   }
@@ -804,11 +833,11 @@ class _CompendiumPageState extends State<CompendiumPage> {
     ];
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
+      child: Material(
+        color: Colors.white,
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: cardBorder),
+          side: const BorderSide(color: cardBorder),
         ),
         clipBehavior: Clip.antiAlias,
         child: Stack(
@@ -953,11 +982,11 @@ class _CompendiumPageState extends State<CompendiumPage> {
     final open = _expanded.contains('dungeon:${entry.id}');
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
+      child: Material(
+        color: Colors.white,
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: cardBorder),
+          side: const BorderSide(color: cardBorder),
         ),
         clipBehavior: Clip.antiAlias,
         child: Column(
@@ -1040,12 +1069,13 @@ class _CompendiumPageState extends State<CompendiumPage> {
 
   Widget _dungeonBossSection(DropBoss boss) {
     final open = _expanded.contains('boss:${boss.id}');
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
+    return Material(
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: cardBorder),
+        side: const BorderSide(color: cardBorder),
       ),
+      clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -1171,6 +1201,16 @@ class _CompendiumPageState extends State<CompendiumPage> {
   Widget _craftCard(CraftEntry entry) {
     return _expandableCard(
       id: 'craft:${entry.id}',
+      name: entry.name,
+      badge: null,
+      summary: entry.rows.firstOrNull?.$2 ?? '',
+      rows: entry.rows,
+    );
+  }
+
+  Widget _talentCard(TalentEntry entry) {
+    return _expandableCard(
+      id: 'talent:${entry.id}',
       name: entry.name,
       badge: null,
       summary: entry.rows.firstOrNull?.$2 ?? '',
