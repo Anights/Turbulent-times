@@ -18,6 +18,7 @@ class CompendiumPage extends StatefulWidget {
   static const _fallbackCategories = ['角色', '武学', '内功', '装备', '技艺', '天赋', '副本掉落'];
   static const _fallbackCharacterSorts = ['综合成长降序', '生命成长', '攻击成长'];
   static const _fallbackSkillSorts = ['威力降序', '速度'];
+  static const _fallbackNeigongSorts = ['免伤降序', '气血降序', '攻击降序'];
   static const _fallbackProfessions = ['拳法', '剑法', '刀法', '棍法'];
 
   @override
@@ -87,7 +88,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
     return list;
   }
 
-  List<NeigongEntry> _filteredNeigong(AppData data) {
+  List<NeigongEntry> _filteredNeigong(AppData data, String sort) {
     final query = _query.trim();
     final list = data.neigong.where((n) {
       if (_gradeFilter != '全部等级' && n.grade != _gradeFilter) {
@@ -97,8 +98,16 @@ class _CompendiumPageState extends State<CompendiumPage> {
       return n.name.contains(query) ||
           n.rows.any((r) =>
               r.$1.contains(query) || r.$2.contains(query));
-    }).toList()
-      ..sort((a, b) => a.name.compareTo(b.name));
+    }).toList();
+    if (sort == '免伤降序') {
+      list.sort((a, b) => b.sortDamageReduction.compareTo(a.sortDamageReduction));
+    } else if (sort == '气血降序') {
+      list.sort((a, b) => b.sortHp.compareTo(a.sortHp));
+    } else if (sort == '攻击降序') {
+      list.sort((a, b) => b.sortAtk.compareTo(a.sortAtk));
+    } else {
+      list.sort((a, b) => a.name.compareTo(b.name));
+    }
     return list;
   }
 
@@ -144,6 +153,8 @@ class _CompendiumPageState extends State<CompendiumPage> {
   List<DungeonDropEntry> _filteredDungeonDrops(AppData data) {
     final query = _query.trim();
     final list = data.dungeonDrops.where((d) {
+      // 过滤：至少有一个 boss 有掉落物
+      if (!d.bosses.any((b) => b.drops.isNotEmpty)) return false;
       if (query.isEmpty) return true;
       if (d.name.contains(query)) return true;
       return d.bosses.any(
@@ -181,7 +192,9 @@ class _CompendiumPageState extends State<CompendiumPage> {
     final sorts = data.filterOptions['图鉴'];
     return category == '角色'
         ? (sorts?.characterSorts ?? CompendiumPage._fallbackCharacterSorts)
-        : (sorts?.skillSorts ?? CompendiumPage._fallbackSkillSorts);
+        : category == '内功'
+            ? (sorts?.neigongSorts ?? CompendiumPage._fallbackNeigongSorts)
+            : (sorts?.skillSorts ?? CompendiumPage._fallbackSkillSorts);
   }
 
   void _toggle(String id) {
@@ -211,7 +224,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
         : isSkill
             ? _filteredSkills(data, sort)
             : isNeigong
-                ? _filteredNeigong(data)
+                ? _filteredNeigong(data, sort)
                 : isEquipment
                     ? _filteredEquipment(data)
                     : isTalent
@@ -437,7 +450,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
             ] else ...[
               _searchField('名称或获取方式'),
             ],
-            if (isCharacter || isSkill) ...[
+            if (isCharacter || isSkill || isNeigong) ...[
               const SizedBox(height: 8),
               Row(
                 children: [
@@ -980,6 +993,8 @@ class _CompendiumPageState extends State<CompendiumPage> {
 
   Widget _dungeonCard(DungeonDropEntry entry) {
     final open = _expanded.contains('dungeon:${entry.id}');
+    final visibleBosses =
+        entry.bosses.where((b) => b.drops.isNotEmpty).toList();
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
@@ -1035,7 +1050,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      '${entry.bosses.length} 个 Boss · ${entry.dropCount} 项掉落',
+                      '${visibleBosses.length} 个 Boss · ${visibleBosses.fold(0, (sum, b) => sum + b.drops.length)} 项掉落',
                       style: const TextStyle(fontSize: 12, color: sub),
                     ),
                   ],
@@ -1046,13 +1061,13 @@ class _CompendiumPageState extends State<CompendiumPage> {
               duration: const Duration(milliseconds: 200),
               curve: Curves.easeInOut,
               alignment: Alignment.topCenter,
-              child: open && entry.bosses.isNotEmpty
+              child: open && visibleBosses.isNotEmpty
                   ? Padding(
                       padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          for (final boss in entry.bosses) ...[
+                          for (final boss in visibleBosses) ...[
                             _dungeonBossSection(boss),
                             const SizedBox(height: 8),
                           ],

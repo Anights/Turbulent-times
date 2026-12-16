@@ -3,40 +3,202 @@
   "subtitle": "丹药配方、材料获取与成品效果整理。",
   "entries": [
     {
-      "id": "pill-yangqi",
-      "title": "养气丹",
-      "materials": "灵芝 ×2、人参 ×1、清水 ×1",
-      "effect": "服用后立即恢复 200 内息，10 分钟内内功回复速度提升 10%。"
-    },
-    {
-      "id": "pill-huoluo",
-      "title": "活络丹",
-      "materials": "当归 ×2、川芎 ×1、白酒 ×1",
-      "effect": "解除僵直状态，并在 5 分钟内免受一次肢体类负面效果。"
-    },
-    {
-      "id": "pill-dahuan",
-      "title": "大还丹",
-      "materials": "雪莲 ×1、何首乌 ×2、蜂蜜 ×1",
-      "effect": "生命归零时自动复活并恢复 50% 生命（每场战斗限一次）。"
-    },
-    {
-      "id": "pill-qingxin",
-      "title": "清心丹",
-      "materials": "薄荷 ×3、莲子 ×1",
+      "id": "pill-qubing",
+      "title": "祛病丸",
+      "materials": "草药 ×2",
       "effect": ""
     },
     {
-      "id": "pill-zhuanggu",
-      "title": "壮骨丹",
-      "materials": "杜仲 ×2、牛膝 ×1、黄酒 ×1",
-      "effect": "服用后 30 分钟内生命成长临时 +0.05（不可叠加）。"
+      "id": "pill-renshen-qubing",
+      "title": "人参祛病丸",
+      "materials": "草药 ×2、人参 ×1",
+      "effect": ""
     },
     {
-      "id": "pill-bigu",
-      "title": "避毒丹",
-      "materials": "雄黄 ×1、甘草 ×2、清水 ×1",
-      "effect": "服用后 20 分钟内免疫瘴气与蛇毒类伤害。"
+      "id": "pill-lingzhi-qubing",
+      "title": "灵芝祛病丸",
+      "materials": "草药 ×2、灵芝 ×1",
+      "effect": ""
+    },
+    {
+      "id": "pill-baicao",
+      "title": "百草丸",
+      "materials": "药草 ×8",
+      "effect": ""
+    },
+    {
+      "id": "pill-baishen",
+      "title": "百参丸",
+      "materials": "药草 ×5、人参 ×1",
+      "effect": ""
+    },
+    {
+      "id": "pill-lingzhi-san",
+      "title": "灵芝散",
+      "materials": "药草 ×5、灵芝 ×1",
+      "effect": ""
+    },
+    {
+      "id": "pill-xiongdan",
+      "title": "熊胆丸",
+      "materials": "药材 ×10、熊胆 ×3",
+      "effect": ""
+    },
+    {
+      "id": "pill-lingyun",
+      "title": "灵蕴丹",
+      "materials": "药草 ×8、百年人参 ×2",
+      "effect": ""
+    },
+    {
+      "id": "pill-tongmai",
+      "title": "通脉丹",
+      "materials": "药草 ×6、百年灵芝 ×3",
+      "effect": ""
+    },
+    {
+      "id": "pill-shiquan-dabu",
+      "title": "十全大补丸",
+      "materials": "药草 ×8、人参 ×3、灵芝 ×3",
+      "effect": ""
+    },
+    {
+      "id": "pill-zhuanggu-yao",
+      "title": "壮骨药",
+      "materials": "烧刀子 ×3、药草 ×10、虎骨 ×1",
+      "effect": ""
+    },
+    {
+      "id": "pill-yanyang",
+      "title": "炎阳丹",
+      "materials": "千年人参 ×1、百年人参 ×6、硫磺 ×10、雄黄酒 ×10",
+      "effect": ""
+    },
+    {
+      "id": "pill-wangbofen-jieyao",
+      "title": "王伯奋解药",
+      "materials": "药草 ×12、熊胆 ×5、雄黄酒 ×5、人参 ×2、灵芝 ×2",
+      "effect": ""
+    },
+    {
+      "id": "pill-hunyuan",
+      "title": "混元丹",
+      "materials": "百年人参 ×3、百年灵芝 ×3",
+      "effect": ""
+    },
+    {
+      "id": "pill-heiyu-duanxu",
+      "title": "黑玉断续膏",
+      "materials": "药草 ×12、百年灵芝 ×6、虎骨 ×4",
+      "effect": ""
+    },
+    {
+      "id": "pill-tongpi",
+      "title": "铜皮丹",
+      "materials": "草药 ×16、赤铜 ×12",
+      "effect": ""
+    },
+    {
+      "id": "pill-liangu",
+      "title": "炼骨丹",
+      "materials": "黑铁 ×10、雪银 ×8、药草 ×16",
+      "effect": ""
+    },
+    {
+      "id": "pill-luanjin",
+      "title": "銮金丹",
+      "materials": "百年灵芝 ×5、紫金 ×8",
+      "effect": ""
+    },
+    {
+      "id": "pill-dufu-xuming",
+      "title": "杜馥续命药",
+      "materials": "千年人参 ×10、药草 ×8、雄黄酒 ×3、菩提果 ×1",
+      "effect": ""
+    },
+    {
+      "id": "pill-wuji",
+      "title": "无极丹",
+      "materials": "雪莲 ×1、千年灵芝 ×3、药草 ×6",
+      "effect": ""
+    },
+    {
+      "id": "pill-chilian",
+      "title": "赤练丹",
+      "materials": "蛇王卵 ×1、洞冥草 ×1、药草 ×5、虎骨 ×2",
+      "effect": ""
+    },
+    {
+      "id": "pill-zihua-qing",
+      "title": "紫华清丹",
+      "materials": "药草 ×8、百年人参 ×4、千年人参 ×2",
+      "effect": ""
+    },
+    {
+      "id": "pill-huoqi",
+      "title": "活气丸",
+      "materials": "千年人参 ×1、虎骨 ×2、药草 ×4",
+      "effect": ""
+    },
+    {
+      "id": "pill-ningshen",
+      "title": "宁神丹",
+      "materials": "灵芝 ×2、蜂蜜 ×1、药草 ×4",
+      "effect": ""
+    },
+    {
+      "id": "pill-xiaoru-zhongyao",
+      "title": "小茹中药",
+      "materials": "熊胆 ×10、雪莲 ×2、千年灵芝 ×8",
+      "effect": ""
+    },
+    {
+      "id": "pill-jiuyang-jiedu",
+      "title": "九阳解毒丹",
+      "materials": "药草 ×6、百年灵芝 ×3、千年人参 ×2、虎骨 ×3",
+      "effect": ""
+    },
+    {
+      "id": "pill-dabu-jiu",
+      "title": "大补酒",
+      "materials": "陈年女儿红 ×1、虎骨 ×5、蝮蛇 ×2",
+      "effect": ""
+    },
+    {
+      "id": "pill-huayu-qubing",
+      "title": "化瘀祛病丸",
+      "materials": "雪莲 ×1、千年灵芝 ×2、药草 ×4",
+      "effect": ""
+    },
+    {
+      "id": "pill-jinchuang",
+      "title": "金疮药",
+      "materials": "药草 ×5、人参 ×1、灵芝 ×1、虎骨 ×2",
+      "effect": ""
+    },
+    {
+      "id": "pill-sanchong-sancao",
+      "title": "三虫三草解药",
+      "materials": "药草 ×12、熊胆 ×5、雄黄酒 ×5、人参 ×2、灵芝 ×2",
+      "effect": ""
+    },
+    {
+      "id": "pill-shenxian-dao",
+      "title": "神仙倒",
+      "materials": "曼陀罗花 ×1",
+      "effect": ""
+    },
+    {
+      "id": "pill-mianxiang",
+      "title": "眠香丸",
+      "materials": "眠香草 ×5",
+      "effect": ""
+    },
+    {
+      "id": "pill-lingyun-dan2",
+      "title": "灵韵丹",
+      "materials": "药草 ×8、百年人参 ×2",
+      "effect": ""
     }
   ]
 }

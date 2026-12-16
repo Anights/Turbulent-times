@@ -1,70 +1,994 @@
 [
   {
-    "id": "ng-test-1",
-    "name": "测试内功·一行",
-    "grade": "S",
-    "rows": [
-      {
-        "label": "内功效果",
-        "value": "仅一条展开行：生命上限提高 15%。"
-      }
-    ]
-  },
-  {
-    "id": "ng-test-2",
-    "name": "测试内功·两行",
-    "grade": "A",
-    "rows": [
-      {
-        "label": "内功效果",
-        "value": "内息上限提高 20%。"
-      },
-      {
-        "label": "获取",
-        "value": "门派进阶任务链"
-      }
-    ]
-  },
-  {
-    "id": "ng-test-3",
-    "name": "测试内功·三行",
+    "id": "ng-tunagong",
+    "name": "吐纳功",
     "grade": "C",
     "rows": [
       {
         "label": "内功效果",
-        "value": "水中战斗时攻击提高 12%。"
-      },
-      {
-        "label": "修炼",
-        "value": "每日吐纳三周天，持续十日。"
+        "value": "气血增加20%·攻击增加15%·每回合回复12%气血"
       },
       {
         "label": "获取",
-        "value": "东海钓叟好感度 6 级"
+        "value": "洛阳武馆18000银两，汉阳主线（1本）"
       }
-    ]
+    ],
+    "sortHp": 20,
+    "sortAtk": 15,
+    "sortDamageReduction": 0,
+    "limited": false
   },
   {
-    "id": "ng-test-4",
-    "name": "测试内功·四行",
+    "id": "ng-qiyinshu",
+    "name": "气引术",
+    "grade": "C",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加20%·攻击增加10%·提高15%格挡几率"
+      },
+      {
+        "label": "获取",
+        "value": "洛阳武馆18000银两，汉阳支线（1本）"
+      }
+    ],
+    "sortHp": 20,
+    "sortAtk": 10,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-wuhuxinfa",
+    "name": "五虎心法",
+    "grade": "C",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "五虎断门刀威力增加50%·攻击增加16%·气血增加12%"
+      },
+      {
+        "label": "获取",
+        "value": "洛阳武馆18000银两"
+      }
+    ],
+    "sortHp": 12,
+    "sortAtk": 16,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-dulongxinfa",
+    "name": "毒龙心法",
+    "grade": "C",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "增加毒龙掌威力15%·攻击增加18%·气血增加15%·增加拳威力8%"
+      },
+      {
+        "label": "获取",
+        "value": "汉阳支线（1本）"
+      }
+    ],
+    "sortHp": 15,
+    "sortAtk": 18,
+    "sortDamageReduction": 0,
+    "limited": true
+  },
+  {
+    "id": "ng-zuowanggong",
+    "name": "坐忘功",
+    "grade": "B",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "增加气血22%·攻击增加20%·吸收8%伤害"
+      },
+      {
+        "label": "获取",
+        "value": "少林四罗汉、四首座传授（200功德）"
+      }
+    ],
+    "sortHp": 22,
+    "sortAtk": 20,
+    "sortDamageReduction": 8,
+    "limited": false
+  },
+  {
+    "id": "ng-wudangxinfa",
+    "name": "武当心法",
+    "grade": "B",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加20%·攻击增加22%·格档增加7%·每回合回复10%气血"
+      },
+      {
+        "label": "获取",
+        "value": "武当俞莲舟、宋远桥、张真人传授（160贡献）"
+      }
+    ],
+    "sortHp": 20,
+    "sortAtk": 22,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-taiyixinfa",
+    "name": "太乙心法",
+    "grade": "B",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "增加太乙门刀法威力5%·气血增加20%·攻击增加21%·增加刀法威力6%"
+      },
+      {
+        "label": "获取",
+        "value": "太乙无忧子、赤华上人传授（200贡献）"
+      }
+    ],
+    "sortHp": 20,
+    "sortAtk": 21,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-songshanxinfa",
+    "name": "嵩山心法",
+    "grade": "B",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加20%·拳威力增加5%·攻击增加20%·剑法威力提高5%"
+      },
+      {
+        "label": "获取",
+        "value": "嵩山商店38000银两，嵩山寒冰支线（1本）"
+      }
+    ],
+    "sortHp": 20,
+    "sortAtk": 20,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-huashanxinfa",
+    "name": "华山心法",
+    "grade": "B",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加18%·攻击增加25%·剑法威力增加8%（该条属性面板似未显示）"
+      },
+      {
+        "label": "获取",
+        "value": "华山劳德诺、宁女侠、封不平、岳掌门传授（200贡献）"
+      }
+    ],
+    "sortHp": 18,
+    "sortAtk": 25,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-shenghuojue",
+    "name": "圣火诀",
+    "grade": "B",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加18%·攻击增加24%·提高10%的暴击伤害·速度+4"
+      },
+      {
+        "label": "获取",
+        "value": "圣教铁骨道人、笑弥陀、金狮法王、白鹰法王传授（160贡献）"
+      }
+    ],
+    "sortHp": 18,
+    "sortAtk": 24,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-huntianzhenqi",
+    "name": "浑天真气",
+    "grade": "B",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "每回合回复气血15%·气血增加28%·攻击增加20%"
+      },
+      {
+        "label": "获取",
+        "value": "签到1本"
+      }
+    ],
+    "sortHp": 28,
+    "sortAtk": 20,
+    "sortDamageReduction": 0,
+    "limited": true
+  },
+  {
+    "id": "ng-emeixinfa",
+    "name": "峨眉心法",
+    "grade": "B",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加24%·攻击增加22%·闪避+5%·每回合回复10%气血"
+      },
+      {
+        "label": "获取",
+        "value": "峨眉静慧师太、静慈师太、妙空师太传授（160贡献）"
+      }
+    ],
+    "sortHp": 24,
+    "sortAtk": 22,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-shenzhaocanjing",
+    "name": "神照残经",
+    "grade": "B",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "战斗力竭之后复活一次（1回合）·气血增加22%·攻击增加20%"
+      },
+      {
+        "label": "获取",
+        "value": "襄阳（梅老头）支线（1本）"
+      }
+    ],
+    "sortHp": 22,
+    "sortAtk": 20,
+    "sortDamageReduction": 0,
+    "limited": true
+  },
+  {
+    "id": "ng-guiyuantunagong",
+    "name": "归元吐纳功",
+    "grade": "B",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加21%·攻击增加26%·每回合回复12%气血·拳掌威力+10%"
+      },
+      {
+        "label": "获取",
+        "value": "未开放"
+      }
+    ],
+    "sortHp": 21,
+    "sortAtk": 26,
+    "sortDamageReduction": 0,
+    "limited": null
+  },
+  {
+    "id": "ng-damoxinjing",
+    "name": "达摩心经",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加32%·攻击增加22%·每回合回复18%气血·提高10%免伤"
+      },
+      {
+        "label": "获取",
+        "value": "少林戒律院首座玄痛传授（1600功德110佛法），前置：坐忘功"
+      }
+    ],
+    "sortHp": 32,
+    "sortAtk": 22,
+    "sortDamageReduction": 10,
+    "limited": false
+  },
+  {
+    "id": "ng-shaoyangshengong",
+    "name": "少阳神功",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "增加气血30%·攻击增加25%·每回合回血22%"
+      },
+      {
+        "label": "获取",
+        "value": "少林达摩堂首座玄悲传授（1750功德100佛法），前置：坐忘功"
+      }
+    ],
+    "sortHp": 30,
+    "sortAtk": 25,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-xianglongfuxianggong",
+    "name": "降龙伏象功",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "增加气血24%·攻击增加28%·拳掌威力增加15%·暴击伤害提高30%"
+      },
+      {
+        "label": "获取",
+        "value": "少林般若堂首座玄难传授（1740功德90佛法），前置：坐忘功"
+      }
+    ],
+    "sortHp": 24,
+    "sortAtk": 28,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-aluohanshengong",
+    "name": "阿罗汉神功",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加22%·攻击增加28%·提高60%的暴击伤害"
+      },
+      {
+        "label": "获取",
+        "value": "少林罗汉堂首座玄苦传授（1680功德95佛法），前置：坐忘功"
+      }
+    ],
+    "sortHp": 22,
+    "sortAtk": 28,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-putixinjing",
+    "name": "菩提心经",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "增加气血21%·攻击增加20%·提高暴击伤害20%·刀法威力增加10%"
+      },
+      {
+        "label": "获取",
+        "value": "少林菩提院慧空尊者、慧虚尊者传授（1600功德），前置：坐忘功"
+      }
+    ],
+    "sortHp": 21,
+    "sortAtk": 20,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-tianyingjue",
+    "name": "天鹰诀",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加32%·攻击增加24%·每回合恢复22%的气血·暴击几率提高4%"
+      },
+      {
+        "label": "获取",
+        "value": "圣教白鹰法王传授（2000贡献），前置：圣火诀"
+      }
+    ],
+    "sortHp": 32,
+    "sortAtk": 24,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-jinshixiaotiangong",
+    "name": "金狮啸天功",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加26%·攻击增加30%·提高30%的暴击伤害·吸收24%的伤害·疯魔刀法威力+10%"
+      },
+      {
+        "label": "获取",
+        "value": "圣教金狮法王传授（2000贡献），前置：圣火诀"
+      }
+    ],
+    "sortHp": 26,
+    "sortAtk": 30,
+    "sortDamageReduction": 24,
+    "limited": false
+  },
+  {
+    "id": "ng-jiuzhuanxuangong",
+    "name": "九转玄功",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加30%·攻击增加26%·武当拳掌类武功增加威力15%·每回合回复20%气血"
+      },
+      {
+        "label": "获取",
+        "value": "武当俞莲舟、张真人传授（1750贡献200道学），前置：武当心法"
+      }
+    ],
+    "sortHp": 30,
+    "sortAtk": 26,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-xiantianwushanggangqi",
+    "name": "先天无上罡气",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加22%·攻击增加34%·武当剑法（含真武、太极）威力+15%·提高30%暴击伤害"
+      },
+      {
+        "label": "获取",
+        "value": "武当宋远桥、张三丰传授（1750贡献200道学），前置：武当心法"
+      }
+    ],
+    "sortHp": 22,
+    "sortAtk": 34,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-chunyangjue-a",
+    "name": "纯阳诀",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "太乙刀法威力+15%·气血增加24%·攻击增加28%·刀法威力+12%"
+      },
+      {
+        "label": "获取",
+        "value": "太乙赤华上人传授（2000贡献），前置：太乙心法"
+      }
+    ],
+    "sortHp": 24,
+    "sortAtk": 28,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-emeijiuyanggong",
+    "name": "峨眉九阳功",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "峨眉拳掌威力+15%·气血增加31%·攻击增加22%·每回合回复25%气血"
+      },
+      {
+        "label": "获取",
+        "value": "峨眉静慈师太、妙空师太传授（1750贡献200佛法），前置：峨眉心法"
+      }
+    ],
+    "sortHp": 31,
+    "sortAtk": 22,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-sunvzhoutiangong",
+    "name": "素女周天功",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "使用峨眉剑法时速度+10·攻击增加30%·气血增加23%·闪避+9%"
+      },
+      {
+        "label": "获取",
+        "value": "峨眉静慧师太传授（1800贡献190佛法），前置：峨眉心法"
+      }
+    ],
+    "sortHp": 23,
+    "sortAtk": 30,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-hunyuangong",
+    "name": "混元功",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "攻击增加28%·提高暴击伤害30%·气血增加20%·华山拳法威力+15%"
+      },
+      {
+        "label": "获取",
+        "value": "华山宁女侠、岳掌门传授（1800贡献），封不平传授（1640贡献），签到1本，前置：华山心法"
+      }
+    ],
+    "sortHp": 20,
+    "sortAtk": 28,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-taishangganyingjue",
+    "name": "太上感应诀",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "增加泰山武功威力20%·攻击增加30%·气血增加15%·提高暴击伤害50%"
+      },
+      {
+        "label": "获取",
+        "value": "泰山商店36000+48000银两"
+      }
+    ],
+    "sortHp": 15,
+    "sortAtk": 30,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-hanbingzhenqi",
+    "name": "寒冰真气",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "寒冰神掌威力+40%·攻击增加30%·气血增加26%·可到明华湖中心吸纳玄冰之气"
+      },
+      {
+        "label": "获取",
+        "value": "嵩山支线（200元宝，1本）"
+      }
+    ],
+    "sortHp": 26,
+    "sortAtk": 30,
+    "sortDamageReduction": 0,
+    "limited": true
+  },
+  {
+    "id": "ng-wudushenjing",
+    "name": "五毒神经",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加21%·攻击增加28%·五毒真气可提高五毒神掌100%毒劲·百毒不侵（免疫流血），大大提高五毒神掌速度"
+      },
+      {
+        "label": "获取",
+        "value": "福州（临安东郊蓖麻婆婆）苗灵儿支线（1本）"
+      }
+    ],
+    "sortHp": 21,
+    "sortAtk": 28,
+    "sortDamageReduction": 0,
+    "limited": true
+  },
+  {
+    "id": "ng-huiyueshengong",
+    "name": "辉月神功",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加30%·攻击增加18%·每回合回复21%的气血·提高12%的免疫伤害"
+      },
+      {
+        "label": "获取",
+        "value": "福州主线（1本），顺天盟主线（1本）"
+      }
+    ],
+    "sortHp": 30,
+    "sortAtk": 18,
+    "sortDamageReduction": 0,
+    "limited": true,
+    "limitCount": 2
+  },
+  {
+    "id": "ng-mizongliufa",
+    "name": "密宗六法",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加28%·攻击增加23%·暴击几率提高5%·免疫减速效果"
+      },
+      {
+        "label": "获取",
+        "value": "福州（经书）支线（1本）"
+      }
+    ],
+    "sortHp": 28,
+    "sortAtk": 23,
+    "sortDamageReduction": 0,
+    "limited": true
+  },
+  {
+    "id": "ng-shenyuangong",
+    "name": "神元功",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "攻击增加26%·气血增加26%·闪避+5%·战斗中每回合恢复18%"
+      },
+      {
+        "label": "获取",
+        "value": "签到1本"
+      }
+    ],
+    "sortHp": 26,
+    "sortAtk": 26,
+    "sortDamageReduction": 0,
+    "limited": true
+  },
+  {
+    "id": "ng-yangyuangong",
+    "name": "养元功",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "每回合回复45%的气血"
+      },
+      {
+        "label": "获取",
+        "value": "成都主线（4.12版本主线，1本）"
+      }
+    ],
+    "sortHp": 0,
+    "sortAtk": 0,
+    "sortDamageReduction": 0,
+    "limited": true
+  },
+  {
+    "id": "ng-baizhanjue",
+    "name": "百战决",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加27%·攻击增加22%·吸收20%的伤害·免疫流血效果·百胜刀法威力+15%"
+      },
+      {
+        "label": "获取",
+        "value": "长白山（大豆）支线（1本）"
+      }
+    ],
+    "sortHp": 27,
+    "sortAtk": 22,
+    "sortDamageReduction": 20,
+    "limited": true
+  },
+  {
+    "id": "ng-feiyangong",
+    "name": "飞燕功",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加16%·攻击增加24%·闪避增加18%·速度+9"
+      },
+      {
+        "label": "获取",
+        "value": "魔教（5.10版本）主线（1本）"
+      }
+    ],
+    "sortHp": 16,
+    "sortAtk": 24,
+    "sortDamageReduction": 0,
+    "limited": true
+  },
+  {
+    "id": "ng-kumushengong",
+    "name": "枯木神功",
+    "grade": "A",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加32%·攻击增加16%·每回合回复20%的气血·力竭之后1回合复活"
+      },
+      {
+        "label": "获取",
+        "value": "地宫李密爆航海图，福州码头乘船去灵石岛支线获得"
+      }
+    ],
+    "sortHp": 32,
+    "sortAtk": 16,
+    "sortDamageReduction": 0,
+    "limited": true
+  },
+  {
+    "id": "ng-qiankundanuoyi",
+    "name": "乾坤大挪移",
+    "grade": "S",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加42%·攻击增加38%·每回合回复36%气血·速度+14"
+      },
+      {
+        "label": "获取",
+        "value": "魔教支线（1本），聚宝阁448元，虎啸令"
+      }
+    ],
+    "sortHp": 42,
+    "sortAtk": 38,
+    "sortDamageReduction": 0,
+    "limited": true
+  },
+  {
+    "id": "ng-jiuyanghutishengong",
+    "name": "九阳护体神功",
+    "grade": "S",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "各类武功威力增加32%·气血增加40%·吸收伤害20%·每回合回复34%的气血"
+      },
+      {
+        "label": "获取",
+        "value": "男主藏经阁读经（佛法250-300，带文房四宝，1本），聚宝阁448元，虎啸令"
+      }
+    ],
+    "sortHp": 40,
+    "sortAtk": 0,
+    "sortDamageReduction": 20,
+    "limited": true
+  },
+  {
+    "id": "ng-shenzhaoxinjing",
+    "name": "神照心经",
+    "grade": "S",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加41%·攻击增加28%·每回合回复32%气血·死亡后1回合复活"
+      },
+      {
+        "label": "获取",
+        "value": "大理（玉佩）支线（1本），充值活动，聚宝阁448元，虎啸令"
+      }
+    ],
+    "sortHp": 41,
+    "sortAtk": 28,
+    "sortDamageReduction": 0,
+    "limited": true
+  },
+  {
+    "id": "ng-liangyixuanyuangong",
+    "name": "两仪玄元功",
+    "grade": "S",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "太虚神悟刀速度+20·太乙刀法威力+25%·免疫眩晕·气血增加38%·攻击增加38%·每回合恢复30%的气血"
+      },
+      {
+        "label": "获取",
+        "value": "聚宝阁购买"
+      }
+    ],
+    "sortHp": 38,
+    "sortAtk": 38,
+    "sortDamageReduction": 0,
+    "limited": true
+  },
+  {
+    "id": "ng-beimingshengong",
+    "name": "北冥神功",
+    "grade": "S",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加38%·攻击增加35%·吸收16%的伤害转化为气血（吸血）·免伤18%"
+      },
+      {
+        "label": "获取",
+        "value": "聚宝阁448元，虎啸令"
+      }
+    ],
+    "sortHp": 38,
+    "sortAtk": 35,
+    "sortDamageReduction": 18,
+    "limited": true
+  },
+  {
+    "id": "ng-manggushengong",
+    "name": "莽牯神功",
+    "grade": "S",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "每回合回复32%的气血·攻击增加34%·气血增加38%·反震30%的伤害给敌人"
+      },
+      {
+        "label": "获取",
+        "value": "人生目标绝世内功（1本），聚宝阁448元，虎啸令"
+      }
+    ],
+    "sortHp": 38,
+    "sortAtk": 34,
+    "sortDamageReduction": 0,
+    "limited": true
+  },
+  {
+    "id": "ng-linjishengong",
+    "name": "临济神功",
+    "grade": "S",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加36%·攻击增加34%·每回合恢复28%的气血·吸取12%的伤害（吸血）·免疫流血"
+      },
+      {
+        "label": "获取",
+        "value": "峨眉妙空师太传授（女主支线，7200贡献，1本），聚宝阁448元，虎啸令"
+      }
+    ],
+    "sortHp": 36,
+    "sortAtk": 34,
+    "sortDamageReduction": 0,
+    "limited": true
+  },
+  {
+    "id": "ng-zixiashengong",
+    "name": "紫霞神功",
+    "grade": "S",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加34%·攻击增加28%·每回合回复32%气血·提高暴击伤害10%·气宗剑法暴击+5%"
+      },
+      {
+        "label": "获取",
+        "value": "华山岳掌门传授（3450贡献300正气，1本），签到1本，聚宝阁448元，虎啸令，前置：华山心法"
+      }
+    ],
+    "sortHp": 34,
+    "sortAtk": 28,
+    "sortDamageReduction": 0,
+    "limited": true,
+    "limitCount": 2
+  },
+  {
+    "id": "ng-liheshengong",
+    "name": "离合神功",
+    "grade": "S",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "使用江湖绝顶剑法可增加威力20%·攻击增加32%·气血增加36%·暴击伤害提高60%"
+      },
+      {
+        "label": "获取",
+        "value": "聚宝阁购买；虎啸令兑换；击败无间暗狱转魄剑者徐湘妃后文字掉落"
+      }
+    ],
+    "sortHp": 36,
+    "sortAtk": 32,
+    "sortDamageReduction": 0,
+    "limited": true
+  },
+  {
+    "id": "ng-taixuanshengong",
+    "name": "太玄神功",
     "grade": "?",
     "rows": [
       {
         "label": "内功效果",
-        "value": "脱离战斗后生命恢复速度提高 50%。"
-      },
-      {
-        "label": "修炼",
-        "value": "晨昏定点行功，不得间断。"
-      },
-      {
-        "label": "克制",
-        "value": "对寒毒类负面状态抗性提高 30%。"
+        "value": "攻击增加40%·气血增加30%·提高暴击几率8%·提高暴击伤害100%"
       },
       {
         "label": "获取",
-        "value": "初始内功，新手赠送"
+        "value": "3000元宝名俊包1本，武道令1400奖励1本，聚宝阁448元，虎啸令"
       }
-    ]
+    ],
+    "sortHp": 30,
+    "sortAtk": 40,
+    "sortDamageReduction": 0,
+    "limited": true,
+    "limitCount": 2
+  },
+  {
+    "id": "ng-tianmoshengong",
+    "name": "天魔神功",
+    "grade": "S",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加42%·攻击增加38%·每回合恢复36%的气血·速度+14"
+      },
+      {
+        "label": "获取",
+        "value": "完成圣教相关任务"
+      }
+    ],
+    "sortHp": 42,
+    "sortAtk": 38,
+    "sortDamageReduction": 0,
+    "limited": false
+  },
+  {
+    "id": "ng-sanshiniepangong",
+    "name": "三世涅槃功",
+    "grade": "?",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加36%·攻击增加34%·吸收15%的伤害转化为气血（吸血）·力竭之后1回合复活"
+      },
+      {
+        "label": "获取",
+        "value": "太乙山三生石（三生塔）奇遇支线（1本）"
+      }
+    ],
+    "sortHp": 36,
+    "sortAtk": 34,
+    "sortDamageReduction": 0,
+    "limited": true
+  },
+  {
+    "id": "ng-chunyangjue-s",
+    "name": "纯阳诀",
+    "grade": "S",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加38%·攻击增加34%·每回合吸收18%伤害·每回合回复26%的气血"
+      },
+      {
+        "label": "获取",
+        "value": "福州主线S武换1本，聚宝阁448元，虎啸令"
+      }
+    ],
+    "sortHp": 38,
+    "sortAtk": 34,
+    "sortDamageReduction": 18,
+    "limited": false
+  },
+  {
+    "id": "ng-chunyangwujigong",
+    "name": "纯阳无极功",
+    "grade": "S",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加38%·攻击增加34%·每回合吸收18%伤害·每回合回复26%的气血"
+      },
+      {
+        "label": "获取",
+        "value": "武当拜师；未开放"
+      }
+    ],
+    "sortHp": 38,
+    "sortAtk": 34,
+    "sortDamageReduction": 18,
+    "limited": null,
+    "prereq": "武当心法"
+  },
+  {
+    "id": "ng-yijinjing",
+    "name": "易筋经神功",
+    "grade": "S",
+    "rows": [
+      {
+        "label": "内功效果",
+        "value": "气血增加38%·攻击增加37%·每回合回复20%气血·拳掌威力+30%"
+      },
+      {
+        "label": "获取",
+        "value": "未开放"
+      }
+    ],
+    "sortHp": 38,
+    "sortAtk": 37,
+    "sortDamageReduction": 0,
+    "limited": null
   }
 ]

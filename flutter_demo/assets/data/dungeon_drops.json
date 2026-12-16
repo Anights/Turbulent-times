@@ -1,23 +1,185 @@
 [
   {
-    "id": "dungeon-huxiaolin",
-    "name": "虎啸林",
+    "id": "dungeon-mingli",
+    "name": "冥离地宫",
     "bosses": [
       {
-        "id": "boss-hxl-1",
-        "name": "林间虎王",
+        "id": "boss-ml-1",
+        "name": "铁马双煞",
+        "drops": []
+      },
+      {
+        "id": "boss-ml-2",
+        "name": "火行者",
+        "drops": []
+      },
+      {
+        "id": "boss-ml-3",
+        "name": "血狼陆杀",
+        "drops": []
+      },
+      {
+        "id": "boss-ml-4",
+        "name": "媚骨妖女苏离儿",
+        "drops": []
+      },
+      {
+        "id": "boss-ml-5",
+        "name": "嵩山派雷凌志/雪凌云",
         "drops": [
-          { "name": "虎啸刀法残页", "attribute": "刀法·残页", "method": "宝箱掉落" },
-          { "name": "兽皮护腕", "attribute": "装备·手腕", "method": "宝箱掉落" },
-          { "name": "虎骨膏", "attribute": "丹药·回复", "method": "飘字掉落" }
+          { "name": "A大嵩阳掌法残页", "attribute": "掌法·残页", "method": "战斗后文字掉落" }
         ]
       },
       {
-        "id": "boss-hxl-2",
-        "name": "黑风寨主",
+        "id": "boss-ml-6",
+        "name": "日沉阁元老李密",
+        "drops": []
+      },
+      {
+        "id": "boss-ml-7",
+        "name": "华山拜徒严剑云",
+        "drops": []
+      },
+      {
+        "id": "boss-ml-8",
+        "name": "邪僧五兄弟（真暘/真淫/真贪/真色/真杀）",
+        "drops": []
+      },
+      {
+        "id": "boss-ml-9",
+        "name": "魔刀赤心真人",
+        "drops": []
+      },
+      {
+        "id": "boss-ml-10",
+        "name": "玄女素心",
         "drops": [
-          { "name": "黑风令", "attribute": "任务道具", "method": "Boss掉落" },
-          { "name": "精铁剑胚", "attribute": "材料·锻造", "method": "Boss掉落" }
+          { "name": "A太极剑法残页", "attribute": "剑法·残页", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-ml-11",
+        "name": "杀手墨军",
+        "drops": [
+          { "name": "S真武七截剑", "attribute": "剑法", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-ml-12",
+        "name": "龙虎门统领依天",
+        "drops": [
+          { "name": "S降龙十八掌残页", "attribute": "掌法·残页", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-ml-13",
+        "name": "勾魂双邪",
+        "drops": []
+      },
+      {
+        "id": "boss-ml-14",
+        "name": "百万剑共主支离",
+        "drops": [
+          { "name": "S武器-支离", "attribute": "武器·剑", "method": "战斗结束回地宫后几率获得（飘黄字提示）" }
+        ]
+      },
+      {
+        "id": "boss-ml-15",
+        "name": "王赵蝻/王赵梭",
+        "drops": [
+          { "name": "A百胜刀法残页", "attribute": "刀法·残页", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-ml-16",
+        "name": "麒麟真人",
+        "drops": []
+      },
+      {
+        "id": "boss-ml-17",
+        "name": "天魔 落阳",
+        "drops": [
+          { "name": "A燃木刀法残页", "attribute": "刀法·残页", "method": "战斗后文字掉落" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dungeon-wudangwulongta",
+    "name": "武当五龙塔",
+    "bosses": [
+      {
+        "id": "boss-wd-1",
+        "name": "古天音",
+        "drops": [
+          { "name": "天音腕S", "attribute": "装备·手腕", "method": "结束掉落" }
+        ]
+      },
+      {
+        "id": "boss-wd-2",
+        "name": "拘魂老祖",
+        "drops": [
+          { "name": "燃木残页", "attribute": "刀法·残页", "method": "结束掉落" }
+        ]
+      },
+      {
+        "id": "boss-wd-3",
+        "name": "泰漠",
+        "drops": [
+          { "name": "紫金戒指A", "attribute": "装备·戒指", "method": "结束掉落" },
+          { "name": "宝石", "attribute": "材料", "method": "结束掉落" }
+        ]
+      },
+      {
+        "id": "boss-wd-4",
+        "name": "叶豪/林东",
+        "drops": [
+          { "name": "醉梦神拳S整本", "attribute": "拳法·整本", "method": "结束掉落" }
+        ]
+      },
+      {
+        "id": "boss-wd-5",
+        "name": "刹帝利",
+        "drops": [
+          { "name": "归元衫A", "attribute": "装备·衣服", "method": "结束掉落" }
+        ]
+      },
+      {
+        "id": "boss-wd-6",
+        "name": "徐舒明",
+        "drops": [
+          { "name": "真武残页", "attribute": "剑法·残页", "method": "结束掉落" },
+          { "name": "宝石", "attribute": "材料", "method": "结束掉落" }
+        ]
+      },
+      {
+        "id": "boss-wd-7",
+        "name": "葛无道",
+        "drops": [
+          { "name": "玄铁护腕A", "attribute": "装备·手腕", "method": "结束掉落" }
+        ]
+      },
+      {
+        "id": "boss-wd-8",
+        "name": "苗青霜",
+        "drops": [
+          { "name": "修罗刀A", "attribute": "武器·刀", "method": "结束掉落" }
+        ]
+      },
+      {
+        "id": "boss-wd-9",
+        "name": "赢荒",
+        "drops": [
+          { "name": "降龙残页", "attribute": "掌法·残页", "method": "结束掉落" },
+          { "name": "宝石", "attribute": "材料", "method": "结束掉落" }
+        ]
+      },
+      {
+        "id": "boss-wd-10",
+        "name": "神龙教主",
+        "drops": [
+          { "name": "吹雪剑A", "attribute": "武器·剑", "method": "结束掉落" },
+          { "name": "镇龙", "attribute": "装备/道具", "method": "结束掉落" }
         ]
       }
     ]
@@ -28,21 +190,206 @@
     "bosses": [
       {
         "id": "boss-xwd-1",
-        "name": "盗神 袁幽冥",
+        "name": "盗圣",
         "drops": [
-          { "name": "A百胜刀法残页", "attribute": "宝箱掉落", "method": "宝箱掉落" },
-          { "name": "A残月刀", "attribute": "宝箱掉落", "method": "宝箱掉落" },
-          { "name": "盗神宝箱概率获得 S擒龙功", "attribute": "飘字掉落", "method": "飘字掉落" },
-          { "name": "八卦图解-贰", "attribute": "飘字掉落", "method": "飘字掉落" }
+          { "name": "百胜刀法残页A", "attribute": "刀法·残页", "method": "战斗后文字掉落" },
+          { "name": "残月刀", "attribute": "武器·刀", "method": "战斗后文字掉落" },
+          { "name": "八卦图解", "attribute": "道具", "method": "战斗后文字掉落" }
         ]
       },
       {
         "id": "boss-xwd-2",
-        "name": "漕帮帮主 魏鸿",
+        "name": "魏鸿",
         "drops": [
-          { "name": "漕运图谱", "attribute": "书法·残卷", "method": "宝箱掉落" },
-          { "name": "缴获的税银箱", "attribute": "货币·银两", "method": "Boss掉落" },
-          { "name": "玄武鳞片", "attribute": "材料·锻造", "method": "Boss掉落" }
+          { "name": "太极剑法残页A", "attribute": "剑法·残页", "method": "战斗后文字掉落" },
+          { "name": "乌缕衣", "attribute": "装备·衣服", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-xwd-3",
+        "name": "邪神",
+        "drops": [
+          { "name": "降龙掌法残页S", "attribute": "掌法·残页", "method": "战斗后文字掉落" },
+          { "name": "青云戒", "attribute": "装备·戒指", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-xwd-4",
+        "name": "武僧",
+        "drops": [
+          { "name": "真武七截剑残页S", "attribute": "剑法·残页", "method": "战斗后文字掉落" },
+          { "name": "归元衫", "attribute": "装备·衣服", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-xwd-5",
+        "name": "白鹿谷主",
+        "drops": [
+          { "name": "大嵩阳掌残页A", "attribute": "掌法·残页", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-xwd-6",
+        "name": "霹雳堂主",
+        "drops": [
+          { "name": "寒冰掌法残页A", "attribute": "掌法·残页", "method": "战斗后文字掉落" },
+          { "name": "紫金宝戒", "attribute": "装备·戒指", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-xwd-7",
+        "name": "彩蝶轩圣女",
+        "drops": [
+          { "name": "燃木刀法残页S", "attribute": "刀法·残页", "method": "战斗后文字掉落" },
+          { "name": "青云护手/冰魄手套", "attribute": "装备·护手", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-xwd-8",
+        "name": "玄武尊者",
+        "drops": [
+          { "name": "未知残页", "attribute": "武功·残页", "method": "战斗后文字掉落" },
+          { "name": "冰魄手套", "attribute": "装备·护手", "method": "战斗后文字掉落" },
+          { "name": "玄武宝甲", "attribute": "装备·铠甲", "method": "战斗后文字掉落" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dungeon-fengming",
+    "name": "凤鸣山副本",
+    "bosses": [
+      {
+        "id": "boss-fm-1",
+        "name": "白无常 谢必安",
+        "drops": [
+          { "name": "子午万寿丹", "attribute": "丹药", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-fm-2",
+        "name": "鬼面头陀 刘青",
+        "drops": [
+          { "name": "乌缕衣", "attribute": "装备·衣服", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-fm-3",
+        "name": "明心先生 林秀成",
+        "drops": [
+          { "name": "龙跃丹", "attribute": "丹药", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-fm-4",
+        "name": "紫阳真人",
+        "drops": [
+          { "name": "邀月丹", "attribute": "丹药", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-fm-5",
+        "name": "混世魔王 柯天瑞",
+        "drops": [
+          { "name": "吹雪剑", "attribute": "武器·剑", "method": "宝箱掉落" },
+          { "name": "邪魔之血/天魔令", "attribute": "道具", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-fm-6",
+        "name": "神子 戴鸿飞",
+        "drops": [
+          { "name": "风翔靴", "attribute": "装备·鞋子", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-fm-7",
+        "name": "拜火教主 戴炎",
+        "drops": [
+          { "name": "S剑法玄天绝剑", "attribute": "剑法", "method": "Boss掉落" }
+        ]
+      },
+      {
+        "id": "boss-fm-8",
+        "name": "玄天绝剑 谢无双",
+        "drops": [
+          { "name": "朱雀戒", "attribute": "装备·戒指", "method": "战斗后文字掉落" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dungeon-wujian",
+    "name": "无间地狱",
+    "bosses": [
+      {
+        "id": "boss-wj-1",
+        "name": "鬼书生",
+        "drops": [
+          { "name": "赤血戒", "attribute": "装备·戒指", "method": "宝箱掉落" }
+        ]
+      },
+      {
+        "id": "boss-wj-2",
+        "name": "奔雷盟主 雷震",
+        "drops": [
+          { "name": "奔雷拳套", "attribute": "装备·拳套", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-wj-3",
+        "name": "墓王钟离/盗圣何偷月",
+        "drops": [
+          { "name": "盗圣集", "attribute": "道具", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-wj-4",
+        "name": "万花会 沈蝶衣",
+        "drops": [
+          { "name": "E万花剑法残页", "attribute": "剑法·残页", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-wj-5",
+        "name": "贺伊",
+        "drops": [
+          { "name": "A寒冰掌法残页", "attribute": "掌法·残页", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-wj-6",
+        "name": "骷髅神捕 白无常/黑无常",
+        "drops": [
+          { "name": "A百胜刀法残页", "attribute": "刀法·残页", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-wj-7",
+        "name": "凌霄",
+        "drops": [
+          { "name": "凌霄戒", "attribute": "装备·戒指", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-wj-8",
+        "name": "妙真师太",
+        "drops": [
+          { "name": "S邀月袈裟", "attribute": "装备·衣服", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-wj-9",
+        "name": "绳剑刺客 徐湘妃",
+        "drops": [
+          { "name": "S真武残页", "attribute": "剑法·残页", "method": "战斗后文字掉落" }
+        ]
+      },
+      {
+        "id": "boss-wj-10",
+        "name": "血衣神捕 阚人异",
+        "drops": [
+          { "name": "青冥剑", "attribute": "武器·剑", "method": "战斗后文字掉落" }
         ]
       }
     ]

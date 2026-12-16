@@ -343,12 +343,20 @@ class NeigongEntry {
     required this.name,
     required this.grade,
     required this.rows,
+    this.sortHp = 0,
+    this.sortAtk = 0,
+    this.sortDamageReduction = 0,
   });
 
   final String id;
   final String name;
   final String grade;
   final List<(String, String)> rows;
+
+  // 排序用：从内功效果文本预提取的百分比数值（气血/攻击/免伤），无对应加成为 0。
+  final int sortHp;
+  final int sortAtk;
+  final int sortDamageReduction;
 
   factory NeigongEntry.fromJson(Map<String, dynamic> json) => NeigongEntry(
         id: json['id'] as String,
@@ -360,6 +368,9 @@ class NeigongEntry {
                   r['value'] as String? ?? '',
                 ))
             .toList(),
+        sortHp: json['sortHp'] as int? ?? 0,
+        sortAtk: json['sortAtk'] as int? ?? 0,
+        sortDamageReduction: json['sortDamageReduction'] as int? ?? 0,
       );
 }
 
@@ -402,6 +413,7 @@ class FilterOptions {
     this.status = const [],
     this.characterSorts = const [],
     this.skillSorts = const [],
+    this.neigongSorts = const [],
     this.allMapLabel = '全部地图',
     this.allTypeLabel = '全部类型',
   });
@@ -415,6 +427,7 @@ class FilterOptions {
   final List<String> status;
   final List<String> characterSorts;
   final List<String> skillSorts;
+  final List<String> neigongSorts;
   final String allMapLabel;
   final String allTypeLabel;
 
@@ -429,6 +442,8 @@ class FilterOptions {
         characterSorts: (json['characterSorts'] as List<dynamic>? ?? const [])
             .cast<String>(),
         skillSorts: (json['skillSorts'] as List<dynamic>? ?? const [])
+            .cast<String>(),
+        neigongSorts: (json['neigongSorts'] as List<dynamic>? ?? const [])
             .cast<String>(),
         allMapLabel: json['allMapLabel'] as String? ?? '全部地图',
         allTypeLabel: json['allTypeLabel'] as String? ?? '全部类型',

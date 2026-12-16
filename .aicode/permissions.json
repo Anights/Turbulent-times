@@ -6,7 +6,13 @@
             "Bash(sed)",
             "Bash(grep)",
             "Bash(head)",
-            "terminal"
+            "terminal",
+            "terminal(export)",
+            "terminal(cd)",
+            "terminal(flutter)",
+            "Bash(cp)",
+            "Bash(ls)",
+            "Bash(date)"
         ],
         "deny": []
     }
