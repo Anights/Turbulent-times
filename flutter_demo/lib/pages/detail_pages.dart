@@ -17,10 +17,15 @@ class CharacterDetailPage extends StatelessWidget {
         title: Text(character.name),
         actions: [FavoriteButton(id: 'char:${character.id}')],
       ),
-      body: ListView(
+      body: ListView.builder(
         padding: const EdgeInsets.all(20),
-        children: [
-          Row(
+        itemCount: character.skills.length + 1,
+        itemBuilder: (context, index) {
+          if (index == 0) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
@@ -104,9 +109,15 @@ class CharacterDetailPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          for (final (i, skill) in character.skills.indexed) ...[
-            if (i > 0) const SizedBox(height: 10),
-            ListCard(
+              ],
+            );
+          }
+          final skill = character.skills[index - 1];
+          return Padding(
+            padding: EdgeInsets.only(
+              bottom: index < character.skills.length ? 10 : 0,
+            ),
+            child: ListCard(
               child: Padding(
                 padding: const EdgeInsets.all(14),
                 child: Column(
@@ -133,8 +144,8 @@ class CharacterDetailPage extends StatelessWidget {
                 ),
               ),
             ),
-          ],
-        ],
+          );
+        },
       ),
     );
   }
@@ -158,11 +169,21 @@ class SkillDetailPage extends StatelessWidget {
         centerTitle: true,
         actions: [FavoriteButton(id: 'skill:${skill.id}')],
       ),
-      body: ListView(
+      body: ListView.separated(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-        children: [
-          // 名称与标签卡片
-          Container(
+        itemCount: 3,
+        separatorBuilder: (_, __) => const SizedBox(height: 12),
+        itemBuilder: (context, index) => switch (index) {
+          0 => _nameCard(),
+          1 => _statCard(),
+          _ => _effectCard(effectItems),
+        },
+      ),
+    );
+  }
+
+  Widget _nameCard() {
+    return Container(
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
@@ -218,10 +239,11 @@ class SkillDetailPage extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-          const SizedBox(height: 12),
-          // 基础数值卡片
-          Container(
+          );
+  }
+
+  Widget _statCard() {
+    return Container(
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
@@ -270,10 +292,11 @@ class SkillDetailPage extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-          const SizedBox(height: 12),
-          // 特殊效果卡片（浅灰背景）
-          Container(
+          );
+  }
+
+  Widget _effectCard(List<String> effectItems) {
+    return Container(
             decoration: BoxDecoration(
               color: _cardBg,
               borderRadius: BorderRadius.circular(12),
@@ -344,10 +367,7 @@ class SkillDetailPage extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-        ],
-      ),
-    );
+          );
   }
 
   Widget _pill(String text) {
@@ -398,7 +418,7 @@ class SkillDetailPage extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              fontSize: 20,
+              fontSize: 15,
               fontWeight: FontWeight.w800,
               color: highlight ? primary : ink,
             ),
@@ -424,22 +444,33 @@ class NeigongDetailPage extends StatelessWidget {
         title: Text(entry.name),
         actions: [FavoriteButton(id: 'neigong:${entry.id}')],
       ),
-      body: ListView(
+      body: ListView.builder(
         padding: const EdgeInsets.all(20),
-        children: [
-          Text(
-            entry.name,
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w800,
-              color: ink,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(entry.grade, style: const TextStyle(fontSize: 14, color: sub)),
-          const SizedBox(height: 20),
-          for (final (i, (label, value)) in entry.rows.indexed) ...[
-            if (value.isEmpty) const SizedBox.shrink() else ...[
+        itemCount: entry.rows.length + 4,
+        itemBuilder: (context, index) {
+          switch (index) {
+            case 0:
+              return Text(
+                entry.name,
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w800,
+                  color: ink,
+                ),
+              );
+            case 1:
+              return const SizedBox(height: 8);
+            case 2:
+              return Text(entry.grade, style: const TextStyle(fontSize: 14, color: sub));
+            case 3:
+              return const SizedBox(height: 20);
+          }
+          final i = index - 4;
+          final (label, value) = entry.rows[i];
+          if (value.isEmpty) return const SizedBox.shrink();
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               Text(
                 label,
                 style: const TextStyle(
@@ -454,8 +485,8 @@ class NeigongDetailPage extends StatelessWidget {
               ),
               if (i < entry.rows.length - 1) const SizedBox(height: 20),
             ],
-          ],
-        ],
+          );
+        },
       ),
     );
   }
@@ -473,22 +504,33 @@ class EquipmentDetailPage extends StatelessWidget {
         title: Text(entry.name),
         actions: [FavoriteButton(id: 'equipment:${entry.id}')],
       ),
-      body: ListView(
+      body: ListView.builder(
         padding: const EdgeInsets.all(20),
-        children: [
-          Text(
-            entry.name,
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w800,
-              color: ink,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(entry.grade.isEmpty ? '?' : entry.grade, style: const TextStyle(fontSize: 14, color: sub)),
-          const SizedBox(height: 20),
-          for (final (i, (label, value)) in entry.rows.indexed) ...[
-            if (value.isEmpty) const SizedBox.shrink() else ...[
+        itemCount: entry.rows.length + 4,
+        itemBuilder: (context, index) {
+          switch (index) {
+            case 0:
+              return Text(
+                entry.name,
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w800,
+                  color: ink,
+                ),
+              );
+            case 1:
+              return const SizedBox(height: 8);
+            case 2:
+              return Text(entry.grade.isEmpty ? '?' : entry.grade, style: const TextStyle(fontSize: 14, color: sub));
+            case 3:
+              return const SizedBox(height: 20);
+          }
+          final i = index - 4;
+          final (label, value) = entry.rows[i];
+          if (value.isEmpty) return const SizedBox.shrink();
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               Text(
                 label,
                 style: const TextStyle(
@@ -503,8 +545,8 @@ class EquipmentDetailPage extends StatelessWidget {
               ),
               if (i < entry.rows.length - 1) const SizedBox(height: 20),
             ],
-          ],
-        ],
+          );
+        },
       ),
     );
   }
@@ -522,20 +564,27 @@ class CraftDetailPage extends StatelessWidget {
         title: Text(entry.name),
         actions: [FavoriteButton(id: 'craft:${entry.id}')],
       ),
-      body: ListView(
+      body: ListView.builder(
         padding: const EdgeInsets.all(20),
-        children: [
-          Text(
-            entry.name,
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w800,
-              color: ink,
-            ),
-          ),
-          const SizedBox(height: 20),
-          for (final (i, (label, value)) in entry.rows.indexed) ...[
-            if (value.isEmpty) const SizedBox.shrink() else ...[
+        itemCount: entry.rows.length + 2,
+        itemBuilder: (context, index) {
+          if (index == 0) {
+            return Text(
+              entry.name,
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                color: ink,
+              ),
+            );
+          }
+          if (index == 1) return const SizedBox(height: 20);
+          final i = index - 2;
+          final (label, value) = entry.rows[i];
+          if (value.isEmpty) return const SizedBox.shrink();
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               Text(
                 label,
                 style: const TextStyle(
@@ -550,8 +599,8 @@ class CraftDetailPage extends StatelessWidget {
               ),
               if (i < entry.rows.length - 1) const SizedBox(height: 20),
             ],
-          ],
-        ],
+          );
+        },
       ),
     );
   }
@@ -569,20 +618,27 @@ class TalentDetailPage extends StatelessWidget {
         title: Text(entry.name),
         actions: [FavoriteButton(id: 'talent:${entry.id}')],
       ),
-      body: ListView(
+      body: ListView.builder(
         padding: const EdgeInsets.all(20),
-        children: [
-          Text(
-            entry.name,
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w800,
-              color: ink,
-            ),
-          ),
-          const SizedBox(height: 20),
-          for (final (i, (label, value)) in entry.rows.indexed) ...[
-            if (value.isEmpty) const SizedBox.shrink() else ...[
+        itemCount: entry.rows.length + 2,
+        itemBuilder: (context, index) {
+          if (index == 0) {
+            return Text(
+              entry.name,
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                color: ink,
+              ),
+            );
+          }
+          if (index == 1) return const SizedBox(height: 20);
+          final i = index - 2;
+          final (label, value) = entry.rows[i];
+          if (value.isEmpty) return const SizedBox.shrink();
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               Text(
                 label,
                 style: const TextStyle(
@@ -597,8 +653,8 @@ class TalentDetailPage extends StatelessWidget {
               ),
               if (i < entry.rows.length - 1) const SizedBox(height: 20),
             ],
-          ],
-        ],
+          );
+        },
       ),
     );
   }

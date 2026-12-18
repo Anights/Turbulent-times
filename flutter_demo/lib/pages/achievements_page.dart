@@ -11,49 +11,25 @@ class AchievementPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final data = AppDataScope.of(context);
     final achievements = data.achievements;
-    final done = achievements.where((a) => a.done).length;
-    final progress = achievements.isEmpty
-        ? 0.0
-        : done / achievements.length;
 
     return Scaffold(
       appBar: AppBar(title: const Text('成就橱窗')),
-      body: ListView(
+      body: ListView.builder(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-        children: [
-          ListCard(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '$done / ${achievements.length} 已解锁',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w800,
-                      color: ink,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(6),
-                    child: LinearProgressIndicator(
-                      value: progress,
-                      minHeight: 8,
-                      backgroundColor: chipBg,
-                      valueColor:
-                          const AlwaysStoppedAnimation<Color>(primary),
-                    ),
-                  ),
-                ],
-              ),
+        itemCount: achievements.length + 1,
+        itemBuilder: (context, index) {
+          if (index == 0) {
+            return const Padding(
+              padding: EdgeInsets.only(bottom: 12),
+              child: _AchievementProgressCard(),
+            );
+          }
+          final achievement = achievements[index - 1];
+          return Padding(
+            padding: EdgeInsets.only(
+              bottom: index < achievements.length ? 10 : 0,
             ),
-          ),
-          const SizedBox(height: 12),
-          for (final (i, achievement) in achievements.indexed) ...[
-            if (i > 0) const SizedBox(height: 10),
-            ListCard(
+            child: ListCard(
               child: Padding(
                 padding: const EdgeInsets.all(14),
                 child: Row(
@@ -97,8 +73,51 @@ class AchievementPage extends StatelessWidget {
                 ),
               ),
             ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _AchievementProgressCard extends StatelessWidget {
+  const _AchievementProgressCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final data = AppDataScope.of(context);
+    final achievements = data.achievements;
+    final done = achievements.where((a) => a.done).length;
+    final progress = achievements.isEmpty
+        ? 0.0
+        : done / achievements.length;
+
+    return ListCard(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '$done / ${achievements.length} 已解锁',
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                color: ink,
+              ),
+            ),
+            const SizedBox(height: 10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: LinearProgressIndicator(
+                value: progress,
+                minHeight: 8,
+                backgroundColor: chipBg,
+                valueColor: const AlwaysStoppedAnimation<Color>(primary),
+              ),
+            ),
           ],
-        ],
+        ),
       ),
     );
   }

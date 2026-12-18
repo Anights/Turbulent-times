@@ -952,17 +952,15 @@ class _CompendiumPageState extends State<CompendiumPage> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        SizedBox(
-                                          width: 72,
-                                          child: Text(
-                                            label,
-                                            style: const TextStyle(
-                                              fontSize: 13,
-                                              fontWeight: FontWeight.w700,
-                                              color: primary,
-                                            ),
+                                        Text(
+                                          label,
+                                          style: const TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w700,
+                                            color: primary,
                                           ),
                                         ),
+                                        const SizedBox(width: 12),
                                         Expanded(
                                           child: Text(
                                             value,
@@ -1208,7 +1206,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
       id: 'equipment:${entry.id}',
       name: entry.name,
       badge: entry.grade.isEmpty ? null : entry.grade,
-      summary: entry.rows.firstOrNull?.$2 ?? '',
+      summary: entry.tag,
       rows: entry.rows,
     );
   }

@@ -5,44 +5,37 @@
     {
       "id": "recipe-jiucai-jidan",
       "title": "韭菜炒鸡蛋",
-      "materials": "韭菜 ×3、鸡蛋 ×2",
-      "effect": ""
+      "materials": "韭菜 ×3、鸡蛋 ×2"
     },
     {
       "id": "recipe-chao-qingcai",
       "title": "炒青菜",
-      "materials": "青菜 ×4",
-      "effect": ""
+      "materials": "青菜 ×4"
     },
     {
       "id": "recipe-huiguorou",
       "title": "回锅肉",
-      "materials": "猪肉 ×2、酱油 ×1、蒜苗 ×2",
-      "effect": ""
+      "materials": "猪肉 ×2、酱油 ×1、蒜苗 ×2"
     },
     {
       "id": "recipe-suancai-tudousi",
       "title": "酸辣土豆丝",
-      "materials": "土豆 ×3、陈醋 ×1、辣椒 ×1",
-      "effect": ""
+      "materials": "土豆 ×3、陈醋 ×1、辣椒 ×1"
     },
     {
       "id": "recipe-jiyu-doufutang",
       "title": "鲫鱼豆腐汤",
-      "materials": "鲫鱼 ×2、豆腐 ×2",
-      "effect": ""
+      "materials": "鲫鱼 ×2、豆腐 ×2"
     },
     {
       "id": "recipe-zhusun-wuhuarou",
       "title": "竹笋五花肉",
-      "materials": "蒜苗 ×2、竹笋 ×2、猪肉 ×1、酱油 ×1",
-      "effect": ""
+      "materials": "蒜苗 ×2、竹笋 ×2、猪肉 ×1、酱油 ×1"
     },
     {
       "id": "recipe-shaoji",
       "title": "烧鸡",
-      "materials": "鸡肉 ×1、酱油 ×1、辣椒 ×1、竹笋 ×1、蒜苗 ×1、荷叶 ×2",
-      "effect": ""
+      "materials": "鸡肉 ×1、酱油 ×1、辣椒 ×1、竹笋 ×1、蒜苗 ×1、荷叶 ×2"
     }
   ]
 }

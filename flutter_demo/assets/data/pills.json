@@ -5,200 +5,197 @@
     {
       "id": "pill-qubing",
       "title": "祛病丸",
-      "materials": "草药 ×2",
-      "effect": ""
+      "materials": "草药 ×2"
     },
     {
       "id": "pill-renshen-qubing",
       "title": "人参祛病丸",
-      "materials": "草药 ×2、人参 ×1",
-      "effect": ""
+      "materials": "草药 ×2、人参 ×1"
     },
     {
       "id": "pill-lingzhi-qubing",
       "title": "灵芝祛病丸",
-      "materials": "草药 ×2、灵芝 ×1",
-      "effect": ""
+      "materials": "草药 ×2、灵芝 ×1"
     },
     {
       "id": "pill-baicao",
       "title": "百草丸",
-      "materials": "药草 ×8",
-      "effect": ""
+      "materials": "药草 ×8"
     },
     {
       "id": "pill-baishen",
       "title": "百参丸",
-      "materials": "药草 ×5、人参 ×1",
-      "effect": ""
+      "materials": "药草 ×5、人参 ×1"
     },
     {
       "id": "pill-lingzhi-san",
       "title": "灵芝散",
-      "materials": "药草 ×5、灵芝 ×1",
-      "effect": ""
+      "materials": "药草 ×5、灵芝 ×1"
     },
     {
       "id": "pill-xiongdan",
       "title": "熊胆丸",
-      "materials": "药材 ×10、熊胆 ×3",
-      "effect": ""
+      "materials": "药材 ×10、熊胆 ×3"
     },
     {
       "id": "pill-lingyun",
       "title": "灵蕴丹",
-      "materials": "药草 ×8、百年人参 ×2",
-      "effect": ""
+      "materials": "药草 ×8、百年人参 ×2"
     },
     {
       "id": "pill-tongmai",
       "title": "通脉丹",
-      "materials": "药草 ×6、百年灵芝 ×3",
-      "effect": ""
+      "materials": "药草 ×6、百年灵芝 ×3"
     },
     {
       "id": "pill-shiquan-dabu",
       "title": "十全大补丸",
-      "materials": "药草 ×8、人参 ×3、灵芝 ×3",
-      "effect": ""
+      "materials": "药草 ×8、人参 ×3、灵芝 ×3"
     },
     {
       "id": "pill-zhuanggu-yao",
       "title": "壮骨药",
-      "materials": "烧刀子 ×3、药草 ×10、虎骨 ×1",
-      "effect": ""
+      "materials": "烧刀子 ×3、药草 ×10、虎骨 ×1"
     },
     {
       "id": "pill-yanyang",
       "title": "炎阳丹",
-      "materials": "千年人参 ×1、百年人参 ×6、硫磺 ×10、雄黄酒 ×10",
-      "effect": ""
+      "materials": "千年人参 ×1、百年人参 ×6、硫磺 ×10、雄黄酒 ×10"
     },
     {
       "id": "pill-wangbofen-jieyao",
       "title": "王伯奋解药",
-      "materials": "药草 ×12、熊胆 ×5、雄黄酒 ×5、人参 ×2、灵芝 ×2",
-      "effect": ""
+      "materials": "药草 ×12、熊胆 ×5、雄黄酒 ×5、人参 ×2、灵芝 ×2"
     },
     {
       "id": "pill-hunyuan",
       "title": "混元丹",
-      "materials": "百年人参 ×3、百年灵芝 ×3",
-      "effect": ""
+      "materials": "百年人参 ×3、百年灵芝 ×3"
     },
     {
       "id": "pill-heiyu-duanxu",
       "title": "黑玉断续膏",
-      "materials": "药草 ×12、百年灵芝 ×6、虎骨 ×4",
-      "effect": ""
+      "materials": "药草 ×12、百年灵芝 ×6、虎骨 ×4"
     },
     {
       "id": "pill-tongpi",
       "title": "铜皮丹",
-      "materials": "草药 ×16、赤铜 ×12",
-      "effect": ""
+      "materials": "草药 ×16、赤铜 ×12"
     },
     {
       "id": "pill-liangu",
       "title": "炼骨丹",
-      "materials": "黑铁 ×10、雪银 ×8、药草 ×16",
-      "effect": ""
+      "materials": "黑铁 ×10、雪银 ×8、药草 ×16"
     },
     {
       "id": "pill-luanjin",
       "title": "銮金丹",
-      "materials": "百年灵芝 ×5、紫金 ×8",
-      "effect": ""
+      "materials": "百年灵芝 ×5、紫金 ×8"
     },
     {
       "id": "pill-dufu-xuming",
       "title": "杜馥续命药",
-      "materials": "千年人参 ×10、药草 ×8、雄黄酒 ×3、菩提果 ×1",
-      "effect": ""
+      "materials": "千年人参 ×10、药草 ×8、雄黄酒 ×3、菩提果 ×1"
     },
     {
       "id": "pill-wuji",
       "title": "无极丹",
-      "materials": "雪莲 ×1、千年灵芝 ×3、药草 ×6",
-      "effect": ""
+      "materials": "雪莲 ×1、千年灵芝 ×3、药草 ×6"
     },
     {
       "id": "pill-chilian",
       "title": "赤练丹",
-      "materials": "蛇王卵 ×1、洞冥草 ×1、药草 ×5、虎骨 ×2",
-      "effect": ""
+      "materials": "蛇王卵 ×1、洞冥草 ×1、药草 ×5、虎骨 ×2"
     },
     {
       "id": "pill-zihua-qing",
       "title": "紫华清丹",
-      "materials": "药草 ×8、百年人参 ×4、千年人参 ×2",
-      "effect": ""
+      "materials": "药草 ×8、百年人参 ×4、千年人参 ×2"
     },
     {
       "id": "pill-huoqi",
       "title": "活气丸",
-      "materials": "千年人参 ×1、虎骨 ×2、药草 ×4",
-      "effect": ""
+      "materials": "千年人参 ×1、虎骨 ×2、药草 ×4"
     },
     {
       "id": "pill-ningshen",
       "title": "宁神丹",
-      "materials": "灵芝 ×2、蜂蜜 ×1、药草 ×4",
-      "effect": ""
+      "materials": "灵芝 ×2、蜂蜜 ×1、药草 ×4"
     },
     {
       "id": "pill-xiaoru-zhongyao",
       "title": "小茹中药",
-      "materials": "熊胆 ×10、雪莲 ×2、千年灵芝 ×8",
-      "effect": ""
+      "materials": "熊胆 ×10、雪莲 ×2、千年灵芝 ×8"
     },
     {
       "id": "pill-jiuyang-jiedu",
       "title": "九阳解毒丹",
-      "materials": "药草 ×6、百年灵芝 ×3、千年人参 ×2、虎骨 ×3",
-      "effect": ""
+      "materials": "药草 ×6、百年灵芝 ×3、千年人参 ×2、虎骨 ×3"
     },
     {
       "id": "pill-dabu-jiu",
       "title": "大补酒",
-      "materials": "陈年女儿红 ×1、虎骨 ×5、蝮蛇 ×2",
-      "effect": ""
+      "materials": "陈年女儿红 ×1、虎骨 ×5、蝮蛇 ×2"
     },
     {
       "id": "pill-huayu-qubing",
       "title": "化瘀祛病丸",
-      "materials": "雪莲 ×1、千年灵芝 ×2、药草 ×4",
-      "effect": ""
+      "materials": "雪莲 ×1、千年灵芝 ×2、药草 ×4"
     },
     {
       "id": "pill-jinchuang",
       "title": "金疮药",
-      "materials": "药草 ×5、人参 ×1、灵芝 ×1、虎骨 ×2",
-      "effect": ""
+      "materials": "药草 ×5、人参 ×1、灵芝 ×1、虎骨 ×2"
     },
     {
       "id": "pill-sanchong-sancao",
       "title": "三虫三草解药",
-      "materials": "药草 ×12、熊胆 ×5、雄黄酒 ×5、人参 ×2、灵芝 ×2",
-      "effect": ""
+      "materials": "药草 ×12、熊胆 ×5、雄黄酒 ×5、人参 ×2、灵芝 ×2"
     },
     {
       "id": "pill-shenxian-dao",
       "title": "神仙倒",
-      "materials": "曼陀罗花 ×1",
-      "effect": ""
+      "materials": "曼陀罗花 ×1"
     },
     {
       "id": "pill-mianxiang",
       "title": "眠香丸",
-      "materials": "眠香草 ×5",
-      "effect": ""
+      "materials": "眠香草 ×5"
     },
     {
       "id": "pill-lingyun-dan2",
       "title": "灵韵丹",
-      "materials": "药草 ×8、百年人参 ×2",
-      "effect": ""
+      "materials": "药草 ×8、百年人参 ×2"
+    },
+    {
+      "id": "pill-xuanyuan-gu",
+      "title": "玄元固本丹",
+      "materials": "药草 ×6、何首乌 ×2",
+      "notes": [
+        {
+          "label": "效果",
+          "text": "服用后一炷香内气血恢复速度提升三成"
+        }
+      ]
+    },
+    {
+      "id": "pill-huiyuan-dan",
+      "title": "回元丹",
+      "materials": "百年人参 ×2、灵芝 ×1、雪莲 ×1",
+      "notes": [
+        {
+          "label": "效果",
+          "text": "内伤减轻一成；内力恢复速度提升两成，持续半个时辰"
+        },
+        {
+          "label": "特殊",
+          "text": "服后半个时辰内再服第二颗则药效减半"
+        },
+        {
+          "label": "禁忌",
+          "text": "与寒性丹药同服会引发气血逆行"
+        }
+      ]
     }
   ]
 }

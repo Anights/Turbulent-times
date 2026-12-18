@@ -273,7 +273,7 @@
   },
   {
     "id": "skill-dalijingangzhang",
-    "name": "大力金刚掌",
+    "name": "大力金刚拳",
     "profession": "拳法",
     "loneBook": false,
     "type": "主动",
@@ -849,7 +849,7 @@
   },
   {
     "id": "skill-sanfenjianshu",
-    "name": "三分剑术",
+    "name": "三分剑法",
     "profession": "剑法",
     "loneBook": false,
     "type": "主动",
@@ -1136,6 +1136,22 @@
     "grade": "B"
   },
   {
+    "id": "skill-wanhuajianfa",
+    "name": "万花剑法",
+    "profession": "剑法",
+    "loneBook": false,
+    "type": "主动",
+    "power": 367,
+    "speed": 110,
+    "range": "随机一个",
+    "defenseBreak": "破招",
+    "critRate": "",
+    "critDamage": "150%",
+    "effect": "破招",
+    "obtain": "未开放",
+    "grade": "B"
+  },
+  {
     "id": "skill-yuenüjianfa",
     "name": "越女剑法",
     "profession": "剑法",
@@ -1206,7 +1222,7 @@
     "loneBook": true,
     "type": "主动",
     "power": 561,
-    "speed": 108,
+    "speed": 106,
     "range": "随机三个",
     "defenseBreak": "无法招架·无法闪避",
     "critRate": "",
@@ -1281,7 +1297,7 @@
   },
   {
     "id": "skill-pixiejianfa-zhen",
-    "name": "辟邪剑法(真)",
+    "name": "辟邪剑法（真）",
     "profession": "剑法",
     "loneBook": true,
     "type": "主动",
@@ -1365,7 +1381,7 @@
     "profession": "刀法",
     "loneBook": false,
     "type": "主动",
-    "power": 24,
+    "power": 27,
     "speed": 90,
     "range": "随机一个",
     "defenseBreak": "",

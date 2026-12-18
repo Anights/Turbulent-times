@@ -28,10 +28,18 @@ class _ChangelogPageState extends State<ChangelogPage> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
               child: Row(
                 children: [
-                  BackButton(color: primary),
+                  BackButton(
+                    color: primary,
+                    style: IconButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: const Size(32, 32),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
                   const Text(
                     '攻略目录',
                     style: TextStyle(
@@ -44,7 +52,7 @@ class _ChangelogPageState extends State<ChangelogPage> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
               child: Row(
                 children: [
                   Container(
@@ -73,10 +81,10 @@ class _ChangelogPageState extends State<ChangelogPage> {
                             color: ink,
                           ),
                         ),
-                        SizedBox(height: 2),
+                        SizedBox(height: 4),
                         Text(
                           '按版本倒序查看游戏更新内容。',
-                          style: TextStyle(fontSize: 13, color: sub),
+                          style: TextStyle(fontSize: 14, height: 1.5, color: sub),
                         ),
                       ],
                     ),
@@ -87,7 +95,7 @@ class _ChangelogPageState extends State<ChangelogPage> {
             Container(
               height: 1,
               color: cardBorder,
-              margin: const EdgeInsets.symmetric(vertical: 14),
+              margin: const EdgeInsets.symmetric(vertical: 8),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),

@@ -6,7 +6,9 @@ import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import '../data/app_data.dart';
 import '../data/titles_store.dart';
 import 'data_error_page.dart';
+import 'avoid_guide_page.dart';
 import 'favorites_page.dart';
+import 'game_intro_page.dart';
 import 'guide_pages.dart';
 import 'title_page.dart';
 import 'collection_page.dart';
@@ -107,9 +109,21 @@ class _HomePageState extends State<HomePage> {
         Icons.warning_amber_rounded,
         const Color(0xFFF7E3DC),
         const Color(0xFFA03A2E),
-        '避坑指南',
+        '入坑指南',
         '开局选择、任务道具、令牌和版本机制的易错点',
-        () => _openGuide(_guideOrFallback(context, 'avoid-guide')),
+        () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const AvoidGuidePage()),
+        ),
+      ),
+      (
+        Icons.info_outline,
+        const Color(0xFFF8E7ED),
+        primary,
+        data.intro.title,
+        data.intro.subtitle,
+        () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const GameIntroPage()),
+        ),
       ),
       if (false) ...[
         (
@@ -270,52 +284,14 @@ class _HomePageState extends State<HomePage> {
               color: cardBorder,
             ),
             for (final (i, entry) in entries.indexed) ...[
-              if (i > 0) const SizedBox(height: 8),
-              ListCard(
+              if (i > 0) const SizedBox(height: 6),
+              EntryCard(
+                icon: entry.$1,
+                iconBg: entry.$2,
+                iconColor: entry.$3,
+                title: entry.$4,
+                subtitle: entry.$5,
                 onTap: entry.$6,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 10,
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: entry.$2,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Icon(entry.$1, color: entry.$3, size: 22),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              entry.$4,
-                              style: const TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w700,
-                                color: ink,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              entry.$5,
-                              style: const TextStyle(fontSize: 12, color: sub),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ],
-                        ),
-                      ),
-                      const Icon(Icons.chevron_right, color: sub, size: 20),
-                    ],
-                  ),
-                ),
               ),
             ],
           ],

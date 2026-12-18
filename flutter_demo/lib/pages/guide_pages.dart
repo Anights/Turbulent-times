@@ -12,33 +12,44 @@ class GuideDetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('攻略')),
-      body: ListView(
+      body: ListView.builder(
         padding: const EdgeInsets.all(20),
-        children: [
-          Text(
-            guide.title,
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w800,
-              color: ink,
-              height: 1.3,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(guide.summary, style: const TextStyle(fontSize: 14, color: sub)),
-          const SizedBox(height: 20),
-          for (final paragraph in guide.body) ...[
-            Text(
-              paragraph,
+        itemCount: guide.body.length + 1,
+        itemBuilder: (context, index) {
+          if (index == 0) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  guide.title,
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                    color: ink,
+                    height: 1.3,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  guide.summary,
+                  style: const TextStyle(fontSize: 14, color: sub),
+                ),
+                const SizedBox(height: 20),
+              ],
+            );
+          }
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: Text(
+              guide.body[index - 1],
               style: const TextStyle(
                 fontSize: 15,
                 height: 1.7,
                 color: ink,
               ),
             ),
-            const SizedBox(height: 14),
-          ],
-        ],
+          );
+        },
       ),
     );
   }

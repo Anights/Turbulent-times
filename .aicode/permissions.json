@@ -12,7 +12,10 @@
             "terminal(flutter)",
             "Bash(cp)",
             "Bash(ls)",
-            "Bash(date)"
+            "Bash(date)",
+            "Bash(cd)",
+            "Bash(export)",
+            "Bash(/root/.local/flutter-3.27.4/bin/flutter)"
         ],
         "deny": []
     }

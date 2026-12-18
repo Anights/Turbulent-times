@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../data/app_data.dart';
-import '../data/favorites.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 
@@ -41,15 +40,37 @@ class _FormulaPageState extends State<FormulaPage> {
         child: CustomScrollView(
           slivers: [
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
               sliver: SliverToBoxAdapter(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
             Align(
               alignment: Alignment.centerLeft,
-              child: BackButton(color: primary),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  BackButton(
+                    color: primary,
+                    style: IconButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: const Size(32, 32),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  const Text(
+                    '攻略目录',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: primary,
+                    ),
+                  ),
+                ],
+              ),
             ),
+            const SizedBox(height: 4),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4),
               child: Row(
@@ -95,7 +116,7 @@ class _FormulaPageState extends State<FormulaPage> {
             Container(
               height: 1,
               color: cardBorder,
-              margin: const EdgeInsets.symmetric(vertical: 14),
+              margin: const EdgeInsets.symmetric(vertical: 8),
             ),
                   ],
                 ),
@@ -119,123 +140,22 @@ class _FormulaPageState extends State<FormulaPage> {
                 sliver: SliverList.builder(
                   itemCount: entries.length,
                   itemBuilder: (context, index) {
-                    return _entryCard(entries[index]);
+                    final entry = entries[index];
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: FormulaEntryCard(
+                        title: entry.title,
+                        materials: entry.materials,
+                        notes: entry.notes,
+                        favoriteId: '${widget.file}:${entry.id}',
+                        expanded: _expanded.contains(entry.id),
+                        onToggle: () => _toggle(entry.id),
+                      ),
+                    );
                   },
                 ),
               ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _compactFavorite(String id) {
-    final store = FavoritesScope.of(context);
-    final marked = store.contains(id);
-    return SizedBox(
-      width: 24,
-      height: 24,
-      child: IconButton(
-        padding: EdgeInsets.zero,
-        iconSize: 20,
-        visualDensity: VisualDensity.compact,
-        icon: Icon(marked ? Icons.bookmark : Icons.bookmark_border, size: 20),
-        color: marked ? primary : sub,
-        tooltip: marked ? '取消收藏' : '收藏',
-        onPressed: () => store.toggle(id),
-      ),
-    );
-  }
-
-  Widget _entryCard(FormulaEntry entry) {
-    final open = _expanded.contains(entry.id);
-    final hasEffect = entry.effect.isNotEmpty;
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: ListCard(
-        onTap: hasEffect ? () => _toggle(entry.id) : null,
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Flexible(
-                              child: Text(
-                                entry.title,
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700,
-                                  color: ink,
-                                ),
-                              ),
-                            ),
-                            if (hasEffect) ...[
-                              const SizedBox(width: 6),
-                              AnimatedRotation(
-                                turns: open ? 0.5 : 0,
-                                duration: const Duration(milliseconds: 200),
-                                child: const Icon(
-                                  Icons.keyboard_arrow_down,
-                                  size: 20,
-                                  color: sub,
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          entry.materials,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            height: 1.6,
-                            color: ink,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  _compactFavorite('${widget.file}:${entry.id}'),
-                ],
-              ),
-              if (hasEffect && open) ...[
-                Container(
-                  height: 1,
-                  color: cardBorder,
-                  margin: const EdgeInsets.symmetric(vertical: 10),
-                ),
-                const Text(
-                  '效果',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: achievementGold,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  entry.effect,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    height: 1.7,
-                    color: ink,
-                  ),
-                ),
-              ],
-            ],
-          ),
         ),
       ),
     );

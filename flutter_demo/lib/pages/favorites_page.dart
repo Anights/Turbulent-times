@@ -195,7 +195,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
             items.add((
               id,
               entry.name,
-              '地图 · ${entry.map} · ${entry.type}',
+              '地图 · ${entry.map.join('、')} · ${entry.type}',
               () => Navigator.of(context).push<void>(
                 MaterialPageRoute<void>(
                   builder: (_) => MapDetailPage(entry: entry),

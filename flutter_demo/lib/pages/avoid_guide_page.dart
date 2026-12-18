@@ -13,14 +13,65 @@ class AvoidGuidePage extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         bottom: false,
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-          children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: BackButton(color: primary),
-            ),
-            Padding(
+        child: ListView.builder(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          itemCount: guide.items.isEmpty ? 2 : guide.items.length + 1,
+          itemBuilder: (context, index) {
+            if (index == 0) return _header(guide);
+            if (guide.items.isEmpty) {
+              return const Padding(
+                padding: EdgeInsets.symmetric(vertical: 40),
+                child: Center(
+                  child: Text(
+                    'avoid_guide.json 尚无数据',
+                    style: TextStyle(fontSize: 14, color: sub),
+                  ),
+                ),
+              );
+            }
+            return Padding(
+              padding: EdgeInsets.only(
+                bottom: index < guide.items.length ? 12 : 0,
+              ),
+              child: _itemCard(index, guide.items[index - 1]),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _header(AvoidGuide guide) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              BackButton(
+                color: primary,
+                style: IconButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  minimumSize: const Size(32, 32),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+              ),
+              const SizedBox(width: 4),
+              const Text(
+                '攻略目录',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: primary,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 4),
+        Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -55,9 +106,9 @@ class AvoidGuidePage extends StatelessWidget {
                         Text(
                           guide.subtitle,
                           style: const TextStyle(
-                            fontSize: 15,
+                            fontSize: 14,
                             height: 1.5,
-                            color: ink,
+                            color: sub,
                           ),
                         ),
                       ],
@@ -80,26 +131,9 @@ class AvoidGuidePage extends StatelessWidget {
             Container(
               height: 1,
               color: cardBorder,
-              margin: const EdgeInsets.symmetric(vertical: 14),
+              margin: const EdgeInsets.only(top: 8, bottom: 12),
             ),
-            if (guide.items.isEmpty)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 40),
-                child: Center(
-                  child: Text(
-                    'avoid_guide.json 尚无数据',
-                    style: TextStyle(fontSize: 14, color: sub),
-                  ),
-                ),
-              )
-            else
-              for (final (i, item) in guide.items.indexed) ...[
-                if (i > 0) const SizedBox(height: 12),
-                _itemCard(i + 1, item),
-              ],
-          ],
-        ),
-      ),
+      ],
     );
   }
 

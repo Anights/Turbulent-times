@@ -37,6 +37,7 @@ void main() {
     // 用大量合成条目验证：内功列表 200 条，初始视口只应渲染少量卡片
     final many = AppData(
       meta: data.meta,
+      intro: data.intro,
       guides: data.guides,
       characters: data.characters,
       skills: data.skills,
@@ -60,8 +61,8 @@ void main() {
       ],
       equipment: data.equipment,
       crafts: data.crafts,
+      talents: data.talents,
       dungeonDrops: data.dungeonDrops,
-      mapAreas: data.mapAreas,
       resourceTypes: data.resourceTypes,
       mapEntries: data.mapEntries,
       dataErrors: data.dataErrors,

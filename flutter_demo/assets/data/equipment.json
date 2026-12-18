@@ -21,7 +21,8 @@
         "value": "12攻击、12速度、12暴击几率、30暴击伤害、12格挡、9闪避"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·720攻击·30暴伤"
   },
   {
     "id": "eq-yitian",
@@ -45,7 +46,8 @@
         "value": "12攻击、15速度、12暴击几率、60暴击伤害、12血量、12格挡、9闪避"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·660攻击·60暴伤"
   },
   {
     "id": "eq-zhili",
@@ -69,7 +71,8 @@
         "value": "12攻击、12速度、30暴击伤害、10吸血、12格挡、9闪避"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·730攻击·30暴伤"
   },
   {
     "id": "eq-junzijian",
@@ -93,7 +96,8 @@
         "value": "9攻击、12速度、9暴击几率、60暴击伤害、15血量、12格挡、9闪避"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·540攻击·60暴伤"
   },
   {
     "id": "eq-xuanyinzhongjian",
@@ -117,7 +121,8 @@
         "value": "15攻击、12速度、12暴击几率、30暴击伤害、10吸血、12格挡、12闪避、12反伤"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·760攻击·30暴伤"
   },
   {
     "id": "eq-zhaiyinjian",
@@ -141,7 +146,8 @@
         "value": "12攻击、9速度、6暴击几率、9血量、6吸血、15格挡"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·400攻击·6吸血"
   },
   {
     "id": "eq-longyun",
@@ -165,7 +171,8 @@
         "value": "12暴击几率、9吸血、15格挡、9闪避"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·430攻击·9吸血"
   },
   {
     "id": "eq-qingmingjian",
@@ -189,7 +196,8 @@
         "value": "12攻击、9速度、9暴击几率、12血量、12吸血、15格挡"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·332攻击·12吸血"
   },
   {
     "id": "eq-chuixuejian",
@@ -213,7 +221,8 @@
         "value": "12攻击、9速度、9暴击几率、9血量、15格挡"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·306攻击·9速度"
   },
   {
     "id": "eq-donghuangjian",
@@ -237,7 +246,8 @@
         "value": "12攻击、9速度、9暴击几率、15暴击伤害、9血量、15格挡"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·342攻击·15暴伤"
   },
   {
     "id": "eq-bishuijian",
@@ -261,7 +271,8 @@
         "value": "12攻击、9速度、9暴击几率、9暴击伤害、9血量、15格挡"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·236攻击·9暴伤"
   },
   {
     "id": "eq-youmingxuezhuo",
@@ -285,7 +296,8 @@
         "value": "9暴击几率、18暴击伤害、15吸血、18格挡、9闪避"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·620攻击·18暴伤"
   },
   {
     "id": "eq-benlei",
@@ -309,7 +321,8 @@
         "value": "9攻击、18速度、12暴击几率、18暴击伤害、18格挡、9闪避、9反伤"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·718攻击·18暴伤"
   },
   {
     "id": "eq-jueming",
@@ -333,7 +346,8 @@
         "value": "12攻击、18速度、9暴击几率、45暴击伤害、12血量、15吸血、15格挡"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·636攻击·45暴伤"
   },
   {
     "id": "eq-shenwuzhuatao",
@@ -357,7 +371,8 @@
         "value": "12攻击、15速度、12暴击几率、24暴击伤害、12血量、9吸血、18格挡、9闪避"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·668攻击·24暴伤"
   },
   {
     "id": "eq-zixiao",
@@ -381,7 +396,8 @@
         "value": "12攻击、9速度、9暴击几率、30暴击伤害、12血量、15格挡、9闪避、12反伤"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·520攻击·30暴伤"
   },
   {
     "id": "eq-heilong",
@@ -405,7 +421,8 @@
         "value": "9暴击几率、21暴击伤害、12血量、15格挡、12反伤、6免伤"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·360攻击·21暴伤"
   },
   {
     "id": "eq-xuanshezhitao",
@@ -429,7 +446,8 @@
         "value": "12攻击、12速度、6暴击几率、30暴击伤害、9血量、9吸血、15格挡、6闪避、6反伤、6免伤"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·290攻击·30暴伤"
   },
   {
     "id": "eq-tiancanyinsishoutao",
@@ -453,7 +471,8 @@
         "value": "12攻击、12速度、6暴击几率、30暴击伤害、9血量、9吸血、15格挡、6闪避、6反伤、6免伤"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·285攻击·30暴伤"
   },
   {
     "id": "eq-bingcangshoutao",
@@ -477,7 +496,8 @@
         "value": "12攻击、12速度、9暴击几率、15血量、15格挡、9闪避"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·300攻击·12速度"
   },
   {
     "id": "eq-xuantieshoutao",
@@ -501,7 +521,8 @@
         "value": "12攻击、12速度、9暴击几率、15血量、15格挡、9闪避"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·280攻击·12速度"
   },
   {
     "id": "eq-yinyanghunxuzhi",
@@ -525,7 +546,8 @@
         "value": "12攻击、12速度、9暴击几率、15暴击伤害、9血量、15格挡"
       }
     ],
-    "grade": "B"
+    "grade": "B",
+    "tag": "B·200攻击·15暴伤"
   },
   {
     "id": "eq-zhenlong",
@@ -549,7 +571,8 @@
         "value": "15攻击、12速度、12暴击几率、60暴击伤害、15吸血、15格挡、9闪避"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·820攻击·60暴伤"
   },
   {
     "id": "eq-bitang",
@@ -573,7 +596,8 @@
         "value": "12攻击、6速度、9暴击几率、24暴击伤害、9血量、12格挡、12闪避、15反伤"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·630攻击·24暴伤"
   },
   {
     "id": "eq-shenxiao",
@@ -597,7 +621,8 @@
         "value": "14攻击、14速度、10暴击几率、50暴击伤害、16格挡、8闪避、12反伤"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·750攻击·50暴伤"
   },
   {
     "id": "eq-xieying",
@@ -621,7 +646,8 @@
         "value": "12攻击、12速度、9暴击几率、75暴击伤害、12血量、12格挡、6闪避"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·780攻击·75暴伤"
   },
   {
     "id": "eq-qinglongbaodao",
@@ -645,7 +671,8 @@
         "value": "12攻击、12速度、9暴击几率、60暴击伤害、15格挡、9闪避"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·760攻击·60暴伤"
   },
   {
     "id": "eq-taixudao",
@@ -669,7 +696,8 @@
         "value": "12攻击、9速度、9暴击几率、60暴击伤害、12血量、12格挡、9闪避"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·620攻击·60暴伤"
   },
   {
     "id": "eq-minghongren",
@@ -693,7 +721,8 @@
         "value": "18攻击、12速度、12暴击几率、40暴击伤害、12吸血、15格挡、9闪避"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·850攻击·40暴伤"
   },
   {
     "id": "eq-feigongdao",
@@ -717,7 +746,8 @@
         "value": "9攻击、6暴击几率、21暴击伤害、9吸血、9格挡"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·480攻击·21暴伤"
   },
   {
     "id": "eq-ziwuyuanyangdao",
@@ -730,18 +760,19 @@
       },
       {
         "label": "基础攻击",
-        "value": "10"
+        "value": "320"
       },
       {
         "label": "完美+9攻击",
-        "value": "17"
+        "value": "550"
       },
       {
         "label": "锻造词条",
         "value": "6速度、6暴击几率、9暴击伤害、18格挡、6闪避"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·320攻击·9暴伤"
   },
   {
     "id": "eq-wuxiangdao",
@@ -765,7 +796,8 @@
         "value": "9攻击、12速度、9暴击几率、15暴击伤害"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·356攻击·15暴伤"
   },
   {
     "id": "eq-jinwendao",
@@ -789,7 +821,8 @@
         "value": "12攻击、9速度、6暴击几率、40暴击伤害、15格挡"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·348攻击·40暴伤"
   },
   {
     "id": "eq-xiuluodao",
@@ -813,7 +846,8 @@
         "value": "9攻击、6暴击几率、24暴击伤害、12吸血、9格挡"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·362攻击·24暴伤"
   },
   {
     "id": "eq-canyuedao",
@@ -837,7 +871,8 @@
         "value": "9攻击、9速度、6暴击几率、21暴击伤害"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·320攻击·21暴伤"
   },
   {
     "id": "eq-jindao",
@@ -861,7 +896,8 @@
         "value": "15攻击、12速度、12暴击几率、36暴击伤害、12吸血、12格挡"
       }
     ],
-    "grade": "B"
+    "grade": "B",
+    "tag": "B·278攻击·36暴伤"
   },
   {
     "id": "eq-bintiehuwan",
@@ -877,23 +913,33 @@
         "value": "4%攻 3%暴"
       }
     ],
-    "grade": "B"
+    "grade": "B",
+    "tag": "B·4%攻 3%暴"
   },
   {
     "id": "eq-fenshuiemeici",
     "name": "分水峨眉刺",
-    "slot": "饰品",
+    "slot": "武器",
     "rows": [
       {
         "label": "品级",
         "value": "B"
       },
       {
-        "label": "属性",
-        "value": "165攻击 3闪避"
+        "label": "基础攻击",
+        "value": "165"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "284"
+      },
+      {
+        "label": "锻造词条",
+        "value": "3闪避"
       }
     ],
-    "grade": "B"
+    "grade": "B",
+    "tag": "B·165攻击·3闪避"
   },
   {
     "id": "eq-ziluoshengchang",
@@ -909,7 +955,8 @@
         "value": "900血 5闪避"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·900血·5闪避"
   },
   {
     "id": "eq-yuban",
@@ -925,7 +972,8 @@
         "value": "300血 3%暴击"
       }
     ],
-    "grade": "B"
+    "grade": "B",
+    "tag": "B·300血 3%暴击"
   },
   {
     "id": "eq-xuanyudaopao",
@@ -941,7 +989,8 @@
         "value": "800血 8速度"
       }
     ],
-    "grade": "B"
+    "grade": "B",
+    "tag": "B·800血·8速度"
   },
   {
     "id": "eq-xuanbingjie",
@@ -957,7 +1006,8 @@
         "value": "5减伤 2%暴击"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·5减伤 2%暴击"
   },
   {
     "id": "eq-xiangmojiasha",
@@ -973,7 +1023,8 @@
         "value": "1000血 3%攻击"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·1000血·3%攻击"
   },
   {
     "id": "eq-jingangjiasha",
@@ -989,7 +1040,8 @@
         "value": "1290血 6%免伤"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·1290血·6%免伤"
   },
   {
     "id": "eq-jingangzhitao",
@@ -1005,7 +1057,8 @@
         "value": "180攻击 10格挡"
       }
     ],
-    "grade": "B"
+    "grade": "B",
+    "tag": "B·180攻击 10格挡"
   },
   {
     "id": "eq-xueyu",
@@ -1021,7 +1074,8 @@
         "value": "血量420 攻击135"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·420 攻击135"
   },
   {
     "id": "eq-jinchipengpengpao",
@@ -1037,7 +1091,8 @@
         "value": "1700血 15速度"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·1700血·15速度"
   },
   {
     "id": "eq-baihuhushou",
@@ -1053,7 +1108,8 @@
         "value": "45%气血 20格挡"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·45%气血 20格挡"
   },
   {
     "id": "eq-zhuquejie",
@@ -1069,7 +1125,8 @@
         "value": "30%攻击 9%暴击"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·30%攻击 9%暴击"
   },
   {
     "id": "eq-xuanwubaojia",
@@ -1085,7 +1142,8 @@
         "value": "3000血 15格挡"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·3000血·15格挡"
   },
   {
     "id": "eq-xuanwupao",
@@ -1101,183 +1159,8 @@
         "value": "2400血 20闪避"
       }
     ],
-    "grade": "S"
-  },
-  {
-    "id": "eq-ziqingyunhushou",
-    "name": "紫青云护手",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-zixuantieshoutao",
-    "name": "紫玄铁手套",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-lantiancangshoutao",
-    "name": "蓝冰蚕手套",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-ziqingmingjian",
-    "name": "紫青冥剑",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-zichuixuejian",
-    "name": "紫吹雪剑",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-lanqingyunjie",
-    "name": "蓝青云戒",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-zixiuluodao",
-    "name": "紫修罗刀",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-ziwulvyi",
-    "name": "紫乌缕衣",
-    "slot": "护甲",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-lanqingmingjian",
-    "name": "蓝青冥剑",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-ziqingyunjie2",
-    "name": "紫青云戒",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-lancanyuedao",
-    "name": "蓝残月刀",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
+    "grade": "S",
+    "tag": "S·2400血·20闪避"
   },
   {
     "id": "eq-tianyinwan",
@@ -1293,7 +1176,8 @@
         "value": "24%血量 10%反伤"
       }
     ],
-    "grade": "S"
+    "grade": "S",
+    "tag": "S·24%血量 10%反伤"
   },
   {
     "id": "eq-zijin",
@@ -1309,7 +1193,8 @@
         "value": "攻击192，暴击6%"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·192·6%"
   },
   {
     "id": "eq-guiyuanshan",
@@ -1325,7 +1210,8 @@
         "value": "血量1420 暴击6%"
       }
     ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·未配置"
   },
   {
     "id": "eq-xuantiehushou",
@@ -1341,279 +1227,8 @@
         "value": "血量330 免伤8%"
       }
     ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-chixueshi",
-    "name": "赤血石",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": ""
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": ""
-  },
-  {
-    "id": "eq-lanchixuejie",
-    "name": "蓝赤血戒",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-lingxiao",
-    "name": "凌霄戒",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "S"
-  },
-  {
-    "id": "eq-xuantiehushou2",
-    "name": "玄铁护手",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": "血量330 免伤8%"
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-zijinhushou",
-    "name": "紫金护手",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-ziqingmingjian2",
-    "name": "紫青冥剑",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-zhenwucanye",
-    "name": "真武残页",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "S"
-  },
-  {
-    "id": "eq-liheshengong",
-    "name": "离合神功",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "S"
-  },
-  {
-    "id": "eq-qingyunhushou",
-    "name": "青云护手",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-bingcangshoutao2",
-    "name": "冰蚕手套",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-xuantianjuejian",
-    "name": "玄天绝剑",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "S"
-  },
-  {
-    "id": "eq-zixiuluodao2",
-    "name": "紫修罗刀",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-ziwulvyi2",
-    "name": "紫乌缕衣",
-    "slot": "护甲",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-lanqingmingjian2",
-    "name": "蓝青冥剑",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-zichuixuejian2",
-    "name": "紫吹雪剑",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-ziqingyunjie3",
-    "name": "紫青云戒",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-lancanyuedao2",
-    "name": "蓝残月刀",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·330 免伤8%"
   },
   {
     "id": "eq-niaoyunishang",
@@ -1629,7 +1244,8 @@
         "value": "600血 10速度"
       }
     ],
-    "grade": ""
+    "grade": "",
+    "tag": "600血·10速度"
   },
   {
     "id": "eq-futonglingshifu",
@@ -1645,295 +1261,8 @@
         "value": "1000血量，3%暴击"
       }
     ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-baiwulvyi",
-    "name": "白乌缕衣",
-    "slot": "护甲",
-    "rows": [
-      {
-        "label": "品级",
-        "value": ""
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": ""
-  },
-  {
-    "id": "eq-baijincanbaojia",
-    "name": "白金蚕宝甲",
-    "slot": "护甲",
-    "rows": [
-      {
-        "label": "品级",
-        "value": ""
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": ""
-  },
-  {
-    "id": "eq-baiguiyuanshan",
-    "name": "白归元衫",
-    "slot": "护甲",
-    "rows": [
-      {
-        "label": "品级",
-        "value": ""
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": ""
-  },
-  {
-    "id": "eq-zijinbaojie",
-    "name": "紫金宝戒",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-wulvyi",
-    "name": "乌缕衣",
-    "slot": "护甲",
-    "rows": [
-      {
-        "label": "品级",
-        "value": ""
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": ""
-  },
-  {
-    "id": "eq-jincanbaojia",
-    "name": "金蚕宝甲",
-    "slot": "护甲",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-qingyunhushou2",
-    "name": "青云护手",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-zijinhushou2",
-    "name": "紫金护手",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-qingyunhushou3",
-    "name": "青云护手",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-chuixuejian2",
-    "name": "吹雪剑",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-xiemozhixue",
-    "name": "邪魔之血",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": ""
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": ""
-  },
-  {
-    "id": "eq-tianyingling",
-    "name": "天鹰令",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": ""
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": ""
-  },
-  {
-    "id": "eq-fengxiangling",
-    "name": "凤翔令",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": ""
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": ""
-  },
-  {
-    "id": "eq-xuantianjuejian2",
-    "name": "玄天绝剑",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "S"
-  },
-  {
-    "id": "eq-qingyunhushou4",
-    "name": "青云护手",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-bingcangshoutao3",
-    "name": "冰蚕手套",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-zhuquejie2",
-    "name": "朱雀戒",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "S"
-  },
-  {
-    "id": "eq-xiuluodao2",
-    "name": "修罗刀",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·1000血·3%暴击"
   },
   {
     "id": "eq-xuanguihuwan",
@@ -1949,43 +1278,37 @@
         "value": "350血 4免伤"
       }
     ],
-    "grade": ""
+    "grade": "",
+    "tag": "350血 4免伤"
   },
   {
-    "id": "eq-zijinhushou3",
-    "name": "紫金护手",
-    "slot": "饰品",
+    "id": "eq-yuenujian",
+    "name": "越女剑",
+    "slot": "武器",
     "rows": [
       {
         "label": "品级",
-        "value": ""
+        "value": "B"
       },
       {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": ""
-  },
-  {
-    "id": "eq-qingyunhushou5",
-    "name": "青云护手",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": ""
+        "label": "基础攻击",
+        "value": "300"
       },
       {
-        "label": "属性",
-        "value": ""
+        "label": "完美+9攻击",
+        "value": "516"
+      },
+      {
+        "label": "锻造词条",
+        "value": "12攻击、9速度、9暴击几率、10闪避、15格挡"
       }
     ],
-    "grade": ""
+    "grade": "B",
+    "tag": "B·300攻击·10闪避"
   },
   {
-    "id": "eq-qingmingjian2",
-    "name": "青冥剑",
+    "id": "eq-fumodao",
+    "name": "伏魔刀",
     "slot": "武器",
     "rows": [
       {
@@ -1993,106 +1316,19 @@
         "value": "A"
       },
       {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-zichuixuejian3",
-    "name": "紫吹雪剑",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
+        "label": "基础攻击",
+        "value": "420"
       },
       {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-ziqingyunjie4",
-    "name": "紫青云戒",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
+        "label": "完美+9攻击",
+        "value": "722"
       },
       {
-        "label": "属性",
-        "value": ""
+        "label": "锻造词条",
+        "value": "12攻击、9速度、9暴击几率、40暴击伤害、12吸血、15格挡"
       }
     ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-lancanyuedao3",
-    "name": "蓝残月刀",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-zixiuluodao3",
-    "name": "紫修罗刀",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-ziwulvyi3",
-    "name": "紫乌缕衣",
-    "slot": "护甲",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
-  },
-  {
-    "id": "eq-lanqingmingjian3",
-    "name": "蓝青冥剑",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": ""
-      }
-    ],
-    "grade": "A"
+    "grade": "A",
+    "tag": "A·420攻击·40暴伤"
   }
 ]

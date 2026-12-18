@@ -79,195 +79,64 @@ class GuideDirectoryPage extends StatelessWidget {
     AppData data,
     _DirectoryEntry entry,
   ) {
+    Widget card({
+      required String title,
+      required String subtitle,
+      required VoidCallback onTap,
+    }) {
+      return EntryCard(
+        icon: entry.icon,
+        iconBg: entry.bg,
+        iconColor: entry.fg,
+        title: title,
+        subtitle: subtitle,
+        onTap: onTap,
+      );
+    }
+
     if (entry.guideId == 'recipes' || entry.guideId == 'pills') {
-      return ListCard(
+      final file = data.formulas
+          .where((f) => f.file == entry.guideId)
+          .firstOrNull;
+      return card(
+        title: file?.title ?? '',
+        subtitle: file?.subtitle ?? '',
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => FormulaPage(file: entry.guideId),
           ),
         ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          child: Row(
-            children: [
-              Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                  color: entry.bg,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(entry.icon, color: entry.fg, size: 22),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (final file in data.formulas)
-                      if (file.file == entry.guideId) ...[
-                        Text(
-                          file.title,
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                            color: ink,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          file.subtitle,
-                          style: TextStyle(fontSize: 12, color: sub),
-                        ),
-                      ],
-                  ],
-                ),
-              ),
-              const Icon(Icons.chevron_right, color: sub, size: 20),
-            ],
-          ),
-        ),
       );
     }
     if (entry.guideId == 'avoid-guide') {
-      return ListCard(
+      return card(
+        title: data.avoidGuide.title,
+        subtitle: data.avoidGuide.subtitle,
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => const AvoidGuidePage(),
           ),
         ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          child: Row(
-            children: [
-              Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                  color: entry.bg,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(entry.icon, color: entry.fg, size: 22),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      data.avoidGuide.title,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: ink,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      data.avoidGuide.subtitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 12, color: sub),
-                    ),
-                  ],
-                ),
-              ),
-              const Icon(Icons.chevron_right, color: sub, size: 20),
-            ],
-          ),
-        ),
       );
     }
     if (entry.guideId == 'changelog') {
-      return ListCard(
+      return card(
+        title: '更新日志',
+        subtitle: '按版本倒序查看游戏更新内容。',
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => const ChangelogPage(),
           ),
         ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          child: Row(
-            children: [
-              Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                  color: entry.bg,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(entry.icon, color: entry.fg, size: 22),
-              ),
-              const SizedBox(width: 12),
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '更新日志',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: ink,
-                      ),
-                    ),
-                    SizedBox(height: 2),
-                    Text(
-                      '按版本倒序查看游戏更新内容。',
-                      style: TextStyle(fontSize: 12, color: sub),
-                    ),
-                  ],
-                ),
-              ),
-              const Icon(Icons.chevron_right, color: sub, size: 20),
-            ],
-          ),
-        ),
       );
     }
     if (entry.guideId == 'original-search') {
-      return ListCard(
+      return card(
+        title: '原版攻略检索',
+        subtitle: '原版攻略任务、NPC、地点和关键词。',
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => const OriginalSearchPage(),
-          ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          child: Row(
-            children: [
-              Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                  color: entry.bg,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(entry.icon, color: entry.fg, size: 22),
-              ),
-              const SizedBox(width: 12),
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '原版攻略检索',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: ink,
-                      ),
-                    ),
-                    SizedBox(height: 2),
-                    Text(
-                      '原版攻略任务、NPC、地点和关键词。',
-                      style: TextStyle(fontSize: 12, color: sub),
-                    ),
-                  ],
-                ),
-              ),
-              const Icon(Icons.chevron_right, color: sub, size: 20),
-            ],
           ),
         ),
       );
@@ -276,51 +145,12 @@ class GuideDirectoryPage extends StatelessWidget {
     if (guide == null) {
       return const SizedBox.shrink();
     }
-    return ListCard(
+    return card(
+      title: guide.title,
+      subtitle: guide.summary,
       onTap: () => Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => GuideDetailPage(guide: guide),
-        ),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        child: Row(
-          children: [
-            Container(
-              width: 50,
-              height: 50,
-              decoration: BoxDecoration(
-                color: entry.bg,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Icon(entry.icon, color: entry.fg, size: 22),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    guide.title,
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: ink,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    guide.summary,
-                    style: TextStyle(fontSize: 12, color: sub),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            const Icon(Icons.chevron_right, color: sub, size: 20),
-          ],
         ),
       ),
     );

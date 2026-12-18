@@ -42,8 +42,7 @@ class _OriginalSearchPageState extends State<OriginalSearchPage> {
   Widget build(BuildContext context) {
     final entries = AppDataScope.of(context).entries;
     final query = _query.trim();
-    final results =
-        entries.where((e) => _matches(e, query)).toList();
+    final results = entries.where((e) => _matches(e, query)).toList();
     const recommendedCount = 9;
 
     return Scaffold(
@@ -51,11 +50,20 @@ class _OriginalSearchPageState extends State<OriginalSearchPage> {
         bottom: false,
         child: Column(
           children: [
+            // 固定头部：不随列表滚动。
             Padding(
-              padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
               child: Row(
                 children: [
-                  BackButton(color: primary),
+                  BackButton(
+                    color: primary,
+                    style: IconButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: const Size(32, 32),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
                   const Text(
                     '攻略目录',
                     style: TextStyle(
@@ -68,7 +76,7 @@ class _OriginalSearchPageState extends State<OriginalSearchPage> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
               child: Row(
                 children: [
                   Container(
@@ -97,12 +105,10 @@ class _OriginalSearchPageState extends State<OriginalSearchPage> {
                             color: ink,
                           ),
                         ),
-                        const SizedBox(height: 1),
+                        const SizedBox(height: 4),
                         Text(
-                          entries.isEmpty
-                              ? '数据文件未加载'
-                              : '原版攻略任务、NPC、地点和关键词。',
-                          style: const TextStyle(fontSize: 13, color: sub),
+                          entries.isEmpty ? '数据文件未加载' : '原版攻略任务、NPC、地点和关键词。',
+                          style: const TextStyle(fontSize: 14, height: 1.5, color: sub),
                         ),
                       ],
                     ),
@@ -113,7 +119,7 @@ class _OriginalSearchPageState extends State<OriginalSearchPage> {
             Container(
               height: 1,
               color: cardBorder,
-              margin: const EdgeInsets.symmetric(vertical: 14),
+              margin: const EdgeInsets.symmetric(vertical: 8),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
@@ -154,23 +160,27 @@ class _OriginalSearchPageState extends State<OriginalSearchPage> {
               child: results.isEmpty
                   ? Center(
                       child: Text(
-                        query.isEmpty
-                            ? 'entries.json 尚无数据'
-                            : '没有匹配「$query」的条目',
+                        query.isEmpty ? 'entries.json 尚无数据' : '没有匹配「$query」的条目',
                         style: const TextStyle(fontSize: 14, color: sub),
                       ),
                     )
-                  : ListView.builder(
-                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                      itemCount: results.length,
-                      itemBuilder: (context, index) {
-                        return Padding(
-                          padding: EdgeInsets.only(
-                            bottom: index == results.length - 1 ? 0 : 12,
+                  : CustomScrollView(
+                      slivers: [
+                        SliverPadding(
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                          sliver: SliverList.builder(
+                            itemCount: results.length,
+                            itemBuilder: (context, index) {
+                              return Padding(
+                                padding: EdgeInsets.only(
+                                  bottom: index == results.length - 1 ? 0 : 12,
+                                ),
+                                child: _entryCard(results[index]),
+                              );
+                            },
                           ),
-                          child: _entryCard(results[index]),
-                        );
-                      },
+                        ),
+                      ],
                     ),
             ),
           ],
