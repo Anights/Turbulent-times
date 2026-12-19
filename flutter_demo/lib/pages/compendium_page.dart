@@ -15,12 +15,6 @@ class CompendiumPage extends StatefulWidget {
 
   final String initialCategory;
 
-  static const _fallbackCategories = ['角色', '武学', '内功', '装备', '技艺', '天赋', '副本掉落'];
-  static const _fallbackCharacterSorts = ['综合成长降序', '生命成长', '攻击成长'];
-  static const _fallbackSkillSorts = ['威力降序', '速度'];
-  static const _fallbackNeigongSorts = ['免伤降序', '气血降序', '攻击降序'];
-  static const _fallbackProfessions = ['拳法', '剑法', '刀法', '棍法'];
-
   @override
   State<CompendiumPage> createState() => _CompendiumPageState();
 }
@@ -29,7 +23,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
   String _category = '角色';
   String _query = '';
   String _professionFilter = '全部';
-  String _gradeFilter = '全部等级';
+  String _gradeFilter = '全部品级';
   String _slotFilter = '全部部位';
   String _sort = '';
   final Set<String> _expanded = <String>{};
@@ -72,7 +66,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
       if (_professionFilter != '全部' && s.profession != _professionFilter) {
         return false;
       }
-      if (_gradeFilter != '全部等级' && s.grade != _gradeFilter) {
+      if (_gradeFilter != '全部品级' && s.grade != _gradeFilter) {
         return false;
       }
       if (query.isEmpty) return true;
@@ -91,7 +85,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
   List<NeigongEntry> _filteredNeigong(AppData data, String sort) {
     final query = _query.trim();
     final list = data.neigong.where((n) {
-      if (_gradeFilter != '全部等级' && n.grade != _gradeFilter) {
+      if (_gradeFilter != '全部品级' && n.grade != _gradeFilter) {
         return false;
       }
       if (query.isEmpty) return true;
@@ -115,6 +109,10 @@ class _CompendiumPageState extends State<CompendiumPage> {
     final query = _query.trim();
     final list = data.equipment.where((e) {
       if (_slotFilter != '全部部位' && e.slot != _slotFilter) {
+        return false;
+      }
+      if (_gradeFilter != '全部品级' &&
+          (e.grade.isEmpty ? '?' : e.grade) != _gradeFilter) {
         return false;
       }
       if (query.isEmpty) return true;
@@ -176,7 +174,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
     setState(() {
       _category = value;
       _professionFilter = '全部';
-      _gradeFilter = '全部等级';
+      _gradeFilter = '全部品级';
       _slotFilter = '全部部位';
       _expanded.clear();
       _sort = _sortsFor(value, data).firstOrNull ?? '';
@@ -184,17 +182,15 @@ class _CompendiumPageState extends State<CompendiumPage> {
   }
 
   List<String> _categoriesOf(AppData data) {
-    return data.filterOptions['图鉴']?.categories ??
-        CompendiumPage._fallbackCategories;
+    return data.filterOptions['图鉴']?.categories ?? const <String>[];
   }
 
   List<String> _sortsFor(String category, AppData data) {
     final sorts = data.filterOptions['图鉴'];
-    return category == '角色'
-        ? (sorts?.characterSorts ?? CompendiumPage._fallbackCharacterSorts)
-        : category == '内功'
-            ? (sorts?.neigongSorts ?? CompendiumPage._fallbackNeigongSorts)
-            : (sorts?.skillSorts ?? CompendiumPage._fallbackSkillSorts);
+    if (sorts == null) return const <String>[];
+    if (category == '角色') return sorts.characterSorts;
+    if (category == '内功') return sorts.neigongSorts;
+    return sorts.skillSorts;
   }
 
   void _toggle(String id) {
@@ -216,8 +212,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
     final sorts = _sortsFor(_category, data);
     final sort = sorts.contains(_sort) ? _sort : sorts.firstOrNull ?? '';
     final characterProfessions =
-        data.filterOptions['角色']?.professions ??
-            CompendiumPage._fallbackProfessions;
+        data.filterOptions['角色']?.professions ?? const <String>[];
     // 只计算当前分类的过滤结果，避免每次 setState 都处理全部六类数据。
     final List<Object> shownList = isCharacter
         ? _filteredCharacters(data, sort)
@@ -252,235 +247,180 @@ class _CompendiumPageState extends State<CompendiumPage> {
     final skillGrades = data.filterOptions['武学']?.grades ?? const <String>[];
     final neigongGrades = data.filterOptions['内功']?.grades ??
         const <String>[];
+    final equipmentGrades =
+        data.filterOptions['装备']?.grades ?? const <String>[];
+    final searchHint = isDungeon
+        ? '名称、属性或获取方式'
+        : isSkill
+            ? '名称或获取方式'
+            : '名称或获取途径';
     return Scaffold(
       body: SafeArea(
         bottom: false,
-        child: CustomScrollView(
-          slivers: [
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
-              sliver: SliverToBoxAdapter(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(
-                  '$_category图鉴',
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
-                    color: ink,
-                  ),
-                ),
-                const Spacer(),
-                Text(
-                  '$shown / $total ${isDungeon ? '个副本' : '条'}',
-                  style: const TextStyle(fontSize: 12, color: sub),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                const SizedBox(
-                  width: 40,
-                  child: Text(
-                    '分类',
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+              child: Row(
+                children: [
+                  const Text(
+                    '图鉴',
                     style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
                       color: ink,
                     ),
                   ),
-                ),
-                Expanded(child: _categoryDropdown(categories)),
-              ],
-            ),
-            const SizedBox(height: 8),
-            if (isCharacter) ...[
-              Row(
-                children: [
-                  const SizedBox(
-                    width: 40,
-                    child: Text(
-                      '职业',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: ink,
-                      ),
-                    ),
+                  const SizedBox(width: 12),
+                  SizedBox(
+                    width: 140,
+                    child: _categoryDropdown(categories),
                   ),
-                  Expanded(
-                    child: SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
+                  const Spacer(),
+                  Text(
+                    '$shown / $total ${isDungeon ? '个副本' : '条'}',
+                    style: const TextStyle(fontSize: 12, color: sub),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: CustomScrollView(
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+                    sliver: SliverToBoxAdapter(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          for (final profession
-                              in ['全部', ...characterProfessions])
-                            Padding(
-                              padding: const EdgeInsets.only(right: 6),
-                              child: _chip(
-                                profession,
-                                profession == _professionFilter,
-                                () => setState(
-                                    () => _professionFilter = profession),
-                              ),
+                          if (isCharacter)
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: _dropdown(
+                                    value: ['全部', ...characterProfessions]
+                                            .contains(_professionFilter)
+                                        ? _professionFilter
+                                        : '全部',
+                                    options: ['全部', ...characterProfessions],
+                                    display: (v) => v == '全部' ? '全部职业' : v,
+                                    onChanged: (v) =>
+                                        setState(() => _professionFilter = v),
+                                  ),
+                                ),
+                              ],
+                            )
+                          else if (isSkill)
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: _dropdown(
+                                    value: ['全部', ...professions]
+                                            .contains(_professionFilter)
+                                        ? _professionFilter
+                                        : '全部',
+                                    options: ['全部', ...professions],
+                                    display: (v) => v == '全部' ? '全部职业' : v,
+                                    onChanged: (v) =>
+                                        setState(() => _professionFilter = v),
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: _dropdown(
+                                    value: ['全部品级', ...skillGrades]
+                                            .contains(_gradeFilter)
+                                        ? _gradeFilter
+                                        : '全部品级',
+                                    options: ['全部品级', ...skillGrades],
+                                    display: (v) => v,
+                                    onChanged: (v) =>
+                                        setState(() => _gradeFilter = v),
+                                  ),
+                                ),
+                              ],
+                            )
+                          else if (isNeigong)
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: _dropdown(
+                                    value: ['全部品级', ...neigongGrades]
+                                            .contains(_gradeFilter)
+                                        ? _gradeFilter
+                                        : '全部品级',
+                                    options: ['全部品级', ...neigongGrades],
+                                    display: (v) => v,
+                                    onChanged: (v) =>
+                                        setState(() => _gradeFilter = v),
+                                  ),
+                                ),
+                              ],
+                            )
+                          else if (isEquipment)
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: _dropdown(
+                                    value: ['全部部位', ...slots]
+                                            .contains(_slotFilter)
+                                        ? _slotFilter
+                                        : '全部部位',
+                                    options: ['全部部位', ...slots],
+                                    display: (v) => v == '全部部位' ? '全部部位' : v,
+                                    onChanged: (v) =>
+                                        setState(() => _slotFilter = v),
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: _dropdown(
+                                    value: ['全部品级', ...equipmentGrades]
+                                            .contains(_gradeFilter)
+                                        ? _gradeFilter
+                                        : '全部品级',
+                                    options: ['全部品级', ...equipmentGrades],
+                                    display: (v) => v,
+                                    onChanged: (v) =>
+                                        setState(() => _gradeFilter = v),
+                                  ),
+                                ),
+                              ],
                             ),
+                          const SizedBox(height: 10),
+                          _searchField(searchHint),
+                          if (isCharacter || isSkill || isNeigong) ...[
+                            const SizedBox(height: 8),
+                            Row(
+                              children: [
+                                const Text('排序：',
+                                    style: TextStyle(fontSize: 13, color: sub)),
+                                const SizedBox(width: 4),
+                                Expanded(
+                                  child: Wrap(
+                                    spacing: 6,
+                                    children: [
+                                      for (final item in sorts)
+                                        _chip(
+                                          item,
+                                          item == sort,
+                                          () => setState(() => _sort = item),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                          Container(
+                            height: 1,
+                            color: cardBorder,
+                            margin: const EdgeInsets.symmetric(vertical: 8),
+                          ),
                         ],
                       ),
                     ),
                   ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              _searchField('名称或获取途径'),
-            ] else if (isSkill) ...[
-              Row(
-                children: [
-                  const SizedBox(
-                    width: 40,
-                    child: Text(
-                      '职业',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: ink,
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: _dropdown(
-                      value: ['全部', ...professions]
-                              .contains(_professionFilter)
-                          ? _professionFilter
-                          : '全部',
-                      options: ['全部', ...professions],
-                      display: (v) => v == '全部' ? '全部职业' : v,
-                      onChanged: (v) =>
-                          setState(() => _professionFilter = v),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  const SizedBox(
-                    width: 40,
-                    child: Text(
-                      '等级',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: ink,
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: _dropdown(
-                      value: ['全部等级', ...skillGrades].contains(_gradeFilter) ? _gradeFilter : '全部等级',
-                      options: ['全部等级', ...skillGrades],
-                      display: (v) => v,
-                      onChanged: (v) => setState(() => _gradeFilter = v),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              _searchField('名称或获取方式'),
-            ] else if (isNeigong) ...[
-              Row(
-                children: [
-                  const SizedBox(
-                    width: 40,
-                    child: Text(
-                      '等级',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: ink,
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: _dropdown(
-                      value: ['全部等级', ...neigongGrades].contains(_gradeFilter) ? _gradeFilter : '全部等级',
-                      options: ['全部等级', ...neigongGrades],
-                      display: (v) => v,
-                      onChanged: (v) => setState(() => _gradeFilter = v),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              _searchField('名称或获取途径'),
-            ] else if (isEquipment) ...[
-              Row(
-                children: [
-                  const SizedBox(
-                    width: 40,
-                    child: Text(
-                      '部位',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: ink,
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: _dropdown(
-                      value: ['全部部位', ...slots].contains(_slotFilter)
-                          ? _slotFilter
-                          : '全部部位',
-                      options: ['全部部位', ...slots],
-                      display: (v) => v == '全部部位' ? '全部部位' : v,
-                      onChanged: (v) => setState(() => _slotFilter = v),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              _searchField('名称或获取途径'),
-            ] else if (isDungeon) ...[
-              _searchField('名称、属性或获取方式'),
-            ] else ...[
-              _searchField('名称或获取方式'),
-            ],
-            if (isCharacter || isSkill || isNeigong) ...[
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  const Text('排序：', style: TextStyle(fontSize: 13, color: sub)),
-                  const SizedBox(width: 4),
-                  Expanded(
-                    child: Wrap(
-                      spacing: 6,
-                      children: [
-                        for (final item in sorts)
-                          _chip(
-                            item,
-                            item == sort,
-                            () => setState(() => _sort = item),
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ],
-            Container(
-              height: 1,
-              color: cardBorder,
-              margin: const EdgeInsets.symmetric(vertical: 8),
-            ),
-                  ],
-                ),
-              ),
-            ),
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
               sliver: SliverList.builder(
@@ -508,6 +448,9 @@ class _CompendiumPageState extends State<CompendiumPage> {
                 },
               ),
             ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -525,6 +468,10 @@ class _CompendiumPageState extends State<CompendiumPage> {
       options: options,
       display: display,
       onChanged: onChanged,
+      buttonPadding: const EdgeInsets.symmetric(
+        horizontal: 10,
+        vertical: 10,
+      ),
     );
   }
 
@@ -716,38 +663,27 @@ class _CompendiumPageState extends State<CompendiumPage> {
   }
 
   Widget _searchField(String hint) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text(
-          '搜索',
-          style: TextStyle(
-              fontSize: 13, fontWeight: FontWeight.w700, color: ink),
+    return TextField(
+      focusNode: _searchFocusNode,
+      onTapOutside: (_) => _searchFocusNode.unfocus(),
+      onChanged: (value) => setState(() => _query = value),
+      decoration: InputDecoration(
+        hintText: hint,
+        filled: true,
+        fillColor: Colors.white,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 7,
         ),
-        const SizedBox(height: 4),
-        TextField(
-          focusNode: _searchFocusNode,
-          onTapOutside: (_) => _searchFocusNode.unfocus(),
-          onChanged: (value) => setState(() => _query = value),
-          decoration: InputDecoration(
-            hintText: hint,
-            filled: true,
-            fillColor: Colors.white,
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 4,
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: cardBorder),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: primary),
-            ),
-          ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: cardBorder),
         ),
-      ],
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: primary),
+        ),
+      ),
     );
   }
 

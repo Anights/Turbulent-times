@@ -151,6 +151,39 @@ class CharacterDetailPage extends StatelessWidget {
   }
 }
 
+class _BackArrow extends StatelessWidget {
+  const _BackArrow();
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      size: const Size(14, 24),
+      painter: _BackArrowPainter(),
+    );
+  }
+}
+
+class _BackArrowPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = primary
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.2
+      ..strokeCap = StrokeCap.butt;
+    final h = size.height;
+    final midY = h / 2;
+    final path = Path()
+      ..moveTo(size.width - 1, 4)
+      ..lineTo(1, midY)
+      ..lineTo(size.width - 1, h - 4);
+    canvas.drawPath(path, paint..strokeJoin = StrokeJoin.miter);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
 class SkillDetailPage extends StatelessWidget {
   const SkillDetailPage({super.key, required this.skill});
 
@@ -165,7 +198,30 @@ class SkillDetailPage extends StatelessWidget {
         : skill.effect.split(';').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
     return Scaffold(
       appBar: AppBar(
-        title: const Text('武学资料'),
+        leadingWidth: 92,
+        leading: GestureDetector(
+          onTap: () => Navigator.of(context).maybePop(),
+          behavior: HitTestBehavior.opaque,
+          child: const Padding(
+            padding: EdgeInsets.only(left: 16, right: 16),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _BackArrow(),
+                SizedBox(width: 6),
+                Text(
+                  '返回',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: primary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        title: const Text('武学详情'),
         centerTitle: true,
         actions: [FavoriteButton(id: 'skill:${skill.id}')],
       ),
@@ -218,6 +274,7 @@ class SkillDetailPage extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
                   child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
                         '【获取途径】',

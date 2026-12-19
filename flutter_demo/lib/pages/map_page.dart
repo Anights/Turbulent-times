@@ -16,6 +16,13 @@ class _MapPageState extends State<MapPage> {
   String _mapFilter = '';
   String _typeFilter = '';
   final Set<String> _expanded = <String>{};
+  final FocusNode _searchFocusNode = FocusNode();
+
+  @override
+  void dispose() {
+    _searchFocusNode.dispose();
+    super.dispose();
+  }
 
   void _toggle(String id) {
     setState(() {
@@ -31,15 +38,13 @@ class _MapPageState extends State<MapPage> {
     final allMapLabel = mapFilters.allMapLabel;
     final allTypeLabel = mapFilters.allTypeLabel;
     final mapOptions = mapFilters.maps;
-    final resourceTypes = data.resourceTypes;
+    final typeOptions = mapFilters.types;
     final query = _query.trim();
 
     final effectiveMap =
         mapOptions.contains(_mapFilter) ? _mapFilter : allMapLabel;
     final effectiveType =
-        resourceTypes.any((t) => t.name == _typeFilter)
-            ? _typeFilter
-            : allTypeLabel;
+        typeOptions.contains(_typeFilter) ? _typeFilter : allTypeLabel;
 
     final filtered = data.mapEntries.where((e) {
       if (effectiveMap != allMapLabel && !e.map.contains(effectiveMap)) {
@@ -61,7 +66,7 @@ class _MapPageState extends State<MapPage> {
         child: CustomScrollView(
           slivers: [
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
               sliver: SliverToBoxAdapter(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -83,8 +88,10 @@ class _MapPageState extends State<MapPage> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 8),
                     TextField(
+                      focusNode: _searchFocusNode,
+                      onTapOutside: (_) => _searchFocusNode.unfocus(),
                       onChanged: (value) => setState(() => _query = value),
                       decoration: InputDecoration(
                         hintText: '搜索名称、获取途径',
@@ -92,7 +99,7 @@ class _MapPageState extends State<MapPage> {
                         fillColor: Colors.white,
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 14,
-                          vertical: 12,
+                          vertical: 9,
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
@@ -104,7 +111,7 @@ class _MapPageState extends State<MapPage> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 8),
                     Row(
                       children: [
                         Expanded(
@@ -120,8 +127,7 @@ class _MapPageState extends State<MapPage> {
                         Expanded(
                           child: AnimatedDropdown(
                             value: effectiveType,
-                            options:
-                                resourceTypes.map((t) => t.name).toList(),
+                            options: typeOptions,
                             display: (v) => v,
                             onChanged: (value) =>
                                 setState(() => _typeFilter = value),
@@ -129,18 +135,10 @@ class _MapPageState extends State<MapPage> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 6),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        '${filtered.length} 项',
-                        style: const TextStyle(fontSize: 13, color: sub),
-                      ),
-                    ),
                     Container(
                       height: 1,
                       color: cardBorder,
-                      margin: const EdgeInsets.only(top: 12, bottom: 8),
+                      margin: const EdgeInsets.only(top: 8, bottom: 8),
                     ),
                   ],
                 ),

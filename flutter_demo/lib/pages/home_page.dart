@@ -189,7 +189,7 @@ class _HomePageState extends State<HomePage> {
       body: SafeArea(
         bottom: false,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 20),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
           children: [
             if (data.dataErrors.isNotEmpty) ...[
               ListCard(

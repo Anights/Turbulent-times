@@ -24,6 +24,7 @@ class OriginalSearchPage extends StatefulWidget {
 class _OriginalSearchPageState extends State<OriginalSearchPage> {
   String _query = '';
   late final TextEditingController _controller;
+  final FocusNode _searchFocusNode = FocusNode();
 
   @override
   void initState() {
@@ -35,6 +36,7 @@ class _OriginalSearchPageState extends State<OriginalSearchPage> {
   @override
   void dispose() {
     _controller.dispose();
+    _searchFocusNode.dispose();
     super.dispose();
   }
 
@@ -125,6 +127,8 @@ class _OriginalSearchPageState extends State<OriginalSearchPage> {
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
               child: TextField(
                 controller: _controller,
+                focusNode: _searchFocusNode,
+                onTapOutside: (_) => _searchFocusNode.unfocus(),
                 onChanged: (value) => setState(() => _query = value),
                 decoration: InputDecoration(
                   hintText: '搜索原版攻略任务、NPC 或地点',

@@ -41,7 +41,6 @@ void main() {
       guides: data.guides,
       characters: data.characters,
       skills: data.skills,
-      achievements: data.achievements,
       entries: data.entries,
       changelogs: data.changelogs,
       avoidGuide: data.avoidGuide,
@@ -63,9 +62,9 @@ void main() {
       crafts: data.crafts,
       talents: data.talents,
       dungeonDrops: data.dungeonDrops,
-      resourceTypes: data.resourceTypes,
       mapEntries: data.mapEntries,
       dataErrors: data.dataErrors,
+      filterOptions: data.filterOptions,
     );
 
     await tester.pumpWidget(

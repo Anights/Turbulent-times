@@ -46,23 +46,26 @@ class _BackArrowPainter extends CustomPainter {
 }
 
 class _TitlePageState extends State<TitlePage> {
-  static const _fallbackStatus = ['全部状态', '已收集', '未收集'];
+  static const _statuses = ['全部状态', '已收集', '未收集'];
 
   String _query = '';
   String _category = '全部分类';
   String _status = '全部状态';
+  final FocusNode _searchFocusNode = FocusNode();
 
-  List<String> _statusOptions(AppData data) {
-    return data.filterOptions['称号橱窗']?.status ?? _fallbackStatus;
+  @override
+  void dispose() {
+    _searchFocusNode.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final data = AppDataScope.of(context);
     final store = TitlesScope.of(context);
-    final statusOptions = _statusOptions(data);
     final titles = data.titles;
-    final categories = titles.map((t) => t.category).toSet().toList();
+    final categories =
+        data.filterOptions['称号橱窗']?.categories ?? const <String>[];
     final query = _query.trim();
 
     bool statusOf(String id) => store.isUnlocked(id);
@@ -86,7 +89,7 @@ class _TitlePageState extends State<TitlePage> {
         child: CustomScrollView(
           slivers: [
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
               sliver: SliverToBoxAdapter(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -131,19 +134,29 @@ class _TitlePageState extends State<TitlePage> {
                       ),
                     ),
                     const SizedBox(height: 6),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: Text(
-                        '${(progress * 100).toStringAsFixed(1)}%',
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          color: primary,
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            '${filtered.length} 项 · 勾选左侧方框标记为已收集',
+                            style: const TextStyle(fontSize: 13, color: sub),
+                          ),
                         ),
-                      ),
+                        const SizedBox(width: 12),
+                        Text(
+                          '${(progress * 100).toStringAsFixed(1)}%',
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: primary,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 8),
                     TextField(
+                      focusNode: _searchFocusNode,
+                      onTapOutside: (_) => _searchFocusNode.unfocus(),
                       onChanged: (value) => setState(() => _query = value),
                       decoration: InputDecoration(
                         hintText: '搜索名称、获取途径',
@@ -151,7 +164,7 @@ class _TitlePageState extends State<TitlePage> {
                         fillColor: Colors.white,
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 14,
-                          vertical: 10,
+                          vertical: 7,
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
@@ -163,7 +176,7 @@ class _TitlePageState extends State<TitlePage> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 10),
                     Row(
                       children: [
                         Expanded(
@@ -183,7 +196,7 @@ class _TitlePageState extends State<TitlePage> {
                         Expanded(
                           child: AnimatedDropdown(
                             value: _status,
-                            options: statusOptions,
+                            options: _statuses,
                             display: (v) => v,
                             onChanged: (value) =>
                                 setState(() => _status = value),
@@ -194,14 +207,6 @@ class _TitlePageState extends State<TitlePage> {
                           ),
                         ),
                       ],
-                    ),
-                    const SizedBox(height: 6),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        '${filtered.length} 项 · 勾选左侧方框标记为已收集',
-                        style: const TextStyle(fontSize: 13, color: sub),
-                      ),
                     ),
                     Container(
                       height: 1,

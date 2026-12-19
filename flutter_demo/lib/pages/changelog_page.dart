@@ -16,11 +16,13 @@ class _ChangelogPageState extends State<ChangelogPage> {
 
   @override
   Widget build(BuildContext context) {
-    final logs = AppDataScope.of(context).changelogs;
-    final versions = logs.map((l) => l.version).toSet().toList();
-    final selected = _version == '全部版本'
+    final data = AppDataScope.of(context);
+    final logs = data.changelogs;
+    final versions = data.filterOptions['更新日志']?.versions ?? const <String>[];
+    final selectedVersion = versions.contains(_version) ? _version : '全部版本';
+    final selected = selectedVersion == '全部版本'
         ? logs
-        : logs.where((l) => l.version == _version).toList();
+        : logs.where((l) => l.version == selectedVersion).toList();
 
     return Scaffold(
       body: SafeArea(
@@ -117,11 +119,10 @@ class _ChangelogPageState extends State<ChangelogPage> {
                     SizedBox(
                       width: 140,
                       child: AnimatedDropdown(
-                        value: versions.contains(_version) ||
-                                _version == '全部版本'
-                            ? _version
-                            : '全部版本',
-                        options: ['全部版本', ...versions],
+                        value: selectedVersion,
+                        options: versions.isEmpty
+                            ? const ['全部版本']
+                            : versions,
                         display: (v) => v,
                         onChanged: (value) =>
                             setState(() => _version = value),

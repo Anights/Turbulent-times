@@ -286,7 +286,7 @@ class FormulaEntryCard extends StatelessWidget {
                     padding: EdgeInsets.zero,
                     iconSize: 20,
                     visualDensity: VisualDensity.compact,
-                    icon: Icon(marked ? Icons.bookmark : Icons.bookmark_border, size: 20),
+                    icon: Icon(marked ? Icons.favorite : Icons.favorite_border, size: 20),
                     color: marked ? primary : sub,
                     tooltip: marked ? '取消收藏' : '收藏',
                     onPressed: () => store.toggle(favoriteId),
@@ -433,7 +433,7 @@ class FavoriteButton extends StatelessWidget {
           padding: EdgeInsets.zero,
           iconSize: 20,
           visualDensity: VisualDensity.compact,
-          icon: Icon(marked ? Icons.bookmark : Icons.bookmark_border),
+          icon: Icon(marked ? Icons.favorite : Icons.favorite_border),
           color: marked ? primary : sub,
           tooltip: marked ? '取消收藏' : '收藏',
           onPressed: () => store.toggle(id),
@@ -441,7 +441,7 @@ class FavoriteButton extends StatelessWidget {
       );
     }
     return IconButton(
-      icon: Icon(marked ? Icons.bookmark : Icons.bookmark_border),
+      icon: Icon(marked ? Icons.favorite : Icons.favorite_border),
       color: marked ? primary : sub,
       tooltip: marked ? '取消收藏' : '收藏',
       onPressed: () => store.toggle(id),

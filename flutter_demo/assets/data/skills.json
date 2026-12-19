@@ -258,7 +258,7 @@
   {
     "id": "skill-chengjingzhi",
     "name": "澄静指",
-    "profession": "指法",
+    "profession": "拳法",
     "loneBook": false,
     "type": "主动",
     "power": 408,
@@ -482,7 +482,7 @@
   {
     "id": "skill-xuanmentiangangzhi",
     "name": "玄门天罡指",
-    "profession": "指法",
+    "profession": "拳法",
     "loneBook": false,
     "type": "主动",
     "power": 612,
@@ -562,7 +562,7 @@
   {
     "id": "skill-yiyangzhi",
     "name": "一阳指",
-    "profession": "指法",
+    "profession": "拳法",
     "loneBook": true,
     "type": "主动",
     "power": 693,
@@ -594,7 +594,7 @@
   {
     "id": "skill-wuxiangjiezi",
     "name": "无相劫指",
-    "profession": "指法",
+    "profession": "拳法",
     "loneBook": true,
     "type": "主动",
     "power": 642,
@@ -626,7 +626,7 @@
   {
     "id": "skill-yizhichan",
     "name": "一指禅",
-    "profession": "指法",
+    "profession": "拳法",
     "loneBook": true,
     "type": "主动",
     "power": 999,

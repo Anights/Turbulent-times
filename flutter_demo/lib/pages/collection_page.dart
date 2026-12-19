@@ -64,27 +64,23 @@ class _Item {
 }
 
 class _CollectionPageState extends State<CollectionPage> {
-  static const _fallbackCategories = ['武学', '内功', '装备'];
-  static const _fallbackStatus = ['全部状态', '已收集', '未收集'];
+  static const _statuses = ['全部状态', '已收集', '未收集'];
 
   String _query = '';
   String _category = '武学'; // 默认武学
   String _subFilter = '全部';
   String _gradeFilter = '全部品级';
   String _status = '全部状态';
+  final FocusNode _searchFocusNode = FocusNode();
+
+  @override
+  void dispose() {
+    _searchFocusNode.dispose();
+    super.dispose();
+  }
 
   List<String> _categoriesOf(AppData data) {
-    return data.filterOptions['收集记录']?.categories ?? _fallbackCategories;
-  }
-
-  List<String> _statusOptions(AppData data) {
-    return data.filterOptions['收集记录']?.status ?? _fallbackStatus;
-  }
-
-  List<String> _subOptions(List<_Item> items, String allLabel) {
-    final vals = items.map((e) => e.badgeValue).toSet().toList();
-    vals.sort();
-    return [allLabel, ...vals];
+    return data.filterOptions['收集记录']?.categories ?? const <String>[];
   }
 
   List<_Item> _itemsForCategory(AppData data) {
@@ -124,6 +120,7 @@ class _CollectionPageState extends State<CollectionPage> {
                 subtitle: '${e.slot} · ${e.grade.isEmpty ? '?' : e.grade}',
                 badgeLabel: e.slot,
                 badgeValue: e.slot,
+                grade: e.grade.isEmpty ? '?' : e.grade,
               ),
             )
             .toList();
@@ -146,35 +143,40 @@ class _CollectionPageState extends State<CollectionPage> {
     final data = AppDataScope.of(context);
     final store = CollectionScope.of(context);
     final categories = _categoriesOf(data);
-    final statusOptions = _statusOptions(data);
+    final query = _query.trim();
 
     bool collectedOf(String id) => store.isCollected(id);
 
     // 当前大类全部 items
     final allItems = _itemsForCategory(data);
-    final options = _subOptions(allItems, _subAllLabel);
-    final query = _query.trim();
+    final subValues = _category == '武学'
+        ? data.filterOptions['武学']?.professions ?? const <String>[]
+        : _category == '内功'
+            ? data.filterOptions['内功']?.grades ?? const <String>[]
+            : data.filterOptions['装备']?.slots ?? const <String>[];
+    final options = [_subAllLabel, ...subValues];
 
     // 若当前 _subFilter 不在 options 中（含切大类后），回退为全部
     final effectiveSub =
         options.contains(_subFilter) ? _subFilter : _subAllLabel;
 
-    // 武学专用品级选项
+    // 武学与装备品级选项
     final gradeOptions = _category == '武学'
         ? [
             '全部品级',
-            ...data.skills
-                .map((s) => s.grade.isEmpty ? '?' : s.grade)
-                .toSet()
-                .toList()
-              ..sort()
+            ...(data.filterOptions['武学']?.grades ?? const <String>[]),
           ]
-        : <String>[];
+        : _category == '装备'
+            ? [
+                '全部品级',
+                ...(data.filterOptions['装备']?.grades ?? const <String>[]),
+              ]
+            : <String>[];
 
     final filtered = allItems.where((it) {
       if (effectiveSub != _subAllLabel && it.badgeValue != effectiveSub)
         return false;
-      if (_category == '武学' &&
+      if ((_category == '武学' || _category == '装备') &&
           _gradeFilter != '全部品级' &&
           it.grade != _gradeFilter) return false;
       if (_status == '已收集' && !collectedOf(it.id)) return false;
@@ -204,7 +206,7 @@ class _CollectionPageState extends State<CollectionPage> {
         child: CustomScrollView(
           slivers: [
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
               sliver: SliverToBoxAdapter(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -249,19 +251,29 @@ class _CollectionPageState extends State<CollectionPage> {
                       ),
                     ),
                     const SizedBox(height: 6),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: Text(
-                        '${(progress * 100).toStringAsFixed(1)}%',
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          color: primary,
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            '${filtered.length} 项 · 勾选左侧方框标记为已收集',
+                            style: const TextStyle(fontSize: 13, color: sub),
+                          ),
                         ),
-                      ),
+                        const SizedBox(width: 12),
+                        Text(
+                          '${(progress * 100).toStringAsFixed(1)}%',
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: primary,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 8),
                     TextField(
+                      focusNode: _searchFocusNode,
+                      onTapOutside: (_) => _searchFocusNode.unfocus(),
                       onChanged: (value) => setState(() => _query = value),
                       decoration: InputDecoration(
                         hintText: '搜索名称、流派、部位',
@@ -269,7 +281,7 @@ class _CollectionPageState extends State<CollectionPage> {
                         fillColor: Colors.white,
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 14,
-                          vertical: 10,
+                          vertical: 7,
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
@@ -281,7 +293,7 @@ class _CollectionPageState extends State<CollectionPage> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 10),
                     Row(
                       children: [
                         Expanded(
@@ -316,13 +328,13 @@ class _CollectionPageState extends State<CollectionPage> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 10),
                     Row(
                       children: [
                         Expanded(
                           child: AnimatedDropdown(
                             value: _status,
-                            options: statusOptions,
+                            options: _statuses,
                             display: (v) => v,
                             onChanged: (value) =>
                                 setState(() => _status = value),
@@ -332,7 +344,7 @@ class _CollectionPageState extends State<CollectionPage> {
                             ),
                           ),
                         ),
-                        if (_category == '武学') ...[
+                        if (_category == '武学' || _category == '装备') ...[
                           const SizedBox(width: 12),
                           Expanded(
                             child: AnimatedDropdown(
@@ -349,14 +361,6 @@ class _CollectionPageState extends State<CollectionPage> {
                           ),
                         ],
                       ],
-                    ),
-                    const SizedBox(height: 6),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        '${filtered.length} 项 · 勾选左侧方框标记为已收集',
-                        style: const TextStyle(fontSize: 13, color: sub),
-                      ),
                     ),
                     Container(
                       height: 1,

@@ -49,7 +49,7 @@ class GuideDirectoryPage extends StatelessWidget {
       body: SafeArea(
         bottom: false,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 20),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
           children: [
             const Text(
               '攻略目录',

@@ -193,27 +193,6 @@ class SkillEntry {
       );
 }
 
-class Achievement {
-  const Achievement({
-    required this.id,
-    required this.name,
-    required this.desc,
-    required this.done,
-  });
-
-  final String id;
-  final String name;
-  final String desc;
-  final bool done;
-
-  factory Achievement.fromJson(Map<String, dynamic> json) => Achievement(
-        id: json['id'] as String,
-        name: json['name'] as String,
-        desc: json['desc'] as String,
-        done: json['done'] as bool? ?? false,
-      );
-}
-
 class SearchEntry {
   const SearchEntry({
     required this.id,
@@ -471,11 +450,12 @@ class FilterOptions {
     this.grades = const [],
     this.slots = const [],
     this.categories = const [],
-    this.status = const [],
     this.characterSorts = const [],
     this.skillSorts = const [],
     this.neigongSorts = const [],
     this.maps = const [],
+    this.types = const [],
+    this.versions = const [],
     this.allMapLabel = '全部地图',
     this.allTypeLabel = '全部类型',
   });
@@ -484,13 +464,14 @@ class FilterOptions {
   final List<String> grades;
   final List<String> slots;
 
-  /// 页面级筛选配置：下拉选项列表、状态选项与排序方式。
+  /// 页面级筛选配置：下拉选项列表与排序方式。
   final List<String> categories;
-  final List<String> status;
   final List<String> characterSorts;
   final List<String> skillSorts;
   final List<String> neigongSorts;
   final List<String> maps;
+  final List<String> types;
+  final List<String> versions;
   final String allMapLabel;
   final String allTypeLabel;
 
@@ -501,7 +482,6 @@ class FilterOptions {
         slots: (json['slots'] as List<dynamic>? ?? const []).cast<String>(),
         categories: (json['categories'] as List<dynamic>? ?? const [])
             .cast<String>(),
-        status: (json['status'] as List<dynamic>? ?? const []).cast<String>(),
         characterSorts: (json['characterSorts'] as List<dynamic>? ?? const [])
             .cast<String>(),
         skillSorts: (json['skillSorts'] as List<dynamic>? ?? const [])
@@ -509,6 +489,9 @@ class FilterOptions {
         neigongSorts: (json['neigongSorts'] as List<dynamic>? ?? const [])
             .cast<String>(),
         maps: (json['maps'] as List<dynamic>? ?? const []).cast<String>(),
+        types: (json['types'] as List<dynamic>? ?? const []).cast<String>(),
+        versions: (json['versions'] as List<dynamic>? ?? const [])
+            .cast<String>(),
         allMapLabel: json['allMapLabel'] as String? ?? '全部地图',
         allTypeLabel: json['allTypeLabel'] as String? ?? '全部类型',
       );
@@ -628,7 +611,6 @@ class AppData {
     required this.guides,
     required this.characters,
     required this.skills,
-    required this.achievements,
     required this.entries,
     required this.changelogs,
     required this.avoidGuide,
@@ -639,7 +621,6 @@ class AppData {
     required this.crafts,
     required this.talents,
     required this.dungeonDrops,
-    required this.resourceTypes,
     required this.mapEntries,
     required this.dataErrors,
     this.filterOptions = const {},
@@ -650,7 +631,6 @@ class AppData {
   final List<Guide> guides;
   final List<CharacterInfo> characters;
   final List<SkillEntry> skills;
-  final List<Achievement> achievements;
   final List<SearchEntry> entries;
   final List<Changelog> changelogs;
   final AvoidGuide avoidGuide;
@@ -661,7 +641,6 @@ class AppData {
   final List<CraftEntry> crafts;
   final List<TalentEntry> talents;
   final List<DungeonDropEntry> dungeonDrops;
-  final List<ResourceType> resourceTypes;
   final List<MapEntry> mapEntries;
 
   /// 每个解析失败的文件一条「文件名：原因」，为空表示全部正常。
@@ -736,12 +715,6 @@ class AppData {
       () => _decodeList('skills.json', SkillEntry.fromJson),
       const [],
     );
-    final achievements = await _loadOr<List<Achievement>>(
-      errors,
-      'achievements.json',
-      () => _decodeList('achievements.json', Achievement.fromJson),
-      const [],
-    );
     final entries = await _loadOr<List<SearchEntry>>(
       errors,
       'entries.json',
@@ -810,12 +783,6 @@ class AppData {
       () => _decodeList('dungeon_drops.json', DungeonDropEntry.fromJson),
       const [],
     );
-    final resourceTypes = await _loadOr<List<ResourceType>>(
-      errors,
-      'resource_types.json',
-      () => _decodeList('resource_types.json', ResourceType.fromJson),
-      const [],
-    );
     final mapEntries = await _loadOr<List<MapEntry>>(
       errors,
       'map_entries.json',
@@ -843,7 +810,6 @@ class AppData {
       guides: guides,
       characters: characters,
       skills: skills,
-      achievements: achievements,
       entries: entries,
       changelogs: changelogs,
       avoidGuide: avoidGuide,
@@ -854,24 +820,11 @@ class AppData {
       crafts: crafts,
       talents: talents,
       dungeonDrops: dungeonDrops,
-      resourceTypes: resourceTypes,
       mapEntries: mapEntries,
       dataErrors: errors,
       filterOptions: filterOptions,
     );
   }
-}
-
-class ResourceType {
-  const ResourceType({required this.id, required this.name});
-
-  final String id;
-  final String name;
-
-  factory ResourceType.fromJson(Map<String, dynamic> json) => ResourceType(
-        id: json['id'] as String,
-        name: json['name'] as String,
-      );
 }
 
 class MapEntry {

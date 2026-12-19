@@ -166,36 +166,6 @@
       "id": "pill-lingyun-dan2",
       "title": "灵韵丹",
       "materials": "药草 ×8、百年人参 ×2"
-    },
-    {
-      "id": "pill-xuanyuan-gu",
-      "title": "玄元固本丹",
-      "materials": "药草 ×6、何首乌 ×2",
-      "notes": [
-        {
-          "label": "效果",
-          "text": "服用后一炷香内气血恢复速度提升三成"
-        }
-      ]
-    },
-    {
-      "id": "pill-huiyuan-dan",
-      "title": "回元丹",
-      "materials": "百年人参 ×2、灵芝 ×1、雪莲 ×1",
-      "notes": [
-        {
-          "label": "效果",
-          "text": "内伤减轻一成；内力恢复速度提升两成，持续半个时辰"
-        },
-        {
-          "label": "特殊",
-          "text": "服后半个时辰内再服第二颗则药效减半"
-        },
-        {
-          "label": "禁忌",
-          "text": "与寒性丹药同服会引发气血逆行"
-        }
-      ]
     }
   ]
 }
