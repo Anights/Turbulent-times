@@ -612,6 +612,7 @@ class AppData {
     required this.characters,
     required this.skills,
     required this.entries,
+    required this.chaosTasks,
     required this.changelogs,
     required this.avoidGuide,
     required this.formulas,
@@ -632,6 +633,7 @@ class AppData {
   final List<CharacterInfo> characters;
   final List<SkillEntry> skills;
   final List<SearchEntry> entries;
+  final List<SearchEntry> chaosTasks;
   final List<Changelog> changelogs;
   final AvoidGuide avoidGuide;
   final List<FormulaFile> formulas;
@@ -719,6 +721,12 @@ class AppData {
       errors,
       'entries.json',
       () => _decodeList('entries.json', SearchEntry.fromJson),
+      const [],
+    );
+    final chaosTasks = await _loadOr<List<SearchEntry>>(
+      errors,
+      'chaos_tasks.json',
+      () => _decodeList('chaos_tasks.json', SearchEntry.fromJson),
       const [],
     );
     final changelogs = await _loadOr<List<Changelog>>(
@@ -811,6 +819,7 @@ class AppData {
       characters: characters,
       skills: skills,
       entries: entries,
+      chaosTasks: chaosTasks,
       changelogs: changelogs,
       avoidGuide: avoidGuide,
       formulas: formulas,

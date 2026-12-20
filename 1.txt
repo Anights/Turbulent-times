@@ -1,0 +1,144 @@
+二、实现的需求点
+1、关于绘制列表啥的就不说明了，这个简单。
+2、列表联动效果：
+a、点击左侧的菜单列表，右侧列表自动滚动到指定位置：
+右侧列表如果不是保持静止的状态，走以下逻辑，optionsOffsets保存的是点击左侧菜单右侧的选项列表需要滑动距离的数组，该滑动距离如果大于选项列表的最大滑动距离，则滑动该选项列表的最大滑动距离。
+设置menuClickToScroll为true，则判断选项列表的滑动状态
+optionsOffsets再initState方法中已经赋值了，
+b、比较麻烦一些的处理是滑动选项列表时，左侧的菜单列表的指示器的变化。
+这里是为了防止列表滑动超出可滑动距离，如苹果手机列表会有弹性效果，会出现异常。
+其余的代码是为了计算出菜单列表在选项列表在滚动时，需要联动滚动的距离，这个距离无论是向上滑，还是向下滑动，只要超过了屏幕的一半距离，菜单列表都需要自动滚动一段距离offset，使得菜单选中的指示器保持在屏幕的中央位置，就像美团的效果一样，具体可以看上面的视频。
+onTap: () {
+        if (optionsScrollState != KEEP_STATIC) {
+          return;
+        }
+        setState(() {
+          index = i; //记录选中的下标
+          subIndex = -1;
+          menuClickToScroll = true;
+          double offset = optionsOffsets[i] > maxOpScrollableDistance
+              ? maxOpScrollableDistance
+              : optionsOffsets[i];
+          _optionsController.animateTo(offset,
+              duration: Duration(milliseconds: 200), curve: Curves.ease);
+        });
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+NotificationListener(
+              onNotification: (notification) {
+                switch (notification.runtimeType) {
+                  case ScrollStartNotification:
+                    optionsScrollState = menuClickToScroll
+                        ? SCROLLING_CLICED_BY_MENU
+                        : NORMAL_SCROLLING;
+                    break;
+                  case ScrollUpdateNotification:
+                    break;
+                  case ScrollEndNotification:
+                    menuClickToScroll = false;
+                    optionsScrollState = KEEP_STATIC;
+                    break;
+                  case OverscrollNotification:
+                    break;
+                }
+              },
+              child: ListView.builder(
+                padding: EdgeInsets.only(top: 0),
+                controller: _optionsController,
+                itemCount: _datas.length,
+                //列表项构造器
+                itemBuilder: (BuildContext context, int index) {
+                  return getChip(index);
+                },
+              )
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+double distance = 0;
+    optionsOffsets.add(distance);
+    for (int i = 1; i < _datas.length; i++) {
+      distance += getOffset(getItemLines(i - 1));
+      optionsOffsets.add(distance);
+    }
+    
+getOffset(int i) {
+    return (selectItemHeight + itemTopPadding) * i + topTipHeight;
+  }
+  _optionsController.addListener(() {
+      if (_optionsController.offset < 0 ||
+          _optionsController.offset >= maxOpScrollableDistance) {
+        return;
+      }
+      isScrollDown = _optionsController.offset > optionsOffset;
+      optionsOffset = _optionsController.offset;
+      if (optionsScrollState == NORMAL_SCROLLING) {
+        int scrollIndex = getScrollingItemIndex(_optionsController.offset);
+        if (index != scrollIndex) {
+          setState(() {
+            index = scrollIndex;
+            subIndex = -1;
+          });
+          int pos = (menuOffset / menuItemHeight).floor();
+          double offset = 0;
+          if (isScrollDown &&
+              (menuOffset + menuOffsets[scrollIndex]) > halfWidgetHeight) {
+            offset =
+                menuOffsets[checkRangeIn(pos + 1, 0, menuOffsets.length - 1)];
+            _menuController.jumpTo(offset > maxMenuScrollableDistance
+                ? maxMenuScrollableDistance
+                : offset < 0
+                    ? 0
+                    : offset);
+          } else if (!isScrollDown &&
+              (menuOffsets[scrollIndex] - menuOffset) < halfWidgetHeight) {
+            offset =
+                menuOffsets[checkRangeIn(pos - 1, 0, menuOffsets.length - 1)];
+            _menuController.jumpTo(offset > maxMenuScrollableDistance
+                ? maxMenuScrollableDistance
+                : offset < 0
+                    ? 0
+                    : offset);
+          }
+        }
+      }
+    });
+    if (_optionsController.offset < 0 ||
+        _optionsController.offset >= maxOpScrollableDistance) {
+        return;
+}

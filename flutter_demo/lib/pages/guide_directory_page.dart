@@ -6,8 +6,10 @@ import '../ui/widgets.dart';
 import 'guide_pages.dart';
 import 'avoid_guide_page.dart';
 import 'changelog_page.dart';
+import 'chaos_tasks_page.dart';
 import 'formula_page.dart';
 import 'original_search_page.dart';
+import 'skill_rating_page.dart';
 
 class _DirectoryEntry {
   const _DirectoryEntry(this.icon, this.bg, this.fg, this.guideId);
@@ -23,6 +25,8 @@ const _entries = <_DirectoryEntry>[
       Color(0xFFA03A2E), 'avoid-guide'),
   _DirectoryEntry(
       Icons.search, Color(0xFFF7E3DC), Color(0xFFA03A2E), 'original-search'),
+  _DirectoryEntry(
+      Icons.search, Color(0xFFF7E3DC), Color(0xFFA03A2E), 'chaos-tasks'),
   _DirectoryEntry(Icons.restaurant_outlined, Color(0xFFF6ECD7),
       Color(0xFFA8801E), 'recipes'),
   _DirectoryEntry(
@@ -31,8 +35,6 @@ const _entries = <_DirectoryEntry>[
       Color(0xFFA8801E), 'skill-rating'),
   _DirectoryEntry(
       Icons.info_outline, Color(0xFFEFECE6), Color(0xFF7A746C), 'changelog'),
-  _DirectoryEntry(Icons.sync_outlined, Color(0xFFF7E3DC), Color(0xFFA03A2E),
-      'enlightenment-exchange'),
   if (false)
     _DirectoryEntry(Icons.calculate_outlined, Color(0xFFE7EDF5),
         Color(0xFF3D5C8C), 'stat-calc'),
@@ -137,6 +139,29 @@ class GuideDirectoryPage extends StatelessWidget {
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => const OriginalSearchPage(),
+          ),
+        ),
+      );
+    }
+    if (entry.guideId == 'skill-rating') {
+      final guide = data.guides.where((g) => g.id == entry.guideId).firstOrNull;
+      return card(
+        title: guide?.title ?? '',
+        subtitle: guide?.summary ?? '',
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => const SkillRatingPage(),
+          ),
+        ),
+      );
+    }
+    if (entry.guideId == 'chaos-tasks') {
+      return card(
+        title: '浊世任务攻略',
+        subtitle: '浊世任务、NPC、地点和关键词。',
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => const ChaosTasksPage(),
           ),
         ),
       );

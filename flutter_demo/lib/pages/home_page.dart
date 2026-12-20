@@ -110,7 +110,7 @@ class _HomePageState extends State<HomePage> {
         const Color(0xFFF7E3DC),
         const Color(0xFFA03A2E),
         '入坑指南',
-        '开局选择、任务道具、令牌和版本机制的易错点',
+        '开局选择、版本特色，专为新手入坑准备的攻略。',
         () => Navigator.of(context).push(
           MaterialPageRoute<void>(builder: (_) => const AvoidGuidePage()),
         ),
@@ -120,7 +120,7 @@ class _HomePageState extends State<HomePage> {
         const Color(0xFFF8E7ED),
         primary,
         data.intro.title,
-        data.intro.subtitle,
+        '游戏特色、版本机制和玩法介绍。',
         () => Navigator.of(context).push(
           MaterialPageRoute<void>(builder: (_) => const GameIntroPage()),
         ),
@@ -140,7 +140,7 @@ class _HomePageState extends State<HomePage> {
         const Color(0xFFEDF1E7),
         const Color(0xFF5A7A3A),
         '角色图鉴',
-        '${data.characters.length} 位角色 · ${data.skills.length} 套技能',
+        '${data.characters.length}位角色·${data.skills.length}门武学',
         () => widget.onOpenCompendium('角色'),
       ),
       (
@@ -221,51 +221,64 @@ class _HomePageState extends State<HomePage> {
               ),
               const SizedBox(height: 10),
             ],
-            Row(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                OutlinedButton(
-                  onPressed: _checking ? null : _checkUpdate,
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: primary,
-                    side: const BorderSide(color: primary, width: 1.2),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        meta.title,
+                        style: const TextStyle(
+                          fontSize: 26,
+                          height: 1.2,
+                          fontWeight: FontWeight.w800,
+                          color: ink,
+                        ),
+                      ),
                     ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 8,
+                    if (false) ...[
+                      const SizedBox(width: 12),
+                      OutlinedButton(
+                      onPressed: _checking ? null : _checkUpdate,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: primary,
+                        side: const BorderSide(color: primary, width: 1.2),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 8,
+                        ),
+                        minimumSize: const Size(0, 0),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      child: const Text(
+                        '检查数据更新',
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                      ),
                     ),
-                    minimumSize: const Size(0, 0),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                  child: const Text(
-                    '检查数据更新',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-                  ),
+                    ],
+                  ],
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    _syncStatus,
-                    style: const TextStyle(fontSize: 13, color: sub),
-                  ),
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        meta.subtitle,
+                        style: const TextStyle(fontSize: 13, color: sub),
+                      ),
+                    ),
+                    if (false)
+                      Text(
+                        _syncStatus,
+                        style: const TextStyle(fontSize: 13, color: sub),
+                      ),
+                  ],
                 ),
               ],
-            ),
-            const SizedBox(height: 18),
-            Text(
-              meta.title,
-              style: const TextStyle(
-                fontSize: 26,
-                height: 1.2,
-                fontWeight: FontWeight.w800,
-                color: ink,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              meta.subtitle,
-              style: const TextStyle(fontSize: 13, color: sub),
             ),
             const SizedBox(height: 12),
             Wrap(
