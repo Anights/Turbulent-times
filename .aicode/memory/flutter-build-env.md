@@ -36,7 +36,15 @@ description: 容器内 Flutter Android 构建环境已部署完成（2026-12-10�
 - flutter_demo 首次 debug 构建耗时 267s（含下载 Gradle 8.3 + 依赖 + 构建产物）；未设 FLUTTER_STORAGE_BASE_URL 时引擎产物走官方源下载正常
 - 产物路径：flutter_demo/build/app/outputs/flutter-apk/app-debug.apk（约 39M，minSdk 21，仅 arm64）
 
-## release 上架配置（2026-12-20 完成，同日修复闪退）
+## 资产加密（2026-12-20）
+- assets/data/*.json 为明文源（用户继续在这编辑），不进 APK；dart run tool/encrypt_assets.dart 加密到 assets/enc/*.bin（AES-256-GCM，nonce 前置，含 manifest.bin HMAC 清单）并生成 lib/data/asset_keys.dart（密钥三段拆分+代码内字符串混合派生，manifest HMAC 常量）
+- 用户改 JSON 后必须重跑加密脚本再构建，否则包里数据不更新
+- lib/data/asset_crypto.dart 运行时解密+HMAC 校验；校验失败 _decode 报错，走现有 DataErrorPage 兼容降级
+- 注意：Dart 下划线常量跨库不可见，asset_keys.dart 生成公开名 k0/k1/k2/s0/s1
+- 测试 test/ 三个用例写死旧测试数据断言（dungeon_drops 2 条、测试内功），与当前真实数据不符，改动前就失败，与加密无关；lazy_loading_test 缺 chaosTasks 参数同样预存问题
+- 客户端加密边界：密钥可被逆向提取，防拉稿君子不防逆向；需更强保护需服务端数据或 Play Integrity
+
+## release 签名与闪退修复（2026-12-20）
 - 闪退根因：容器部署时手动放入的 android-arm64-release/linux-arm64/gen_snapshot 是非 product 编译版本，产出的快照带 dedup_instructions=false，真机 product 引擎加载即崩（SIGABRT，dart_vm_initializer.cc(88)）；debug 走 JIT 不受影响。判断方法：官方 product 版 gen_snapshot 二进制内含「Flag dedup_instructions is false in snapshot」字符串，非 product 版没有
 - 修复：按内置文档 advanced/build-flutter-release.md 装 qemu-user-static（deb 解包到 /opt/qemu-user-static，非 apt 安装）+ amd64 glibc（/usr/lib/x86_64-linux-gnu 与 /lib64/ld-linux-x86-64.so.2）；linux-x64/gen_snapshot 改名为 gen_snapshot.x64-real，原路径放 qemu 包装脚本；linux-arm64/ 整目录 cp 自 linux-x64/（错误的手动版已被覆盖）
 - 重要：flutter upgrade / precache 重装引擎产物后，两个目录会被覆盖，需重做包装脚本（见内置文档第 3 节）

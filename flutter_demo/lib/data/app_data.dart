@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
+import 'asset_crypto.dart';
 
 class GroupInfo {
   const GroupInfo({required this.tag, required this.number});
@@ -652,7 +652,10 @@ class AppData {
   final Map<String, FilterOptions> filterOptions;
 
   static Future<dynamic> _decode(String asset) async {
-    final raw = await rootBundle.loadString('assets/data/$asset');
+    final raw = await loadEncryptedAsset(asset);
+    if (raw == null) {
+      throw StateError('数据完整性校验失败或文件缺失');
+    }
     return jsonDecode(raw);
   }
 
