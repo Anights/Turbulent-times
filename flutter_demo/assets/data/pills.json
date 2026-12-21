@@ -166,6 +166,22 @@
       "id": "pill-lingyun-dan2",
       "title": "灵韵丹",
       "materials": "药草 ×8、百年人参 ×2"
+    },
+    {
+      "id": "pill-sulingdan",
+      "title": "塑灵丹",
+      "materials": "聚宝阁5000元宝购买，西厂2500元宝购买（限一）",
+      "notes": [
+    { "label": "效果", "text": "服用角色可以突破限制，学习其他所有流派的武学。" }
+  ]
+    },
+    {
+      "id": "pill-nipandan",
+      "title": "涅槃丹",
+      "materials": "冥泠柘之叶100，虎雪50，英雄之血30（完成涅槃丹任务后，华十三处炼制）",
+      "notes": [
+    { "label": "效果", "text": "主角可以服用，服用后可以更改主角天赋。" }
+  ]
     }
   ]
 }

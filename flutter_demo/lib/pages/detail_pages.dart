@@ -12,6 +12,16 @@ class CharacterDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final talent = AppDataScope.of(context)
+        .talents
+        .where((t) => t.id == character.talentId)
+        .firstOrNull;
+    final talentDesc = talent?.rows
+            .where((r) => r.$1 != '人物')
+            .map((r) => r.$2)
+            .where((v) => v.isNotEmpty)
+            .join('；') ??
+        '';
     return Scaffold(
       appBar: AppBar(
         title: Text(character.name),
@@ -19,7 +29,7 @@ class CharacterDetailPage extends StatelessWidget {
       ),
       body: ListView.builder(
         padding: const EdgeInsets.all(20),
-        itemCount: character.skills.length + 1,
+        itemCount: character.skills.length + 3,
         itemBuilder: (context, index) {
           if (index == 0) {
             return Column(
@@ -109,10 +119,70 @@ class CharacterDetailPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
+              const Text(
+                '天赋',
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                  color: ink,
+                ),
+              ),
+          const SizedBox(height: 10),
               ],
             );
           }
-          final skill = character.skills[index - 1];
+          if (index == 1) {
+            return Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: cardBorder),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                    child: Text(
+                      talent?.name ?? '暂无天赋',
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                        color: primary,
+                      ),
+                    ),
+                  ),
+                  Container(height: 1, color: cardBorder),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
+                    child: Text(
+                      talentDesc.isEmpty ? '暂无天赋描述' : talentDesc,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        height: 1.7,
+                        color: ink,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+          if (index == 2) {
+            return const Padding(
+              padding: EdgeInsets.only(top: 20, bottom: 10),
+              child: Text(
+                '技能',
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                  color: ink,
+                ),
+              ),
+            );
+          }
+          final skill = character.skills[index - 3];
           return Padding(
             padding: EdgeInsets.only(
               bottom: index < character.skills.length ? 10 : 0,

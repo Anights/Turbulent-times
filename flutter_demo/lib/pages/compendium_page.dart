@@ -28,6 +28,8 @@ class _CompendiumPageState extends State<CompendiumPage> {
   String _sort = '';
   final Set<String> _expanded = <String>{};
   final FocusNode _searchFocusNode = FocusNode();
+  final ScrollController _scrollController = ScrollController();
+  final TextEditingController _searchController = TextEditingController();
 
   @override
   void initState() {
@@ -38,6 +40,8 @@ class _CompendiumPageState extends State<CompendiumPage> {
   @override
   void dispose() {
     _searchFocusNode.dispose();
+    _scrollController.dispose();
+    _searchController.dispose();
     super.dispose();
   }
 
@@ -177,8 +181,14 @@ class _CompendiumPageState extends State<CompendiumPage> {
       _gradeFilter = '全部品级';
       _slotFilter = '全部部位';
       _expanded.clear();
+      _query = '';
+      _searchController.clear();
       _sort = _sortsFor(value, data).firstOrNull ?? '';
     });
+    // 回到顶部，让新分类的筛选栏与搜索框重新可见。
+    if (_scrollController.hasClients) {
+      _scrollController.jumpTo(0);
+    }
   }
 
   List<String> _categoriesOf(AppData data) {
@@ -286,6 +296,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
             ),
             Expanded(
               child: CustomScrollView(
+                controller: _scrollController,
                 slivers: [
                   SliverPadding(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
@@ -601,6 +612,47 @@ class _CompendiumPageState extends State<CompendiumPage> {
                   ),
                 ),
                 const SizedBox(height: 10),
+                Builder(builder: (context) {
+                  final data = AppDataScope.of(context);
+                  final talent = data.talents
+                      .where((t) => t.id == character.talentId)
+                      .firstOrNull;
+                  if (talent == null) return const SizedBox.shrink();
+                  final desc = talent.rows
+                      .map((r) => r.$2)
+                      .where((v) => v.isNotEmpty)
+                      .join('；');
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            '天赋：',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: achievementGold,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              desc.isEmpty ? talent.name : '${talent.name}：$desc',
+                              style: const TextStyle(
+                                fontSize: 13,
+                                height: 1.5,
+                                color: ink,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                    ],
+                  );
+                }),
                 for (final (i, skill) in character.skills.indexed) ...[
                   if (i > 0) const SizedBox(height: 8),
                   Row(
@@ -608,10 +660,10 @@ class _CompendiumPageState extends State<CompendiumPage> {
                     children: [
                       Text(
                         skill.name,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
-                          color: i == 0 ? achievementGold : sub,
+                          color: sub,
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -664,6 +716,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
 
   Widget _searchField(String hint) {
     return TextField(
+      controller: _searchController,
       focusNode: _searchFocusNode,
       onTapOutside: (_) => _searchFocusNode.unfocus(),
       onChanged: (value) => setState(() => _query = value),

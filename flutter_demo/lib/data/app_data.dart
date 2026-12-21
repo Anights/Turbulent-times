@@ -115,6 +115,7 @@ class CharacterInfo {
     required this.hpCoef,
     required this.atkCoef,
     required this.bio,
+    required this.talentId,
     required this.skills,
   });
 
@@ -124,6 +125,7 @@ class CharacterInfo {
   final double hpCoef;
   final double atkCoef;
   final String bio;
+  final String talentId;
   final List<SkillRef> skills;
 
   double get totalCoef => hpCoef + atkCoef;
@@ -135,6 +137,7 @@ class CharacterInfo {
         hpCoef: (json['hpCoef'] as num?)?.toDouble() ?? 0,
         atkCoef: (json['atkCoef'] as num?)?.toDouble() ?? 0,
         bio: json['bio'] as String? ?? '',
+        talentId: json['talentId'] as String? ?? '',
         skills: (json['skills'] as List<dynamic>? ?? const <dynamic>[])
             .map((s) => SkillRef(
                 name: s['name'] as String, desc: s['desc'] as String))

@@ -15,7 +15,16 @@
             "Bash(date)",
             "Bash(cd)",
             "Bash(export)",
-            "Bash(/root/.local/flutter-3.27.4/bin/flutter)"
+            "Bash(/root/.local/flutter-3.27.4/bin/flutter)",
+            "Bash(git status)",
+            "Bash(echo)",
+            "Bash(for)",
+            "Bash(do)",
+            "Bash(done)",
+            "Bash(dart)",
+            "Bash(tail)",
+            "Bash(sleep)",
+            "Bash(python3)"
         ],
         "deny": []
     }
