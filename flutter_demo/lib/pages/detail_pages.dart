@@ -402,16 +402,30 @@ class SkillDetailPage extends StatelessWidget {
                     children: [
                       TableRow(
                         children: [
-                          _statCellBox(_statLabels[0], _statValues[0], true),
-                          _statCellBox(_statLabels[1], _statValues[1], false),
-                          _statCellBox(_statLabels[2], _statValues[2], false),
+                          _statCellBox('威力', skill.power.toString(), true),
+                          _statCellBox('速度', skill.speed.toString(), false),
+                          _statCellBox('范围', skill.range, false),
                         ],
                       ),
                       TableRow(
                         children: [
-                          _statCellBox(_statLabels[3], _statValues[3], false),
-                          _statCellBox(_statLabels[4], _statValues[4], false),
-                          _statCellBox(_statLabels[5], _statValues[5], false),
+                          _statCellBox('暴击', skill.critRate.isEmpty ? '-' : skill.critRate, false),
+                          _statCellBox('爆伤', skill.critDamage.isEmpty ? '-' : skill.critDamage, false),
+                          _statCellBox('闪避', '-', false),
+                        ],
+                      ),
+                      TableRow(
+                        children: [
+                          _statCellBox('免伤', '-', false),
+                          _statCellBox('反伤', '-', false),
+                          _statCellBox('格挡', '-', false),
+                        ],
+                      ),
+                      TableRow(
+                        children: [
+                          _statCellBox('吸血', '-', false),
+                          _statCellBox('破闪避', '-', false),
+                          _statCellBox('破格挡', '-', false),
                         ],
                       ),
                     ],
@@ -515,16 +529,6 @@ class SkillDetailPage extends StatelessWidget {
     );
   }
 
-  static const _statLabels = <String>['威力', '速度', '范围', '破防属性', '暴击率', '暴击倍率'];
-
-  List<String> get _statValues => <String>[
-        skill.power.toString(),
-        skill.speed.toString(),
-        skill.range,
-        skill.defenseBreak.isEmpty ? '-' : skill.defenseBreak,
-        skill.critRate.isEmpty ? '-' : skill.critRate,
-        skill.critDamage.isEmpty ? '-' : skill.critDamage,
-      ];
 
   Widget _statCellBox(String label, String value, bool highlight) {
     return Container(

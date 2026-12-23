@@ -9,6 +9,7 @@ import 'pages/compendium_page.dart';
 import 'pages/data_error_page.dart';
 import 'pages/guide_directory_page.dart';
 import 'pages/home_page.dart';
+import 'pages/stub_page.dart';
 import 'pages/map_page.dart';
 import 'ui/theme.dart';
 
@@ -110,7 +111,7 @@ class _RootShellState extends State<RootShell> {
 
   void _openCompendium(String category) {
     setState(() {
-      _index = 1;
+      _index = 2;
       _compendiumCategory = category;
     });
   }
@@ -121,11 +122,11 @@ class _RootShellState extends State<RootShell> {
       selectedIcon: Icon(Icons.home),
       label: '主页',
     ),
-    // NavigationDestination(
-    //   icon: Icon(Icons.calculate_outlined),
-    //   selectedIcon: Icon(Icons.calculate),
-    //   label: '计算',
-    // ),
+    NavigationDestination(
+      icon: Icon(Icons.calculate_outlined),
+      selectedIcon: Icon(Icons.calculate),
+      label: '计算',
+    ),
     // NavigationDestination(
     //   icon: Icon(Icons.group_outlined),
     //   selectedIcon: Icon(Icons.group),
@@ -160,7 +161,7 @@ class _RootShellState extends State<RootShell> {
         index: _index,
         children: [
           HomePage(onOpenCompendium: _openCompendium),
-          // const StubPage(label: '计算'),
+          const StubPage(label: '计算'),
           // const StubPage(label: '配队'),
           CompendiumPage(
             key: ValueKey(_compendiumCategory),

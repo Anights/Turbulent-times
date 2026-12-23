@@ -13,7 +13,9 @@
     "critDamage": "200%",
     "effect": "50%几率攻击两人·暴击伤害按200%计算·几率眩晕敌人一回合",
     "obtain": "汉阳武馆·3200银两",
-    "grade": "D"
+    "grade": "D",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-taizuchangquan",
@@ -29,7 +31,9 @@
     "critDamage": "125%",
     "effect": "几率减速15%·每攻击一次额外附加10%基础伤害",
     "obtain": "汉阳武馆·3000银两",
-    "grade": "D"
+    "grade": "D",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-youshenbaguazhang",
@@ -45,7 +49,9 @@
     "critDamage": "",
     "effect": "无法暴击·15%几率眩晕一回合·道学越高威力越大",
     "obtain": "洛阳武馆·15000银两",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-dulongzhang",
@@ -61,7 +67,9 @@
     "critDamage": "125%",
     "effect": "30%几率中毒三回合·运行毒龙心经威力+15%",
     "obtain": "汉阳毒龙帮宝箱·裴啸云掉落",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-kaibeilieshizhang",
@@ -77,7 +85,9 @@
     "critDamage": "125%",
     "effect": "几率减速",
     "obtain": "洛郊徐猛掉落残页",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-piliquan",
@@ -93,7 +103,9 @@
     "critDamage": "150%",
     "effect": "暴击率+15%·暴击伤害按150%计算·每三回合额外附加50%基础伤害",
     "obtain": "圣教笑弥陀、白鹰法王传授·180贡献",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-wudangchangquan",
@@ -109,7 +121,9 @@
     "critDamage": "150%",
     "effect": "暴击率+15%·暴伤按150%计算·道学加成·20%减速20%(2回合)",
     "obtain": "武当俞莲舟、宋远桥、张真人传授·180贡献",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-luohanquan",
@@ -125,7 +139,9 @@
     "critDamage": "125%",
     "effect": "20%减速15%·每三回合额外附加15%基础伤害",
     "obtain": "少林旃檀/降龙罗汉、玄痛、玄苦传授·200功德",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-weituozhang",
@@ -141,7 +157,9 @@
     "critDamage": "125%",
     "effect": "暴击率+20%·20%几率降低敌人10%攻击(2回合)",
     "obtain": "少林伏虎/须弥罗汉、玄难、玄悲传授·200功德",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-shaolinqinnaoshou",
@@ -157,7 +175,9 @@
     "critDamage": "",
     "effect": "20%几率眩晕一回合",
     "obtain": "少林旃檀罗汉、玄痛传授·500功德·100佛法(前置:罗汉拳)",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-qianshurulaizhang",
@@ -173,7 +193,9 @@
     "critDamage": "125%",
     "effect": "几率降低敌人攻击与气血",
     "obtain": "少林伏虎罗汉、玄难传授·500功德·100佛法(前置:韦陀掌)",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-bobozhangfa",
@@ -189,7 +211,9 @@
     "critDamage": "125%",
     "effect": "几率使敌人流血·几率眩晕",
     "obtain": "苏州陆庄主、陆冠英掉落残页",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-pishipoyuquan",
@@ -205,7 +229,9 @@
     "critDamage": "150%",
     "effect": "暴击率+10%·暴伤按150%计算·几率降低攻击与速度(1回合)",
     "obtain": "华山劳德诺传授·480贡献·90正气",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-taijimianzhang",
@@ -221,7 +247,9 @@
     "critDamage": "125%",
     "effect": "50%几率攻击两人·几率眩晕·道学加成",
     "obtain": "武当俞莲舟、张真人传授·500贡献·100道学(前置:武当长拳)",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-chuanyunpiaoxuezhang",
@@ -237,7 +265,9 @@
     "critDamage": "140%",
     "effect": "装备天蚕银丝手套威力+8%·22%降低5%攻击并减速14%(2回合)",
     "obtain": "峨眉静慈、妙空师太传授·500贡献·100佛法(前置:四象掌法)",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-dafengyunzhang",
@@ -253,7 +283,9 @@
     "critDamage": "150%",
     "effect": "25%减速15%(2回合)",
     "obtain": "圣教笑弥陀、白鹰法王传授·500贡献(前置:霹雳拳)",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-chengjingzhi",
@@ -269,7 +301,9 @@
     "critDamage": "125%",
     "effect": "暴击率+20%",
     "obtain": "少林须弥罗汉、玄悲传授·500功德·100佛法(前置:韦陀掌)",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-dalijingangzhang",
@@ -285,7 +319,9 @@
     "critDamage": "150%",
     "effect": "20%几率眩晕·每次攻击有几率附加20%武器伤害",
     "obtain": "少林降龙罗汉、玄苦传授·500功德·100佛法(前置:罗汉拳)",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-tiezhanggong",
@@ -301,7 +337,9 @@
     "critDamage": "200%",
     "effect": "暴击率+15%·暴伤按200%计算·修炼铁砂掌可增加威力·30%几率攻击相邻两人",
     "obtain": "太乙支线残页·临安石破天掉落残页",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-dayinyangshou",
@@ -317,7 +355,9 @@
     "critDamage": "125%",
     "effect": "几率降低敌人攻击与速度",
     "obtain": "嵩山支线(1本)·嵩山乐厚掉落残页",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-hanbingshenzhang",
@@ -333,7 +373,9 @@
     "critDamage": "125%",
     "effect": "几率眩晕两回合·50%几率攻击两人·玄冰之气加成威力",
     "obtain": "嵩山支线购买·嵩山左掌门/玄武岛霹雳堂主等掉落残页",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-huzhajuehushou",
@@ -349,7 +391,9 @@
     "critDamage": "175%",
     "effect": "暴击率+10%·20%几率附加30%武器伤害·20%流血15%(2回合)",
     "obtain": "武当俞莲舟传授·需过支线·1900贡献(前置:太极绵掌)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-shenzhangbada",
@@ -365,7 +409,9 @@
     "critDamage": "125%",
     "effect": "几率降低敌人8%气血与10%攻击",
     "obtain": "少林玄难传授·1000功德·200佛法(前置:千手如来掌)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-pianhuaqixingquan",
@@ -381,7 +427,9 @@
     "critDamage": "150%",
     "effect": "暴击率+10%·暴伤按150%计算·20%减速8%并流血15%(2回合)",
     "obtain": "少林玄苦传授·1000功德·200佛法(前置:大力金刚拳)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-dasongyangzhang",
@@ -397,7 +445,9 @@
     "critDamage": "175%",
     "effect": "暴击伤害按175%计算·几率降低气血与速度",
     "obtain": "嵩山丁勉/地宫嵩山二雷/玄武岛白鹿谷主等掉落残页",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-taijiquan",
@@ -413,7 +463,9 @@
     "critDamage": "125%",
     "effect": "80%几率攻击相邻两人·15%流血10%(2回合)·道学加成",
     "obtain": "武当俞莲舟、张真人传授·1500贡献·220道学(前置:太极绵掌)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-longzhaoqinnaoshou",
@@ -429,7 +481,9 @@
     "critDamage": "",
     "effect": "佛法加成·每次攻击有几率威力更强·30%几率眩晕一回合",
     "obtain": "少林玄痛传授·1000功德·200佛法(前置:少林擒拿手)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-yingzhuagong",
@@ -445,7 +499,9 @@
     "critDamage": "150%",
     "effect": "12%降低敌人16%攻击(3回合)·每次攻击额外附加10%武器伤害",
     "obtain": "圣教白鹰法王传授·1500贡献(前置:大风云掌)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-qijuequan",
@@ -461,7 +517,9 @@
     "critDamage": "150%",
     "effect": "暴击率+10%·暴伤按150%计算·20%降低10%气血与速度·拳劲越强威力越大",
     "obtain": "圣教笑弥陀传授·1500贡献(前置:大风云掌)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-sixiangzhangfa",
@@ -477,7 +535,9 @@
     "critDamage": "125%",
     "effect": "装备天蚕银丝手套威力+5%·18%减速12%(2回合)",
     "obtain": "峨眉静慈、妙空师太传授·180贡献",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-xuanmentiangangzhi",
@@ -493,7 +553,9 @@
     "critDamage": "175%",
     "effect": "装备天蚕银丝手套威力+10%·25%减速15%并减攻8%(2回合)·50%几率攻击随机两人",
     "obtain": "峨眉妙空师太传授·1500贡献·220佛法(前置:穿云飘雪掌)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-tieshazhang",
@@ -509,7 +571,9 @@
     "critDamage": "160%",
     "effect": "暴击率+15%·暴伤按160%计算·几率降低攻击并流血(限拳主)",
     "obtain": "拳主洛阳武馆打听·50元宝学习",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-qianlongzhang",
@@ -525,7 +589,9 @@
     "critDamage": "125%",
     "effect": "运行毒龙心经威力+20%·30%流血(3回合)·几率攻击两人",
     "obtain": "裴惊天支线(1本)",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-xixingdafa",
@@ -541,7 +607,9 @@
     "critDamage": "150%",
     "effect": "暴击率+6%·暴伤按150%计算·吸血15%·15%降低敌人攻击",
     "obtain": "临安支线(1本)·聚宝阁218元·疾豹令",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-wudushenzhang",
@@ -557,7 +625,9 @@
     "critDamage": "150%",
     "effect": "30%几率流血",
     "obtain": "福州苗灵儿支线(1本)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-yiyangzhi",
@@ -573,7 +643,9 @@
     "critDamage": "175%",
     "effect": "12%几率眩晕一回合·50%几率附加50%基础伤害",
     "obtain": "大理主线(1本)/大理支线三选一(1本)·聚宝阁218元·疾豹令",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-hunyuanzhang",
@@ -589,7 +661,9 @@
     "critDamage": "160%",
     "effect": "暴击率+10%·暴伤按160%计算·15%眩晕一回合·道学加成",
     "obtain": "未开放(前置:劈石破玉拳)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-wuxiangjiezi",
@@ -605,7 +679,9 @@
     "critDamage": "150%",
     "effect": "暴击率+20%·佛法加成·每次攻击有几率威力更强",
     "obtain": "少林玄悲传授·1000功德·200佛法(前置:澄静指)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-qinlonggong",
@@ -621,7 +697,9 @@
     "critDamage": "200%",
     "effect": "暴击率+15%·暴伤按200%计算·几率眩晕一回合",
     "obtain": "玄武岛左边高级宝箱掉落整本(1本)",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-yizhichan",
@@ -637,7 +715,9 @@
     "critDamage": "175%",
     "effect": "暴击率+10%·暴伤按175%计算·铁指禅劲加成威力",
     "obtain": "未开放(前置:无相劫指)",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-guangmingquan",
@@ -653,7 +733,9 @@
     "critDamage": "200%",
     "effect": "暴击率+15%·暴伤按200%计算·佛法加成·20%降低攻击(2回合)",
     "obtain": "主线获得(1本)",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-jindingyaoyuezhang",
@@ -669,7 +751,9 @@
     "critDamage": "150%",
     "effect": "装备天蚕银丝手套威力+15%·30%附加45%武器伤害·28%减攻10%减速20%流血8%(3回合)·50%几率攻击两人",
     "obtain": "未开放(前置:玄门天罡指)·无间地狱残页合成",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-banrechanzhang",
@@ -685,7 +769,9 @@
     "critDamage": "125%",
     "effect": "暴击率+15%(实测疑似无效·不双破)",
     "obtain": "未开放(前置:神掌八打)",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-zuimengshenquan",
@@ -701,7 +787,9 @@
     "critDamage": "150%",
     "effect": "20%降低10%攻击(2回合)·70%几率攻击两人·酒意越强威力越大",
     "obtain": "五龙酒仙掉落整本(1本)·凤翔令",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-wujixuanquan",
@@ -717,7 +805,9 @@
     "critDamage": "240%",
     "effect": "暴击伤害按240%计算·道学加成·15%几率眩晕",
     "obtain": "武当张真人传授·需完成支线·7200贡献(1本·前置:太极拳)",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-xianglongzhangfa",
@@ -733,7 +823,9 @@
     "critDamage": "300%",
     "effect": "暴击率+10%·暴伤按300%计算·几率眩晕两回合",
     "obtain": "地宫依天/五龙赢荒/玄武岛武神等掉落残页·聚宝阁568元·凤翔令",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-dingzhuxiangmoshengong",
@@ -749,7 +841,9 @@
     "critDamage": "150%",
     "effect": "佛法加成·15%降低10%攻击并减速10%流血10%(3回合)",
     "obtain": "聚宝阁568元·凤翔令",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-liumaijianzhi",
@@ -765,7 +859,9 @@
     "critDamage": "200%",
     "effect": "10%几率眩晕两回合·80%几率附加100%基础伤害(归类拳法表·实为剑指)",
     "obtain": "聚宝阁568元·凤翔令",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-zhongpingjianfa",
@@ -781,7 +877,9 @@
     "critDamage": "150%",
     "effect": "几率降低敌人10%攻击(1回合)",
     "obtain": "剑职业初始自带",
-    "grade": "E"
+    "grade": "E",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-sujiajianfa",
@@ -797,7 +895,9 @@
     "critDamage": "150%",
     "effect": "几率降低敌人8%攻击",
     "obtain": "苏念雪初始",
-    "grade": "E"
+    "grade": "E",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-qinglianjianfa",
@@ -813,7 +913,9 @@
     "critDamage": "150%",
     "effect": "暴击率上升·几率降低10%攻击并减速15%(1回合)",
     "obtain": "汉阳武馆·3450银两",
-    "grade": "D"
+    "grade": "D",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-sancaijianfa",
@@ -829,7 +931,9 @@
     "critDamage": "150%",
     "effect": "几率降低敌人30%攻击(1回合)",
     "obtain": "汉阳武馆·3600银两",
-    "grade": "D"
+    "grade": "D",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-pixiejianfa-c",
@@ -845,7 +949,9 @@
     "critDamage": "150%",
     "effect": "无特殊效果(可进阶为真·辟邪剑法)",
     "obtain": "华山林平之掉落整本",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-sanfenjianshu",
@@ -861,7 +967,9 @@
     "critDamage": "150%",
     "effect": "暴击率+30%",
     "obtain": "洛阳武馆·16500银两",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-rouyunjianfa",
@@ -877,7 +985,9 @@
     "critDamage": "150%",
     "effect": "暴击率+10%·道学加成·25%减速15%(2回合)",
     "obtain": "武当俞莲舟、宋远桥、张真人传授·180贡献",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-xunleijianfa",
@@ -893,7 +1003,9 @@
     "critDamage": "150%",
     "effect": "暴击率+20%·几率降低敌人攻击(2回合)",
     "obtain": "洛阳武馆·16000银两",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-hengshanpaijianfa",
@@ -909,7 +1021,9 @@
     "critDamage": "150%",
     "effect": "无视闪避(可获2本)",
     "obtain": "洛郊支线(1本)·思过崖山洞抄录(1本)",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-songshanjianfa",
@@ -925,7 +1039,9 @@
     "critDamage": "175%",
     "effect": "几率造成175%暴击伤害",
     "obtain": "思过崖山洞抄录(1本)·嵩山商店28000银两",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-huashanjianfa",
@@ -941,7 +1057,9 @@
     "critDamage": "150%",
     "effect": "暴击率+15%·暴伤按150%计算·15%降低10%攻击(2回合)",
     "obtain": "华山支线(1本)/思过崖抄录/拜华山各NPC·180贡献",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-taishanjianfa",
@@ -957,7 +1075,9 @@
     "critDamage": "150%",
     "effect": "无特殊效果",
     "obtain": "思过崖山洞抄录(1本)·泰山商店24000银两",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-bawangjianfa",
@@ -973,7 +1093,9 @@
     "critDamage": "150%",
     "effect": "几率降低敌人速度与攻击",
     "obtain": "华山项云、苏州程瑶迦掉落残页",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-emeijianfa",
@@ -989,7 +1111,9 @@
     "critDamage": "150%",
     "effect": "装备峨眉刺+5%闪避·15%降低8%攻击(2回合)",
     "obtain": "峨眉拜师静慧·180贡献",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-hengshan Jianfa",
@@ -1005,7 +1129,9 @@
     "critDamage": "150%",
     "effect": "无视招架与闪避",
     "obtain": "思过崖山洞抄录(1本)·五狱剑法任务道具之一",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-yizidianjian",
@@ -1021,7 +1147,9 @@
     "critDamage": "150%",
     "effect": "暴击率+15%·几率眩晕一回合",
     "obtain": "泰山秦罕掉落残页",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-yunvshisanzhen",
@@ -1037,7 +1165,9 @@
     "critDamage": "150%",
     "effect": "出手比对手更快·10%几率造成2回合12%流血",
     "obtain": "拜华山宁中则·520贡献·80正气(前置:华山剑法)",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-wudafujian",
@@ -1053,7 +1183,9 @@
     "critDamage": "150%",
     "effect": "配合东皇剑威力+20%·几率减速(限剑主·泰山剑法九重领悟)",
     "obtain": "剑主泰山剑法九重后于五大夫松领悟",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-baxianjianfa",
@@ -1069,7 +1201,9 @@
     "critDamage": "150%",
     "effect": "暴击率+15%·几率降低15%攻击(2回合)",
     "obtain": "襄阳魔教护法/玄武岛低级宝箱掉落残页",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-shenmenshisanjian",
@@ -1085,7 +1219,9 @@
     "critDamage": "200%",
     "effect": "暴击率+15%·暴伤+50%·10%降低攻击并流血·每五回合附加100%基础伤害",
     "obtain": "武当殷梨亭传授·750贡献·需过支线(前置:柔云剑法)",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-jianzhangwulianhuan",
@@ -1101,7 +1237,9 @@
     "critDamage": "150%",
     "effect": "降低敌人攻击15%(2回合)",
     "obtain": "华山劳德诺/岳掌门传授·500贡献·100正气;封不平620贡献30剑意(前置:华山剑法)",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-liangyijianfa",
@@ -1117,7 +1255,9 @@
     "critDamage": "200%",
     "effect": "反两仪刀法威力加成·20%减攻5%减速15%·道学加成",
     "obtain": "武当宋远桥、张真人传授·500贡献·100道学(前置:柔云剑法)",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-qixingjianfa",
@@ -1133,7 +1273,9 @@
     "critDamage": "150%",
     "effect": "几率使敌人流血8%",
     "obtain": "苏州青羊道人掉落残页",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-wanhuajianfa",
@@ -1149,7 +1291,9 @@
     "critDamage": "150%",
     "effect": "破招",
     "obtain": "未开放",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-yuenüjianfa",
@@ -1165,7 +1309,9 @@
     "critDamage": "150%",
     "effect": "装备越女剑+10%闪避·20%降低12%攻击(2回合)",
     "obtain": "峨眉静慧师太传授·500贡献·80佛法(前置:峨嵋剑法)",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-huifengfuliujian",
@@ -1181,7 +1327,9 @@
     "critDamage": "150%",
     "effect": "15%流血10%(2回合)·每2回合额外造成50%基础伤害",
     "obtain": "峨眉静慧师太传授·1500贡献·180佛法(前置:越女剑法)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-taiyuesanqingfeng",
@@ -1197,7 +1345,9 @@
     "critDamage": "150%",
     "effect": "装备君子剑威力+20%·几率流血(2回合)",
     "obtain": "华山岳掌门传授·1400贡献·250正气(前置:剑掌五连环)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-taishanshibapan",
@@ -1213,7 +1363,9 @@
     "critDamage": "200%",
     "effect": "暴击率+15%·暴伤按200%计算·20%降低攻击并流血(2回合·可获2本)",
     "obtain": "泰山商店78000银两·第九重需岱宗如何(前置:泰山剑法)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-wuyujianfa",
@@ -1229,7 +1381,9 @@
     "critDamage": "200%",
     "effect": "几率造成2倍暴击·几率眩晕一回合(可获2本·男主其中1本与1恒山1衡山不共存)",
     "obtain": "华山思过崖支线(1本)/武道令1300奖励(1本)·聚宝阁218元·疾豹令",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-youlongjianfa",
@@ -1245,7 +1399,9 @@
     "critDamage": "150%",
     "effect": "几率减速15%(2回合)·每回合额外附加10%基础伤害",
     "obtain": "武当张真人、宋远桥传授·1500贡献·220道学(前置:两仪剑法)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-taijijianfa",
@@ -1261,7 +1417,9 @@
     "critDamage": "150%",
     "effect": "道学加成·几率降低敌人速度与攻击",
     "obtain": "地宫玄女素心/玄武岛魏鸿等掉落残页·聚宝阁218元·疾豹令",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-ningShiyijian",
@@ -1277,7 +1435,9 @@
     "critDamage": "200%",
     "effect": "暴击率+10%·暴伤按200%计算·15%流血14%(2回合)",
     "obtain": "拜华山宁中则·1500贡献·220正气(前置:玉女十三针)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-kuangfengjianfa",
@@ -1293,7 +1453,9 @@
     "critDamage": "200%",
     "effect": "暴击率+15%·暴伤按200%计算·25%几率随机攻击三个敌人·剑意越强威力越大(限剑主)",
     "obtain": "华山封不平传授·1620~1640贡献·50剑意(前置:剑掌五连环)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-pixiejianfa-zhen",
@@ -1309,7 +1471,9 @@
     "critDamage": "150%",
     "effect": "30%流血20%(2回合)·几率随机攻击三个敌人(限男性)",
     "obtain": "林平之支线·先学C级辟邪·限男性(1本·前置:辟邪剑法)",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-zhenwuqijiejian",
@@ -1325,7 +1489,9 @@
     "critDamage": "200%",
     "effect": "七连击·暴击率+15%·暴伤按200%计算·道学加成·几率降低15%速度与攻击(3回合)",
     "obtain": "地宫墨军/五龙徐舒明/玄武岛邪僧等掉落残页·聚宝阁568元·凤翔令",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-yitianjianjue",
@@ -1341,7 +1507,9 @@
     "critDamage": "",
     "effect": "装备倚天剑暴击+7%·25%降低12%攻击并流血12%(3回合)",
     "obtain": "未开放(前置:回风拂柳剑)",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-dugujiujian",
@@ -1357,7 +1525,9 @@
     "critDamage": "200%",
     "effect": "暴击率+10%·暴伤按200%计算·额外附加15%武器伤害",
     "obtain": "聚宝阁568元·凤翔令",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-qianshuangsuiyuejianfa",
@@ -1373,7 +1543,9 @@
     "critDamage": "220%",
     "effect": "暴伤按220%计算·22%减速18%流血20%(3回合)·几率随机攻击三个敌人",
     "obtain": "聚宝阁568元·凤翔令",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-baguadaofa",
@@ -1389,7 +1561,9 @@
     "critDamage": "200%",
     "effect": "15%几率减少10%气血(2回合)",
     "obtain": "刀职业初始自带",
-    "grade": "E"
+    "grade": "E",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-duandaodaofa",
@@ -1405,7 +1579,9 @@
     "critDamage": "200%",
     "effect": "几率使敌人流血",
     "obtain": "厉若海、宗泽初始",
-    "grade": "E"
+    "grade": "E",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-liuhedaofa",
@@ -1421,7 +1597,9 @@
     "critDamage": "200%",
     "effect": "50%几率攻击相邻三人",
     "obtain": "汉阳武馆·3320银两",
-    "grade": "D"
+    "grade": "D",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-wuhuduomendao",
@@ -1437,7 +1615,9 @@
     "critDamage": "150%",
     "effect": "暴击率+30%·暴伤按150%计算·降低敌人10%攻击",
     "obtain": "汉阳武馆·3550银两",
-    "grade": "D"
+    "grade": "D",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-liuyundaofa",
@@ -1453,7 +1633,9 @@
     "critDamage": "200%",
     "effect": "15%几率减少15%气血(2回合)",
     "obtain": "洛阳武馆·16000银两",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-putidaofa",
@@ -1469,7 +1651,9 @@
     "critDamage": "200%",
     "effect": "几率降低敌人攻击(女主不可学)",
     "obtain": "少林菩提院慧空、慧虚尊者传授·250功德",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-fenghuodaofa",
@@ -1485,7 +1669,9 @@
     "critDamage": "200%",
     "effect": "暴击率+10%·暴伤按200%计算·15%减少15%气血(2回合)",
     "obtain": "圣教拜师铁骨道人·180贡献",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-xuanxudaofa",
@@ -1501,7 +1687,9 @@
     "critDamage": "200%",
     "effect": "道学越高威力越大·降低敌人攻击",
     "obtain": "拜太乙门或刷NPC·贡献180",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-qimensancaodao",
@@ -1517,7 +1705,9 @@
     "critDamage": "200%",
     "effect": "几率使敌人流血(3回合)",
     "obtain": "给洛阳小乞丐钱几率获得残页",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-fanliangyidaofa",
@@ -1533,7 +1723,9 @@
     "critDamage": "200%",
     "effect": "队伍有两仪剑法时威力大增·几率攻击两人",
     "obtain": "拜华山封无形·700贡献",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-cibeidaofa",
@@ -1549,7 +1741,9 @@
     "critDamage": "",
     "effect": "自身无法暴击·佛法越高威力越强·几率降低12%气血(2回合·女主不可学)",
     "obtain": "拜少林菩提院慧空尊者·560功德·175佛法(前置:菩提刀法)",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-yinfengdaofa",
@@ -1565,7 +1759,9 @@
     "critDamage": "200%",
     "effect": "20%减速15%(2回合)·50%几率攻击相邻两人",
     "obtain": "圣教拜师铁骨道人·500贡献(前置:烽火刀法)",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-yuyidaofa",
@@ -1581,7 +1777,9 @@
     "critDamage": "200%",
     "effect": "造成流血效果",
     "obtain": "道法200后做黑铁小刀任务(前置:玄虚刀法)",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-jindaodaofa",
@@ -1597,7 +1795,9 @@
     "critDamage": "200%",
     "effect": "装备金刀暴击+12%·几率减速15%(2回合)",
     "obtain": "洛阳金刀门门主掉残章/洛阳支线50元宝购买",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-taiyidaofa",
@@ -1613,7 +1813,9 @@
     "critDamage": "200%",
     "effect": "道学越高威力越大·降低敌人攻击",
     "obtain": "拜太乙门·500贡献·100道学(前置:玄虚刀法)",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-pojiadaofa",
@@ -1629,7 +1831,9 @@
     "critDamage": "200%",
     "effect": "暴击率+10%·几率减速15%(女主不可学)",
     "obtain": "拜少林菩提院慧虚尊者·540贡献·200佛法(前置:菩提刀法)",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-xueyindaofa",
@@ -1645,7 +1849,9 @@
     "critDamage": "200%",
     "effect": "20%几率吸取部分伤害回血·20%降低16%气血与7%攻击(2回合)",
     "obtain": "圣教拜师铁骨道人·1500贡献(前置:阴风刀法)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-fengmodaofa",
@@ -1661,7 +1867,9 @@
     "critDamage": "200%",
     "effect": "20%几率眩晕一回合·攻击相邻两个敌人",
     "obtain": "圣教拜师金狮法王·1500贡献(前置:阴风刀法)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-xiangmodaofa",
@@ -1677,7 +1885,9 @@
     "critDamage": "200%",
     "effect": "装备伏魔刀威力+15%·佛法加成·20%降低12%气血与5%攻击(2回合·女主不可学)",
     "obtain": "拜少林菩提院慧空、慧虚尊者·1250功德·260佛法(前置:慈悲/破戒刀法)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-wuxiangdaofa",
@@ -1693,7 +1903,9 @@
     "critDamage": "200%",
     "effect": "装备无相刀速度+10·道法加成·降低敌人15%攻击",
     "obtain": "拜太乙门·1500贡献·240道学(前置:太乙刀法)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-baishengdaofa",
@@ -1709,7 +1921,9 @@
     "critDamage": "200%",
     "effect": "20%几率流血(2回合)",
     "obtain": "地狱双王/玄武岛盗圣等掉落残页·聚宝阁218元·疾豹令",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-fuxidaofa",
@@ -1725,7 +1939,9 @@
     "critDamage": "200%",
     "effect": "出手迅捷无比·道学越高威力越大·使敌人眩晕与流血",
     "obtain": "八卦门支线任务获得(1本)",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-kuangfengdaofa",
@@ -1741,7 +1957,9 @@
     "critDamage": "200%",
     "effect": "暴击率+20%·暴伤按200%计算·流血(3回合·限老田/田伯光)",
     "obtain": "老田支线获得(限老田)",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-ranmudaofa",
@@ -1757,7 +1975,9 @@
     "critDamage": "250%",
     "effect": "暴击率+10%·暴伤按250%计算·佛法加成·25%流血15%(3回合)",
     "obtain": "地狱天魔/五龙拘魂老祖/玄武岛圣女等掉落残页·聚宝阁568元·凤翔令",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-jiuxiaojingleidaofa",
@@ -1773,7 +1993,9 @@
     "critDamage": "200%",
     "effect": "装备神霄暴击+12%·每隔三回合附加200%基础伤害·几率攻击两人(需人生目标绝世神功)",
     "obtain": "人生目标绝世神功(1本)·聚宝阁568元·凤翔令",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-taixushenwudao",
@@ -1789,7 +2011,9 @@
     "critDamage": "300%",
     "effect": "暴伤按300%计算·道学越高威力越大·50%几率攻击相邻三人",
     "obtain": "太乙赤华上人传授·道法300触发支线·7200贡献(1本·前置:无相刀法)·聚宝阁568元·凤翔令",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-xueshadaofa",
@@ -1805,7 +2029,9 @@
     "critDamage": "200%",
     "effect": "20%降低10%攻击并减速8%(3回合)·20%几率吸血30%",
     "obtain": "凤翔令",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-zhongpingqiangfa",
@@ -1821,7 +2047,9 @@
     "critDamage": "",
     "effect": "中平无敌：随机攻3敌，常驻提高10%破格挡率 · 四夷宾服：突刺威猛，攻击时暴击率提高10%",
     "obtain": "主角初始学习",
-    "grade": "E"
+    "grade": "E",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-qingyunqiangfa",
@@ -1837,7 +2065,9 @@
     "critDamage": "",
     "effect": "一步登天：随机攻3敌，攻击时暴击率提高10% · 青云直上：命中20%概率降目标15%速度2回合",
     "obtain": "汉阳武馆购买",
-    "grade": "D"
+    "grade": "D",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-panlonggunfa",
@@ -1853,7 +2083,9 @@
     "critDamage": "",
     "effect": "风摆荷叶：随机攻3敌，常驻提高20%格挡率 · 拨风十八打：命中时30%概率使目标减速15%，持续2回合",
     "obtain": "",
-    "grade": "D"
+    "grade": "D",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-guiweqiangfa",
@@ -1869,7 +2101,9 @@
     "critDamage": "",
     "effect": "孤鹤人归未：10%降敌15%攻与10%格挡，持续2回合 · 独照峨眉峰：枪意如月，30%概率重击敌方5人",
     "obtain": "",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-bajidaqiang",
@@ -1885,7 +2119,9 @@
     "critDamage": "",
     "effect": "苍龙摆尾：随机攻3敌，常驻提高15%格挡率 · 白猿抱刀：枪势刁钻，常驻提高15%破闪避率",
     "obtain": "洛阳武馆购买",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-wuxiangchanzhang",
@@ -1901,7 +2137,9 @@
     "critDamage": "",
     "effect": "明镜止水：30%概率挂明镜1回合，受击减伤35%反100%真伤 · 禅心渡厄：行动前45%净化1负面(含晕)，本回合免伤+12% · 大威天龙：25%概率重击敌方全体(随机5人)",
     "obtain": "完成花和尚任务可花费少林贡献兑换一本，花和尚自学一本",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-goulianqiangfa",
@@ -1917,7 +2155,9 @@
     "critDamage": "",
     "effect": "勾蹄拽腿：命中30%概率降目标15%速度2回合 · 钩镰绸缪：命中25%概率致流血5%气血2回合",
     "obtain": "洛阳武馆购买",
-    "grade": "C"
+    "grade": "C",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-wulangbaguagun",
@@ -1933,7 +2173,9 @@
     "critDamage": "",
     "effect": "五台禅意：随机攻3敌，回合开始前40%去除1个负面效果 · 八卦连环：攻击命中叠1层八卦势，每层+5%攻+3%暴(满3层)",
     "obtain": "",
-    "grade": "B"
+    "grade": "B",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-fumogunfa",
@@ -1949,7 +2191,9 @@
     "critDamage": "",
     "effect": "苦海慈航：每回合按存活敌人数提格挡并减伤 · 如梦似幻：佛法修为越高伤害加成越高，50%打5",
     "obtain": "",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-lingshezhangfa",
@@ -1965,7 +2209,9 @@
     "critDamage": "",
     "effect": "毒浪滔天：受击触发毒气反击并使攻者中毒2回合 · 白蛇吐信：命中80%使目标中毒掉血2回合",
     "obtain": "",
-    "grade": "A"
+    "grade": "A",
+    "breakDodge": "",
+    "effects": []
   },
   {
     "id": "skill-dagoubangfa",
@@ -1981,6 +2227,8 @@
     "critDamage": "",
     "effect": "獒口夺杖：命中15%概率致7%气血流血2回合 · 缠字诀：命中35%降敌15%攻与10%格挡，持续2回合 · 天下无狗：棒影漫天，45%概率重击敌方5人",
     "obtain": "",
-    "grade": "S"
+    "grade": "S",
+    "breakDodge": "",
+    "effects": []
   }
 ]
