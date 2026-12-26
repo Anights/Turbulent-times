@@ -263,9 +263,11 @@ class SkillDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectItems = skill.effect.isEmpty
-        ? <String>[]
-        : skill.effect.split(';').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+    final effectItems = skill.effects.isNotEmpty
+        ? skill.effects
+        : (skill.effect.isEmpty
+            ? <String>[]
+            : skill.effect.split('；').map((e) => e.trim()).where((e) => e.isNotEmpty).toList());
     return Scaffold(
       appBar: AppBar(
         leadingWidth: 92,
@@ -293,6 +295,7 @@ class SkillDetailPage extends StatelessWidget {
         ),
         title: const Text('武学详情'),
         centerTitle: true,
+        toolbarHeight: 50,
         actions: [FavoriteButton(id: 'skill:${skill.id}')],
       ),
       body: ListView.separated(
@@ -320,7 +323,7 @@ class SkillDetailPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
                   child: Text(
                     skill.name,
                     style: const TextStyle(
@@ -331,7 +334,7 @@ class SkillDetailPage extends StatelessWidget {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                   child: Row(
                     children: [
                       _pill(skill.profession),
@@ -381,7 +384,7 @@ class SkillDetailPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
                   child: Text(
                     '武学基础数值',
                     style: const TextStyle(
@@ -424,10 +427,11 @@ class SkillDetailPage extends StatelessWidget {
                       TableRow(
                         children: [
                           _statCellBox('吸血', '-', false),
-                          _statCellBox('破闪避', '-', false),
-                          _statCellBox('破格挡', '-', false),
+                          _statCellBox('破闪避', skill.breakDodge.isEmpty ? '-' : skill.breakDodge, false),
+                          _statCellBox('破格挡', skill.defenseBreak.isEmpty ? '-' : skill.defenseBreak, false),
                         ],
                       ),
+
                     ],
                   ),
                 ),
@@ -448,7 +452,7 @@ class SkillDetailPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
                   child: Text(
                     '特殊效果',
                     style: const TextStyle(
@@ -532,7 +536,7 @@ class SkillDetailPage extends StatelessWidget {
 
   Widget _statCellBox(String label, String value, bool highlight) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 10),
+      padding: const EdgeInsets.symmetric(vertical: 6),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
@@ -549,8 +553,8 @@ class SkillDetailPage extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w800,
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
               color: highlight ? primary : ink,
             ),
             textAlign: TextAlign.center,
@@ -570,6 +574,7 @@ class NeigongDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final rows = entry.effectRows;
     return Scaffold(
       appBar: AppBar(
         title: Text(entry.name),
@@ -577,7 +582,7 @@ class NeigongDetailPage extends StatelessWidget {
       ),
       body: ListView.builder(
         padding: const EdgeInsets.all(20),
-        itemCount: entry.rows.length + 4,
+        itemCount: rows.length + 4,
         itemBuilder: (context, index) {
           switch (index) {
             case 0:
@@ -597,7 +602,7 @@ class NeigongDetailPage extends StatelessWidget {
               return const SizedBox(height: 20);
           }
           final i = index - 4;
-          final (label, value) = entry.rows[i];
+          final (label, value) = rows[i];
           if (value.isEmpty) return const SizedBox.shrink();
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -614,7 +619,7 @@ class NeigongDetailPage extends StatelessWidget {
                 value,
                 style: const TextStyle(fontSize: 15, height: 1.7, color: ink),
               ),
-              if (i < entry.rows.length - 1) const SizedBox(height: 20),
+              if (i < rows.length - 1) const SizedBox(height: 20),
             ],
           );
         },

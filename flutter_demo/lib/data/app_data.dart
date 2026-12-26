@@ -160,6 +160,8 @@ class SkillEntry {
     this.defenseBreak = '',
     this.critRate = '',
     this.critDamage = '',
+    this.breakDodge = '',
+    this.effects = const <String>[],
   });
 
   final String id;
@@ -178,6 +180,10 @@ class SkillEntry {
   final String critRate;
   /// 暴击倍率（如「3」）
   final String critDamage;
+  /// 破闪避（无视对方闪避的概率）
+  final String breakDodge;
+  /// 特殊效果列表，每条为「标题：作用」
+  final List<String> effects;
 
   factory SkillEntry.fromJson(Map<String, dynamic> json) => SkillEntry(
         id: json['id'] as String,
@@ -193,6 +199,10 @@ class SkillEntry {
         defenseBreak: json['defenseBreak'] as String? ?? '',
         critRate: json['critRate'] as String? ?? '',
         critDamage: json['critDamage'] as String? ?? '',
+        breakDodge: json['breakDodge'] as String? ?? '',
+        effects: (json['effects'] as List<dynamic>? ?? const <dynamic>[])
+            .cast<String>()
+            .toList(),
       );
 }
 
@@ -383,6 +393,7 @@ class NeigongEntry {
     required this.name,
     required this.grade,
     required this.rows,
+    this.effects = const [],
     this.sortHp = 0,
     this.sortAtk = 0,
     this.sortDamageReduction = 0,
@@ -393,10 +404,23 @@ class NeigongEntry {
   final String grade;
   final List<(String, String)> rows;
 
+  // 内功效果按条：效果名 → 效果描述。
+  final List<(String, String)> effects;
+
   // 排序用：从内功效果文本预提取的百分比数值（气血/攻击/免伤），无对应加成为 0。
   final int sortHp;
   final int sortAtk;
   final int sortDamageReduction;
+
+  /// 展开行：内功效果按条（效果名、效果描述），再接其余行（如获取）。
+  List<(String, String)> get effectRows {
+    if (effects.isEmpty) return rows;
+    return [
+      for (final (label, value) in effects) (label, value),
+      for (final (label, value) in rows)
+        if (label != '内功效果') (label, value),
+    ];
+  }
 
   factory NeigongEntry.fromJson(Map<String, dynamic> json) => NeigongEntry(
         id: json['id'] as String,
@@ -406,6 +430,12 @@ class NeigongEntry {
             .map((r) => (
                   r['label'] as String,
                   r['value'] as String? ?? '',
+                ))
+            .toList(),
+        effects: (json['effects'] as List<dynamic>? ?? const <dynamic>[])
+            .map((e) => (
+                  (e as Map<String, dynamic>)['label'] as String? ?? '',
+                  e['value'] as String? ?? '',
                 ))
             .toList(),
         sortHp: json['sortHp'] as int? ?? 0,

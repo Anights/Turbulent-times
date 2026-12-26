@@ -26,6 +26,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
   String _gradeFilter = '全部品级';
   String _slotFilter = '全部部位';
   String _sort = '';
+  bool _ascending = false;
   final Set<String> _expanded = <String>{};
   final FocusNode _searchFocusNode = FocusNode();
   final ScrollController _scrollController = ScrollController();
@@ -45,7 +46,8 @@ class _CompendiumPageState extends State<CompendiumPage> {
     super.dispose();
   }
 
-  List<CharacterInfo> _filteredCharacters(AppData data, String sort) {
+  List<CharacterInfo> _filteredCharacters(
+      AppData data, String sort, bool ascending) {
     final query = _query.trim();
     final list = data.characters.where((c) {
       if (_professionFilter != '全部' && c.role != _professionFilter) {
@@ -55,16 +57,22 @@ class _CompendiumPageState extends State<CompendiumPage> {
       return c.name.contains(query) || c.role.contains(query);
     }).toList();
     if (sort == '生命成长') {
-      list.sort((a, b) => b.hpCoef.compareTo(a.hpCoef));
+      list.sort((a, b) => ascending
+          ? a.hpCoef.compareTo(b.hpCoef)
+          : b.hpCoef.compareTo(a.hpCoef));
     } else if (sort == '攻击成长') {
-      list.sort((a, b) => b.atkCoef.compareTo(a.atkCoef));
+      list.sort((a, b) => ascending
+          ? a.atkCoef.compareTo(b.atkCoef)
+          : b.atkCoef.compareTo(a.atkCoef));
     } else {
-      list.sort((a, b) => b.totalCoef.compareTo(a.totalCoef));
+      list.sort((a, b) => ascending
+          ? a.totalCoef.compareTo(b.totalCoef)
+          : b.totalCoef.compareTo(a.totalCoef));
     }
     return list;
   }
 
-  List<SkillEntry> _filteredSkills(AppData data, String sort) {
+  List<SkillEntry> _filteredSkills(AppData data, String sort, bool ascending) {
     final query = _query.trim();
     final list = data.skills.where((s) {
       if (_professionFilter != '全部' && s.profession != _professionFilter) {
@@ -79,14 +87,19 @@ class _CompendiumPageState extends State<CompendiumPage> {
           s.obtain.contains(query);
     }).toList();
     if (sort == '速度') {
-      list.sort((a, b) => b.speed.compareTo(a.speed));
+      list.sort((a, b) => ascending
+          ? a.speed.compareTo(b.speed)
+          : b.speed.compareTo(a.speed));
     } else {
-      list.sort((a, b) => b.power.compareTo(a.power));
+      list.sort((a, b) => ascending
+          ? a.power.compareTo(b.power)
+          : b.power.compareTo(a.power));
     }
     return list;
   }
 
-  List<NeigongEntry> _filteredNeigong(AppData data, String sort) {
+  List<NeigongEntry> _filteredNeigong(
+      AppData data, String sort, bool ascending) {
     final query = _query.trim();
     final list = data.neigong.where((n) {
       if (_gradeFilter != '全部品级' && n.grade != _gradeFilter) {
@@ -97,12 +110,16 @@ class _CompendiumPageState extends State<CompendiumPage> {
           n.rows.any((r) =>
               r.$1.contains(query) || r.$2.contains(query));
     }).toList();
-    if (sort == '免伤降序') {
-      list.sort((a, b) => b.sortDamageReduction.compareTo(a.sortDamageReduction));
-    } else if (sort == '气血降序') {
-      list.sort((a, b) => b.sortHp.compareTo(a.sortHp));
-    } else if (sort == '攻击降序') {
-      list.sort((a, b) => b.sortAtk.compareTo(a.sortAtk));
+    if (sort.startsWith('免伤')) {
+      list.sort((a, b) => ascending
+          ? a.sortDamageReduction.compareTo(b.sortDamageReduction)
+          : b.sortDamageReduction.compareTo(a.sortDamageReduction));
+    } else if (sort.startsWith('气血')) {
+      list.sort((a, b) =>
+          ascending ? a.sortHp.compareTo(b.sortHp) : b.sortHp.compareTo(a.sortHp));
+    } else if (sort.startsWith('攻击')) {
+      list.sort((a, b) =>
+          ascending ? a.sortAtk.compareTo(b.sortAtk) : b.sortAtk.compareTo(a.sortAtk));
     } else {
       list.sort((a, b) => a.name.compareTo(b.name));
     }
@@ -225,11 +242,11 @@ class _CompendiumPageState extends State<CompendiumPage> {
         data.filterOptions['角色']?.professions ?? const <String>[];
     // 只计算当前分类的过滤结果，避免每次 setState 都处理全部六类数据。
     final List<Object> shownList = isCharacter
-        ? _filteredCharacters(data, sort)
+        ? _filteredCharacters(data, sort, _ascending)
         : isSkill
-            ? _filteredSkills(data, sort)
+            ? _filteredSkills(data, sort, _ascending)
             : isNeigong
-                ? _filteredNeigong(data, sort)
+                ? _filteredNeigong(data, sort, _ascending)
                 : isEquipment
                     ? _filteredEquipment(data)
                     : isTalent
@@ -413,9 +430,20 @@ class _CompendiumPageState extends State<CompendiumPage> {
                                     children: [
                                       for (final item in sorts)
                                         _chip(
-                                          item,
+                                          item.endsWith('降序')
+                                              ? item.substring(
+                                                  0, item.length - 2)
+                                              : item,
                                           item == sort,
-                                          () => setState(() => _sort = item),
+                                          !_ascending ? '↓' : '↑',
+                                          item == sort,
+                                          () => setState(() {
+                                            if (_sort == item) {
+                                              _ascending = !_ascending;
+                                            } else {
+                                              _sort = item;
+                                            }
+                                          }),
                                         ),
                                     ],
                                   ),
@@ -499,7 +527,13 @@ class _CompendiumPageState extends State<CompendiumPage> {
     );
   }
 
-  Widget _chip(String label, bool selected, VoidCallback onTap) {
+  Widget _chip(
+    String label,
+    bool selected,
+    String arrow,
+    bool showArrow,
+    VoidCallback onTap,
+  ) {
     return InkWell(
       borderRadius: BorderRadius.circular(8),
       onTap: onTap,
@@ -509,13 +543,29 @@ class _CompendiumPageState extends State<CompendiumPage> {
           color: selected ? primary : Colors.transparent,
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            color: selected ? Colors.white : ink,
-          ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                color: selected ? Colors.white : ink,
+              ),
+            ),
+            if (showArrow) ...[
+              const SizedBox(width: 4),
+              Text(
+                arrow,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                ),
+              ),
+            ],
+          ],
         ),
       ),
     );
@@ -937,30 +987,25 @@ class _CompendiumPageState extends State<CompendiumPage> {
                                     padding: const EdgeInsets.symmetric(
                                       vertical: 8,
                                     ),
-                                    child: Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          label,
-                                          style: const TextStyle(
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.w700,
-                                            color: primary,
-                                          ),
+                                    child: Text.rich(
+                                      TextSpan(
+                                        style: const TextStyle(
+                                          fontSize: 13,
+                                          height: 1.5,
+                                          color: ink,
                                         ),
-                                        const SizedBox(width: 12),
-                                        Expanded(
-                                          child: Text(
-                                            value,
+                                        children: [
+                                          TextSpan(
+                                            text: label,
                                             style: const TextStyle(
-                                              fontSize: 13,
-                                              height: 1.5,
-                                              color: ink,
+                                              fontWeight: FontWeight.w700,
+                                              color: primary,
                                             ),
                                           ),
-                                        ),
-                                      ],
+                                          const TextSpan(text: '  '),
+                                          TextSpan(text: value),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -1186,7 +1231,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
       name: entry.name,
       badge: entry.grade.isEmpty ? null : entry.grade,
       summary: entry.rows.firstOrNull?.$2 ?? '',
-      rows: entry.rows,
+      rows: entry.effectRows,
     );
   }
 
