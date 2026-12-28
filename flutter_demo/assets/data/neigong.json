@@ -6,11 +6,11 @@
     "内功介绍": "",
     "effects": [
       {
-        "label": "三生火",
+        "label": "内功效果",
         "value": "气血增加20%"
       },
       {
-        "label": "内功效果，效果名",
+        "label": "内功效果",
         "value": "每回合回复12%气血"
       }
     ],
@@ -25,6 +25,7 @@
       }
     ],
     "获取方式": "洛阳武馆18000银两，汉阳主线（1本）",
+    "limited": false,
     "sortHp": 20,
     "sortAtk": 15,
     "sortDamageReduction": 0,
@@ -37,7 +38,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-qiyinshu",
@@ -69,6 +70,7 @@
       }
     ],
     "获取方式": "洛阳武馆18000银两，汉阳支线（1本）",
+    "limited": false,
     "sortHp": 20,
     "sortAtk": 10,
     "sortDamageReduction": 0,
@@ -81,7 +83,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-wuhuxinfa",
@@ -113,6 +115,7 @@
       }
     ],
     "获取方式": "洛阳武馆18000银两",
+    "limited": false,
     "sortHp": 12,
     "sortAtk": 16,
     "sortDamageReduction": 0,
@@ -125,7 +128,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-dulongxinfa",
@@ -161,6 +164,7 @@
       }
     ],
     "获取方式": "汉阳支线（1本）",
+    "limited": true,
     "sortHp": 15,
     "sortAtk": 18,
     "sortDamageReduction": 0,
@@ -173,7 +177,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-zuowanggong",
@@ -205,6 +209,7 @@
       }
     ],
     "获取方式": "少林四罗汉、四首座传授（200功德）",
+    "limited": false,
     "sortHp": 22,
     "sortAtk": 20,
     "sortDamageReduction": 8,
@@ -217,7 +222,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-wudangxinfa",
@@ -253,6 +258,7 @@
       }
     ],
     "获取方式": "武当俞莲舟、宋远桥、张真人传授（160贡献）",
+    "limited": false,
     "sortHp": 20,
     "sortAtk": 22,
     "sortDamageReduction": 0,
@@ -265,7 +271,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-taiyixinfa",
@@ -301,6 +307,7 @@
       }
     ],
     "获取方式": "太乙无忧子、赤华上人传授（200贡献）",
+    "limited": false,
     "sortHp": 20,
     "sortAtk": 21,
     "sortDamageReduction": 0,
@@ -313,7 +320,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-songshanxinfa",
@@ -349,6 +356,7 @@
       }
     ],
     "获取方式": "嵩山商店38000银两，嵩山寒冰支线（1本）",
+    "limited": false,
     "sortHp": 20,
     "sortAtk": 20,
     "sortDamageReduction": 0,
@@ -361,7 +369,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-huashanxinfa",
@@ -393,6 +401,7 @@
       }
     ],
     "获取方式": "华山劳德诺、宁女侠、封不平、岳掌门传授（200贡献）",
+    "limited": false,
     "sortHp": 18,
     "sortAtk": 25,
     "sortDamageReduction": 0,
@@ -405,7 +414,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-shenghuojue",
@@ -441,6 +450,7 @@
       }
     ],
     "获取方式": "圣教铁骨道人、笑弥陀、金狮法王、白鹰法王传授（160贡献）",
+    "limited": false,
     "sortHp": 18,
     "sortAtk": 24,
     "sortDamageReduction": 0,
@@ -453,7 +463,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-huntianzhenqi",
@@ -485,6 +495,7 @@
       }
     ],
     "获取方式": "签到1本",
+    "limited": true,
     "sortHp": 28,
     "sortAtk": 20,
     "sortDamageReduction": 0,
@@ -497,7 +508,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-emeixinfa",
@@ -533,6 +544,7 @@
       }
     ],
     "获取方式": "峨眉静慧师太、静慈师太、妙空师太传授（160贡献）",
+    "limited": false,
     "sortHp": 24,
     "sortAtk": 22,
     "sortDamageReduction": 0,
@@ -545,7 +557,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-shenzhaocanjing",
@@ -577,6 +589,7 @@
       }
     ],
     "获取方式": "襄阳（梅老头）支线（1本）",
+    "limited": true,
     "sortHp": 22,
     "sortAtk": 20,
     "sortDamageReduction": 0,
@@ -589,7 +602,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-guiyuantunagong",
@@ -625,6 +638,7 @@
       }
     ],
     "获取方式": "未开放",
+    "limited": null,
     "sortHp": 21,
     "sortAtk": 26,
     "sortDamageReduction": 0,
@@ -637,7 +651,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": null
+    "sortCritResist": null
   },
   {
     "id": "ng-damoxinjing",
@@ -673,6 +687,7 @@
       }
     ],
     "获取方式": "少林戒律院首座玄痛传授（1600功德110佛法），前置：坐忘功",
+    "limited": false,
     "sortHp": 32,
     "sortAtk": 22,
     "sortDamageReduction": 10,
@@ -685,7 +700,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-shaoyangshengong",
@@ -717,6 +732,7 @@
       }
     ],
     "获取方式": "少林达摩堂首座玄悲传授（1750功德100佛法），前置：坐忘功",
+    "limited": false,
     "sortHp": 30,
     "sortAtk": 25,
     "sortDamageReduction": 0,
@@ -729,7 +745,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-xianglongfuxianggong",
@@ -765,6 +781,7 @@
       }
     ],
     "获取方式": "少林般若堂首座玄难传授（1740功德90佛法），前置：坐忘功",
+    "limited": false,
     "sortHp": 24,
     "sortAtk": 28,
     "sortDamageReduction": 0,
@@ -777,7 +794,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-aluohanshengong",
@@ -809,6 +826,7 @@
       }
     ],
     "获取方式": "少林罗汉堂首座玄苦传授（1680功德95佛法），前置：坐忘功",
+    "limited": false,
     "sortHp": 22,
     "sortAtk": 28,
     "sortDamageReduction": 0,
@@ -821,7 +839,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-putixinjing",
@@ -857,6 +875,7 @@
       }
     ],
     "获取方式": "少林菩提院慧空尊者、慧虚尊者传授（1600功德），前置：坐忘功",
+    "limited": false,
     "sortHp": 21,
     "sortAtk": 20,
     "sortDamageReduction": 0,
@@ -869,7 +888,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-tianyingjue",
@@ -905,6 +924,7 @@
       }
     ],
     "获取方式": "圣教白鹰法王传授（2000贡献），前置：圣火诀",
+    "limited": false,
     "sortHp": 32,
     "sortAtk": 24,
     "sortDamageReduction": 0,
@@ -917,7 +937,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-jinshixiaotiangong",
@@ -957,6 +977,7 @@
       }
     ],
     "获取方式": "圣教金狮法王传授（2000贡献），前置：圣火诀",
+    "limited": false,
     "sortHp": 26,
     "sortAtk": 30,
     "sortDamageReduction": 24,
@@ -969,7 +990,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-jiuzhuanxuangong",
@@ -1005,6 +1026,7 @@
       }
     ],
     "获取方式": "武当俞莲舟、张真人传授（1750贡献200道学），前置：武当心法",
+    "limited": false,
     "sortHp": 30,
     "sortAtk": 26,
     "sortDamageReduction": 0,
@@ -1017,7 +1039,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-xiantianwushanggangqi",
@@ -1053,6 +1075,7 @@
       }
     ],
     "获取方式": "武当宋远桥、张三丰传授（1750贡献200道学），前置：武当心法",
+    "limited": false,
     "sortHp": 22,
     "sortAtk": 34,
     "sortDamageReduction": 0,
@@ -1065,7 +1088,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-chunyangjue-a",
@@ -1101,6 +1124,7 @@
       }
     ],
     "获取方式": "太乙赤华上人传授（2000贡献），前置：太乙心法",
+    "limited": false,
     "sortHp": 24,
     "sortAtk": 28,
     "sortDamageReduction": 0,
@@ -1113,7 +1137,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-emeijiuyanggong",
@@ -1149,6 +1173,7 @@
       }
     ],
     "获取方式": "峨眉静慈师太、妙空师太传授（1750贡献200佛法），前置：峨眉心法",
+    "limited": false,
     "sortHp": 31,
     "sortAtk": 22,
     "sortDamageReduction": 0,
@@ -1161,7 +1186,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-sunvzhoutiangong",
@@ -1197,6 +1222,7 @@
       }
     ],
     "获取方式": "峨眉静慧师太传授（1800贡献190佛法），前置：峨眉心法",
+    "limited": false,
     "sortHp": 23,
     "sortAtk": 30,
     "sortDamageReduction": 0,
@@ -1209,7 +1235,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-hunyuangong",
@@ -1245,6 +1271,7 @@
       }
     ],
     "获取方式": "华山宁女侠、岳掌门传授（1800贡献），封不平传授（1640贡献），签到1本，前置：华山心法",
+    "limited": false,
     "sortHp": 20,
     "sortAtk": 28,
     "sortDamageReduction": 0,
@@ -1257,7 +1284,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-taishangganyingjue",
@@ -1293,6 +1320,7 @@
       }
     ],
     "获取方式": "泰山商店36000+48000银两",
+    "limited": false,
     "sortHp": 15,
     "sortAtk": 30,
     "sortDamageReduction": 0,
@@ -1305,7 +1333,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-hanbingzhenqi",
@@ -1341,6 +1369,7 @@
       }
     ],
     "获取方式": "嵩山支线（200元宝，1本）",
+    "limited": true,
     "sortHp": 26,
     "sortAtk": 30,
     "sortDamageReduction": 0,
@@ -1353,7 +1382,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-wudushenjing",
@@ -1389,6 +1418,7 @@
       }
     ],
     "获取方式": "福州（临安东郊蓖麻婆婆）苗灵儿支线（1本）",
+    "limited": true,
     "sortHp": 21,
     "sortAtk": 28,
     "sortDamageReduction": 0,
@@ -1401,7 +1431,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-huiyueshengong",
@@ -1437,6 +1467,8 @@
       }
     ],
     "获取方式": "福州主线（1本），顺天盟主线（1本）",
+    "limited": true,
+    "limitCount": 2,
     "sortHp": 30,
     "sortAtk": 18,
     "sortDamageReduction": 0,
@@ -1449,8 +1481,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true,
-    "limitCount": 2
+    "sortCritResist": null
   },
   {
     "id": "ng-mizongliufa",
@@ -1486,6 +1517,7 @@
       }
     ],
     "获取方式": "福州（经书）支线（1本）",
+    "limited": true,
     "sortHp": 28,
     "sortAtk": 23,
     "sortDamageReduction": 0,
@@ -1498,7 +1530,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-shenyuangong",
@@ -1534,6 +1566,7 @@
       }
     ],
     "获取方式": "签到1本",
+    "limited": true,
     "sortHp": 26,
     "sortAtk": 26,
     "sortDamageReduction": 0,
@@ -1546,7 +1579,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-yangyuangong",
@@ -1570,6 +1603,7 @@
       }
     ],
     "获取方式": "成都主线（4.12版本主线，1本）",
+    "limited": true,
     "sortHp": 0,
     "sortAtk": 0,
     "sortDamageReduction": 0,
@@ -1582,7 +1616,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-baizhanjue",
@@ -1622,6 +1656,7 @@
       }
     ],
     "获取方式": "长白山（大豆）支线（1本）",
+    "limited": true,
     "sortHp": 27,
     "sortAtk": 22,
     "sortDamageReduction": 20,
@@ -1634,7 +1669,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-feiyangong",
@@ -1670,6 +1705,7 @@
       }
     ],
     "获取方式": "魔教（5.10版本）主线（1本）",
+    "limited": true,
     "sortHp": 16,
     "sortAtk": 24,
     "sortDamageReduction": 0,
@@ -1682,7 +1718,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-kumushengong",
@@ -1718,6 +1754,7 @@
       }
     ],
     "获取方式": "地宫李密爆航海图，福州码头乘船去灵石岛支线获得",
+    "limited": true,
     "sortHp": 32,
     "sortAtk": 16,
     "sortDamageReduction": 0,
@@ -1730,7 +1767,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-qiankundanuoyi",
@@ -1766,6 +1803,7 @@
       }
     ],
     "获取方式": "魔教支线（1本），聚宝阁448元，虎啸令",
+    "limited": true,
     "sortHp": 42,
     "sortAtk": 38,
     "sortDamageReduction": 0,
@@ -1778,7 +1816,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-jiuyanghutishengong",
@@ -1814,6 +1852,7 @@
       }
     ],
     "获取方式": "男主藏经阁读经（佛法250-300，带文房四宝，1本），聚宝阁448元，虎啸令",
+    "limited": true,
     "sortHp": 40,
     "sortAtk": 0,
     "sortDamageReduction": 20,
@@ -1826,7 +1865,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-shenzhaoxinjing",
@@ -1862,6 +1901,7 @@
       }
     ],
     "获取方式": "大理（玉佩）支线（1本），充值活动，聚宝阁448元，虎啸令",
+    "limited": true,
     "sortHp": 41,
     "sortAtk": 28,
     "sortDamageReduction": 0,
@@ -1874,7 +1914,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-liangyixuanyuangong",
@@ -1910,6 +1950,7 @@
       }
     ],
     "获取方式": "聚宝阁购买",
+    "limited": true,
     "sortHp": 38,
     "sortAtk": 38,
     "sortDamageReduction": 0,
@@ -1922,7 +1963,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-beimingshengong",
@@ -1958,6 +1999,7 @@
       }
     ],
     "获取方式": "聚宝阁448元，虎啸令",
+    "limited": true,
     "sortHp": 38,
     "sortAtk": 35,
     "sortDamageReduction": 18,
@@ -1970,7 +2012,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-manggushengong",
@@ -2006,6 +2048,7 @@
       }
     ],
     "获取方式": "人生目标绝世内功（1本），聚宝阁448元，虎啸令",
+    "limited": true,
     "sortHp": 38,
     "sortAtk": 34,
     "sortDamageReduction": 0,
@@ -2018,7 +2061,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-linjishengong",
@@ -2054,6 +2097,7 @@
       }
     ],
     "获取方式": "峨眉妙空师太传授（女主支线，7200贡献，1本），聚宝阁448元，虎啸令",
+    "limited": true,
     "sortHp": 36,
     "sortAtk": 34,
     "sortDamageReduction": 12,
@@ -2066,7 +2110,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-zixiashengong",
@@ -2102,6 +2146,8 @@
       }
     ],
     "获取方式": "华山岳掌门传授（3450贡献300正气，1本），签到1本，聚宝阁448元，虎啸令，前置：华山心法",
+    "limited": true,
+    "limitCount": 2,
     "sortHp": 34,
     "sortAtk": 28,
     "sortDamageReduction": 10,
@@ -2114,8 +2160,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true,
-    "limitCount": 2
+    "sortCritResist": null
   },
   {
     "id": "ng-liheshengong",
@@ -2151,6 +2196,7 @@
       }
     ],
     "获取方式": "聚宝阁购买；虎啸令兑换；击败无间暗狱转魄剑者徐湘妃后文字掉落",
+    "limited": true,
     "sortHp": 36,
     "sortAtk": 32,
     "sortDamageReduction": 0,
@@ -2163,7 +2209,7 @@
     "sortCritDamage": 60,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-taixuanshengong",
@@ -2199,6 +2245,8 @@
       }
     ],
     "获取方式": "3000元宝名俊包1本，武道令1400奖励1本，聚宝阁448元，虎啸令",
+    "limited": true,
+    "limitCount": 2,
     "sortHp": 30,
     "sortAtk": 40,
     "sortDamageReduction": 0,
@@ -2211,8 +2259,7 @@
     "sortCritDamage": 100,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true,
-    "limitCount": 2
+    "sortCritResist": null
   },
   {
     "id": "ng-tianmoshengong",
@@ -2248,6 +2295,7 @@
       }
     ],
     "获取方式": "完成圣教相关任务",
+    "limited": false,
     "sortHp": 42,
     "sortAtk": 38,
     "sortDamageReduction": 0,
@@ -2260,7 +2308,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-sanshiniepangong",
@@ -2296,6 +2344,7 @@
       }
     ],
     "获取方式": "太乙山三生石（三生塔）奇遇支线（1本）",
+    "limited": true,
     "sortHp": 36,
     "sortAtk": 34,
     "sortDamageReduction": 0,
@@ -2308,7 +2357,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": true
+    "sortCritResist": null
   },
   {
     "id": "ng-chunyangjue-s",
@@ -2344,6 +2393,7 @@
       }
     ],
     "获取方式": "福州主线S武换1本，聚宝阁448元，虎啸令",
+    "limited": false,
     "sortHp": 38,
     "sortAtk": 34,
     "sortDamageReduction": 18,
@@ -2356,7 +2406,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   },
   {
     "id": "ng-chunyangwujigong",
@@ -2392,6 +2442,8 @@
       }
     ],
     "获取方式": "武当拜师；未开放",
+    "limited": null,
+    "prereq": "武当心法",
     "sortHp": 38,
     "sortAtk": 34,
     "sortDamageReduction": 18,
@@ -2404,8 +2456,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": null,
-    "prereq": "武当心法"
+    "sortCritResist": null
   },
   {
     "id": "ng-yijinjing",
@@ -2441,6 +2492,7 @@
       }
     ],
     "获取方式": "未开放",
+    "limited": null,
     "sortHp": 38,
     "sortAtk": 37,
     "sortDamageReduction": 20,
@@ -2453,7 +2505,7 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": null
+    "sortCritResist": null
   },
   {
     "id": "ng-lingxiheqigong",
@@ -2489,6 +2541,7 @@
       }
     ],
     "获取方式": "",
+    "limited": false,
     "sortHp": 35,
     "sortAtk": 0,
     "sortDamageReduction": 20,
@@ -2501,6 +2554,6 @@
     "sortCritDamage": null,
     "sortPierceDodge": null,
     "sortPierceBlock": null,
-    "limited": false
+    "sortCritResist": null
   }
 ]

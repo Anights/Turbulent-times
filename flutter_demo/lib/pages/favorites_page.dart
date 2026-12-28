@@ -11,7 +11,9 @@ import 'original_search_page.dart';
 import 'map_page.dart';
 
 class FavoritesPage extends StatefulWidget {
-  const FavoritesPage({super.key});
+  const FavoritesPage({super.key, required this.onOpenCompendium});
+
+  final void Function(String category, {String? expandId}) onOpenCompendium;
 
   @override
   State<FavoritesPage> createState() => _FavoritesPageState();
@@ -144,11 +146,10 @@ class _FavoritesPageState extends State<FavoritesPage> {
               subtitle: '角色 · ${character.role}',
               category: '角色',
               filterValue: character.role,
-              onTap: () => Navigator.of(context).push<void>(
-                MaterialPageRoute<void>(
-                  builder: (_) => CharacterDetailPage(character: character),
-                ),
-              ),
+              onTap: () {
+                Navigator.of(context).pop();
+                widget.onOpenCompendium('角色', expandId: character.id);
+              },
             ));
           }
           break;

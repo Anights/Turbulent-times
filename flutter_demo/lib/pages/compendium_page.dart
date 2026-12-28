@@ -11,9 +11,14 @@ String formatCoef(double value) {
 }
 
 class CompendiumPage extends StatefulWidget {
-  const CompendiumPage({super.key, this.initialCategory = '角色'});
+  const CompendiumPage({
+    super.key,
+    this.initialCategory = '角色',
+    this.initialExpandedId,
+  });
 
   final String initialCategory;
+  final String? initialExpandedId;
 
   @override
   State<CompendiumPage> createState() => _CompendiumPageState();
@@ -36,6 +41,8 @@ class _CompendiumPageState extends State<CompendiumPage> {
   void initState() {
     super.initState();
     _category = widget.initialCategory;
+    final initialId = widget.initialExpandedId;
+    if (initialId != null) _expanded.add(initialId);
   }
 
   @override
@@ -595,7 +602,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      '${character.role} · 生命系数 ${formatCoef(character.hpCoef)} · 攻击系数 ${formatCoef(character.atkCoef)}',
+                      '${character.role} · 生命成长 ${formatCoef(character.hpCoef)} · 攻击成长 ${formatCoef(character.atkCoef)}',
                       textAlign: TextAlign.end,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -987,24 +994,28 @@ class _CompendiumPageState extends State<CompendiumPage> {
                                     padding: const EdgeInsets.symmetric(
                                       vertical: 8,
                                     ),
-                                    child: Text.rich(
-                                      TextSpan(
-                                        style: const TextStyle(
-                                          fontSize: 13,
-                                          height: 1.5,
-                                          color: ink,
-                                        ),
-                                        children: [
-                                          TextSpan(
-                                            text: label,
-                                            style: const TextStyle(
-                                              fontWeight: FontWeight.w700,
-                                              color: primary,
-                                            ),
+                                    child: SizedBox(
+                                      width: double.infinity,
+                                      child: Text.rich(
+                                        TextSpan(
+                                          style: const TextStyle(
+                                            fontSize: 13,
+                                            height: 1.5,
+                                            color: ink,
                                           ),
-                                          const TextSpan(text: '  '),
-                                          TextSpan(text: value),
-                                        ],
+                                          children: [
+                                            TextSpan(
+                                              text: label,
+                                              style: const TextStyle(
+                                                fontWeight: FontWeight.w700,
+                                                color: primary,
+                                              ),
+                                            ),
+                                            const TextSpan(text: '  '),
+                                            TextSpan(text: value),
+                                          ],
+                                        ),
+                                        textAlign: TextAlign.left,
                                       ),
                                     ),
                                   ),

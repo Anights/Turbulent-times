@@ -107,11 +107,13 @@ class RootShell extends StatefulWidget {
 class _RootShellState extends State<RootShell> {
   int _index = 0;
   String _compendiumCategory = '角色';
+  String? _compendiumExpandedId;
 
-  void _openCompendium(String category) {
+  void _openCompendium(String category, {String? expandId}) {
     setState(() {
       _index = 1;
       _compendiumCategory = category;
+      _compendiumExpandedId = expandId;
     });
   }
 
@@ -163,8 +165,9 @@ class _RootShellState extends State<RootShell> {
           // const StubPage(label: '计算'),
           // const StubPage(label: '配队'),
           CompendiumPage(
-            key: ValueKey(_compendiumCategory),
+            key: ValueKey('$_compendiumCategory:$_compendiumExpandedId'),
             initialCategory: _compendiumCategory,
+            initialExpandedId: _compendiumExpandedId,
           ),
           const MapPage(),
           const GuideDirectoryPage(),

@@ -18,7 +18,7 @@ import '../ui/widgets.dart';
 class HomePage extends StatefulWidget {
   const HomePage({super.key, required this.onOpenCompendium});
 
-  final ValueChanged<String> onOpenCompendium;
+  final void Function(String category, {String? expandId}) onOpenCompendium;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -87,7 +87,9 @@ class _HomePageState extends State<HomePage> {
 
   void _openFavorites() {
     Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => const FavoritesPage()));
+        .push(MaterialPageRoute<void>(
+            builder: (_) =>
+                FavoritesPage(onOpenCompendium: widget.onOpenCompendium)));
   }
 
   void _openAchievements() {

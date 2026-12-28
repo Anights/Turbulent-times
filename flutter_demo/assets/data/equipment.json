@@ -1,108 +1,63 @@
 [
   {
-    "id": "eq-qinghong",
-    "name": "青虹剑",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "基础攻击",
-        "value": "720"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "1238"
-      },
-      {
-        "label": "锻造词条",
-        "value": "12攻击、12速度、12暴击几率、30暴击伤害、12格挡、9闪避"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·720攻击·30暴伤"
-  },
-  {
-    "id": "eq-yitian",
-    "name": "倚天",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "基础攻击",
-        "value": "660"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "1135"
-      },
-      {
-        "label": "锻造词条",
-        "value": "12攻击、15速度、12暴击几率、60暴击伤害、12血量、12格挡、9闪避"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·660攻击·60暴伤"
-  },
-  {
-    "id": "eq-zhili",
-    "name": "支离",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "基础攻击",
-        "value": "730"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "1256"
-      },
-      {
-        "label": "锻造词条",
-        "value": "12攻击、12速度、30暴击伤害、10吸血、12格挡、9闪避"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·730攻击·30暴伤"
-  },
-  {
-    "id": "eq-junzijian",
-    "name": "君子剑",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "基础攻击",
-        "value": "540"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "927"
-      },
-      {
-        "label": "锻造词条",
-        "value": "9攻击、12速度、9暴击几率、60暴击伤害、15血量、12格挡、9闪避"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·540攻击·60暴伤"
-  },
-  {
-    "id": "eq-xuanyinzhongjian",
+    "id": "xuanyinzhongjian",
     "name": "玄阴重剑",
-    "slot": "武器",
+    "slot": "剑·武器",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 760,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 18,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 15,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 30,
+        "format": "percent"
+      },
+      {
+        "type": "吸血",
+        "value": 10,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "反伤",
+        "value": 12,
+        "format": "percent"
+      }
+    ],
     "rows": [
       {
         "label": "品级",
@@ -121,38 +76,371 @@
         "value": "15攻击、12速度、12暴击几率、30暴击伤害、10吸血、12格挡、12闪避、12反伤"
       }
     ],
-    "grade": "S",
-    "tag": "S·760攻击·30暴伤"
+    "tag": "S·760攻击·18%暴击"
   },
   {
-    "id": "eq-zhaiyinjian",
-    "name": "摘音剑",
-    "slot": "武器",
+    "id": "zhili",
+    "name": "支离",
+    "slot": "剑·武器",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 730,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "吸血",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 30,
+        "format": "percent"
+      },
+      {
+        "type": "吸血",
+        "value": 10,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
     "rows": [
       {
         "label": "品级",
-        "value": "A"
+        "value": "S"
       },
       {
         "label": "基础攻击",
-        "value": "400"
+        "value": "730"
       },
       {
         "label": "完美+9攻击",
-        "value": "688"
+        "value": "1256"
       },
       {
         "label": "锻造词条",
-        "value": "12攻击、9速度、6暴击几率、9血量、6吸血、15格挡"
+        "value": "12攻击、12速度、30暴击伤害、10吸血、12格挡、9闪避"
       }
     ],
-    "grade": "A",
-    "tag": "A·400攻击·6吸血"
+    "tag": "S·730攻击·15%吸血"
   },
   {
-    "id": "eq-longyun",
+    "id": "zhenyitian",
+    "name": "真·倚天",
+    "slot": "剑·武器",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 730,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "基础攻击",
+        "value": "730"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": ""
+      },
+      {
+        "label": "锻造词条",
+        "value": ""
+      }
+    ],
+    "tag": "S·730攻击·15格挡"
+  },
+  {
+    "id": "qinghongjian",
+    "name": "青虹剑",
+    "slot": "剑·武器",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 720,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 5,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 30,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "基础攻击",
+        "value": "720"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "1238"
+      },
+      {
+        "label": "锻造词条",
+        "value": "12攻击、12速度、12暴击几率、30暴击伤害、12格挡、9闪避"
+      }
+    ],
+    "tag": "S·720攻击·5%暴击"
+  },
+  {
+    "id": "weiyitian",
+    "name": "伪·倚天",
+    "slot": "剑·武器",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 660,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "闪避",
+        "value": 5,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 15,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 60,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "格挡",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "基础攻击",
+        "value": "660"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "1135"
+      },
+      {
+        "label": "锻造词条",
+        "value": "12攻击、15速度、12暴击几率、60暴击伤害、12血量、12格挡、9闪避"
+      }
+    ],
+    "tag": "S·660攻击·5%闪避"
+  },
+  {
+    "id": "junzijian",
+    "name": "君子剑",
+    "slot": "剑·武器",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 540,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "格挡",
+        "value": 10,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 60,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 15,
+        "format": "flat"
+      },
+      {
+        "type": "格挡",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "基础攻击",
+        "value": "540"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "927"
+      },
+      {
+        "label": "锻造词条",
+        "value": "9攻击、12速度、9暴击几率、60暴击伤害、15血量、12格挡、9闪避"
+      }
+    ],
+    "tag": "S·540攻击·10%格挡"
+  },
+  {
+    "id": "longyun",
     "name": "龙陨",
-    "slot": "武器",
+    "slot": "剑·武器",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 430,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 7,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "暴击几率",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "吸血",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
     "rows": [
       {
         "label": "品级",
@@ -171,13 +459,57 @@
         "value": "12暴击几率、9吸血、15格挡、9闪避"
       }
     ],
-    "grade": "A",
-    "tag": "A·430攻击·9吸血"
+    "tag": "A·430攻击·7%暴击"
   },
   {
-    "id": "eq-qingmingjian",
-    "name": "青冥剑",
-    "slot": "武器",
+    "id": "zhaiyinjian",
+    "name": "摘音剑",
+    "slot": "剑·武器",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 400,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "反伤",
+        "value": 5,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 6,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "吸血",
+        "value": 6,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
     "rows": [
       {
         "label": "品级",
@@ -185,49 +517,68 @@
       },
       {
         "label": "基础攻击",
-        "value": "332"
+        "value": "400"
       },
       {
         "label": "完美+9攻击",
-        "value": "571"
+        "value": "688"
       },
       {
         "label": "锻造词条",
-        "value": "12攻击、9速度、9暴击几率、12血量、12吸血、15格挡"
+        "value": "12攻击、9速度、6暴击几率、9血量、6吸血、15格挡"
       }
     ],
-    "grade": "A",
-    "tag": "A·332攻击·12吸血"
+    "tag": "A·400攻击·5%反伤"
   },
   {
-    "id": "eq-chuixuejian",
-    "name": "吹雪剑",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "基础攻击",
-        "value": "306"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": ""
-      },
-      {
-        "label": "锻造词条",
-        "value": "12攻击、9速度、9暴击几率、9血量、15格挡"
-      }
-    ],
-    "grade": "A",
-    "tag": "A·306攻击·9速度"
-  },
-  {
-    "id": "eq-donghuangjian",
+    "id": "donghuangjian",
     "name": "东皇剑",
-    "slot": "武器",
+    "slot": "剑·武器",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 342,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击伤害",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 15,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
     "rows": [
       {
         "label": "品级",
@@ -246,13 +597,190 @@
         "value": "12攻击、9速度、9暴击几率、15暴击伤害、9血量、15格挡"
       }
     ],
-    "grade": "A",
-    "tag": "A·342攻击·15暴伤"
+    "tag": "A·342攻击·15%暴伤"
   },
   {
-    "id": "eq-bishuijian",
+    "id": "qingmingjian",
+    "name": "青冥剑",
+    "slot": "剑·武器",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 332,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 6,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "吸血",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "基础攻击",
+        "value": "332"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "571"
+      },
+      {
+        "label": "锻造词条",
+        "value": "12攻击、9速度、9暴击几率、12血量、12吸血、15格挡"
+      }
+    ],
+    "tag": "A·332攻击·6%暴击"
+  },
+  {
+    "id": "chuixuejian",
+    "name": "吹雪剑",
+    "slot": "剑·武器",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 306,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "闪避",
+        "value": 6,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "基础攻击",
+        "value": "306"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": ""
+      },
+      {
+        "label": "锻造词条",
+        "value": "12攻击、9速度、9暴击几率、9血量、15格挡"
+      }
+    ],
+    "tag": "A·306攻击·6%闪避"
+  },
+  {
+    "id": "bishuijian",
     "name": "碧水剑",
-    "slot": "武器",
+    "slot": "剑·武器",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 236,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 5,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
     "rows": [
       {
         "label": "品级",
@@ -271,655 +799,58 @@
         "value": "12攻击、9速度、9暴击几率、9暴击伤害、9血量、15格挡"
       }
     ],
+    "tag": "A·236攻击·5%暴击"
+  },
+  {
+    "id": "yinxuejian",
+    "name": "饮血剑",
+    "slot": "剑·武器",
     "grade": "A",
-    "tag": "A·236攻击·9暴伤"
-  },
-  {
-    "id": "eq-youmingxuezhuo",
-    "name": "幽冥血爪",
-    "slot": "武器",
-    "rows": [
+    "mainStat": {
+      "type": "攻击",
+      "value": 360,
+      "format": "flat"
+    },
+    "subStats": [
       {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "基础攻击",
-        "value": "620"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "1066"
-      },
-      {
-        "label": "锻造词条",
-        "value": "9暴击几率、18暴击伤害、15吸血、18格挡、9闪避"
+        "type": "吸血",
+        "value": 8,
+        "format": "percent"
       }
     ],
-    "grade": "S",
-    "tag": "S·620攻击·18暴伤"
-  },
-  {
-    "id": "eq-benlei",
-    "name": "奔雷",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "基础攻击",
-        "value": "718"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "1235"
-      },
-      {
-        "label": "锻造词条",
-        "value": "9攻击、18速度、12暴击几率、18暴击伤害、18格挡、9闪避、9反伤"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·718攻击·18暴伤"
-  },
-  {
-    "id": "eq-jueming",
-    "name": "绝命",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "基础攻击",
-        "value": "636"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "1094"
-      },
-      {
-        "label": "锻造词条",
-        "value": "12攻击、18速度、9暴击几率、45暴击伤害、12血量、15吸血、15格挡"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·636攻击·45暴伤"
-  },
-  {
-    "id": "eq-shenwuzhuatao",
-    "name": "神武爪套",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "基础攻击",
-        "value": "668"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "1149"
-      },
-      {
-        "label": "锻造词条",
-        "value": "12攻击、15速度、12暴击几率、24暴击伤害、12血量、9吸血、18格挡、9闪避"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·668攻击·24暴伤"
-  },
-  {
-    "id": "eq-zixiao",
-    "name": "紫啸",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "基础攻击",
-        "value": "520"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "894"
-      },
-      {
-        "label": "锻造词条",
-        "value": "12攻击、9速度、9暴击几率、30暴击伤害、12血量、15格挡、9闪避、12反伤"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·520攻击·30暴伤"
-  },
-  {
-    "id": "eq-heilong",
-    "name": "黑龙",
-    "slot": "武器",
+    "forgeStats": [],
     "rows": [
       {
         "label": "品级",
         "value": "A"
-      },
-      {
-        "label": "基础攻击",
-        "value": "360"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "619"
-      },
-      {
-        "label": "锻造词条",
-        "value": "9暴击几率、21暴击伤害、12血量、15格挡、12反伤、6免伤"
       }
     ],
-    "grade": "A",
-    "tag": "A·360攻击·21暴伤"
+    "tag": "360攻击，8%吸血"
   },
   {
-    "id": "eq-xuanshezhitao",
-    "name": "玄蛇指套",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "基础攻击",
-        "value": "290"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "499"
-      },
-      {
-        "label": "锻造词条",
-        "value": "12攻击、12速度、6暴击几率、30暴击伤害、9血量、9吸血、15格挡、6闪避、6反伤、6免伤"
-      }
-    ],
-    "grade": "A",
-    "tag": "A·290攻击·30暴伤"
-  },
-  {
-    "id": "eq-tiancanyinsishoutao",
-    "name": "天蚕银丝手套",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "基础攻击",
-        "value": "285"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "490"
-      },
-      {
-        "label": "锻造词条",
-        "value": "12攻击、12速度、6暴击几率、30暴击伤害、9血量、9吸血、15格挡、6闪避、6反伤、6免伤"
-      }
-    ],
-    "grade": "A",
-    "tag": "A·285攻击·30暴伤"
-  },
-  {
-    "id": "eq-bingcangshoutao",
-    "name": "冰蚕手套",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "基础攻击",
-        "value": "300"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "516"
-      },
-      {
-        "label": "锻造词条",
-        "value": "12攻击、12速度、9暴击几率、15血量、15格挡、9闪避"
-      }
-    ],
-    "grade": "A",
-    "tag": "A·300攻击·12速度"
-  },
-  {
-    "id": "eq-xuantieshoutao",
-    "name": "玄铁手套",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "基础攻击",
-        "value": "280"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": ""
-      },
-      {
-        "label": "锻造词条",
-        "value": "12攻击、12速度、9暴击几率、15血量、15格挡、9闪避"
-      }
-    ],
-    "grade": "A",
-    "tag": "A·280攻击·12速度"
-  },
-  {
-    "id": "eq-yinyanghunxuzhi",
-    "name": "阴阳混虚指",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "B"
-      },
-      {
-        "label": "基础攻击",
-        "value": "200"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "344"
-      },
-      {
-        "label": "锻造词条",
-        "value": "12攻击、12速度、9暴击几率、15暴击伤害、9血量、15格挡"
-      }
-    ],
-    "grade": "B",
-    "tag": "B·200攻击·15暴伤"
-  },
-  {
-    "id": "eq-zhenlong",
-    "name": "镇龙",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "基础攻击",
-        "value": "820"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": ""
-      },
-      {
-        "label": "锻造词条",
-        "value": "15攻击、12速度、12暴击几率、60暴击伤害、15吸血、15格挡、9闪避"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·820攻击·60暴伤"
-  },
-  {
-    "id": "eq-bitang",
-    "name": "碧螳",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "基础攻击",
-        "value": "630"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "1084"
-      },
-      {
-        "label": "锻造词条",
-        "value": "12攻击、6速度、9暴击几率、24暴击伤害、9血量、12格挡、12闪避、15反伤"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·630攻击·24暴伤"
-  },
-  {
-    "id": "eq-shenxiao",
-    "name": "神霄",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "基础攻击",
-        "value": "750"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": ""
-      },
-      {
-        "label": "锻造词条",
-        "value": "14攻击、14速度、10暴击几率、50暴击伤害、16格挡、8闪避、12反伤"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·750攻击·50暴伤"
-  },
-  {
-    "id": "eq-xieying",
-    "name": "邪影",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "基础攻击",
-        "value": "780"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "1342"
-      },
-      {
-        "label": "锻造词条",
-        "value": "12攻击、12速度、9暴击几率、75暴击伤害、12血量、12格挡、6闪避"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·780攻击·75暴伤"
-  },
-  {
-    "id": "eq-qinglongbaodao",
-    "name": "青龙宝刀",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "基础攻击",
-        "value": "760"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "1307"
-      },
-      {
-        "label": "锻造词条",
-        "value": "12攻击、12速度、9暴击几率、60暴击伤害、15格挡、9闪避"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·760攻击·60暴伤"
-  },
-  {
-    "id": "eq-taixudao",
-    "name": "太虚刀",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "基础攻击",
-        "value": "620"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "1066"
-      },
-      {
-        "label": "锻造词条",
-        "value": "12攻击、9速度、9暴击几率、60暴击伤害、12血量、12格挡、9闪避"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·620攻击·60暴伤"
-  },
-  {
-    "id": "eq-minghongren",
-    "name": "鸣鸿刃",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "基础攻击",
-        "value": "850"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "1462"
-      },
-      {
-        "label": "锻造词条",
-        "value": "18攻击、12速度、12暴击几率、40暴击伤害、12吸血、15格挡、9闪避"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·850攻击·40暴伤"
-  },
-  {
-    "id": "eq-feigongdao",
-    "name": "非攻刀",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "基础攻击",
-        "value": "480"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "826"
-      },
-      {
-        "label": "锻造词条",
-        "value": "9攻击、6暴击几率、21暴击伤害、9吸血、9格挡"
-      }
-    ],
-    "grade": "A",
-    "tag": "A·480攻击·21暴伤"
-  },
-  {
-    "id": "eq-ziwuyuanyangdao",
-    "name": "子午鸳鸯刀",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "基础攻击",
-        "value": "320"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "550"
-      },
-      {
-        "label": "锻造词条",
-        "value": "6速度、6暴击几率、9暴击伤害、18格挡、6闪避"
-      }
-    ],
-    "grade": "A",
-    "tag": "A·320攻击·9暴伤"
-  },
-  {
-    "id": "eq-wuxiangdao",
-    "name": "无相刀",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "基础攻击",
-        "value": "356"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "612"
-      },
-      {
-        "label": "锻造词条",
-        "value": "9攻击、12速度、9暴击几率、15暴击伤害"
-      }
-    ],
-    "grade": "A",
-    "tag": "A·356攻击·15暴伤"
-  },
-  {
-    "id": "eq-jinwendao",
-    "name": "金纹刀",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "基础攻击",
-        "value": "348"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": ""
-      },
-      {
-        "label": "锻造词条",
-        "value": "12攻击、9速度、6暴击几率、40暴击伤害、15格挡"
-      }
-    ],
-    "grade": "A",
-    "tag": "A·348攻击·40暴伤"
-  },
-  {
-    "id": "eq-xiuluodao",
-    "name": "修罗刀",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "基础攻击",
-        "value": "362"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "623"
-      },
-      {
-        "label": "锻造词条",
-        "value": "9攻击、6暴击几率、24暴击伤害、12吸血、9格挡"
-      }
-    ],
-    "grade": "A",
-    "tag": "A·362攻击·24暴伤"
-  },
-  {
-    "id": "eq-canyuedao",
-    "name": "残月刀",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "基础攻击",
-        "value": "320"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": ""
-      },
-      {
-        "label": "锻造词条",
-        "value": "9攻击、9速度、6暴击几率、21暴击伤害"
-      }
-    ],
-    "grade": "A",
-    "tag": "A·320攻击·21暴伤"
-  },
-  {
-    "id": "eq-jindao",
-    "name": "金刀",
-    "slot": "武器",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "B"
-      },
-      {
-        "label": "基础攻击",
-        "value": "278"
-      },
-      {
-        "label": "完美+9攻击",
-        "value": "478"
-      },
-      {
-        "label": "锻造词条",
-        "value": "15攻击、12速度、12暴击几率、36暴击伤害、12吸血、12格挡"
-      }
-    ],
-    "grade": "B",
-    "tag": "B·278攻击·36暴伤"
-  },
-  {
-    "id": "eq-bintiehuwan",
-    "name": "镔铁护腕",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "B"
-      },
-      {
-        "label": "属性",
-        "value": "4%攻 3%暴"
-      }
-    ],
-    "grade": "B",
-    "tag": "B·4%攻 3%暴"
-  },
-  {
-    "id": "eq-fenshuiemeici",
+    "id": "fenshuiemeici",
     "name": "分水峨眉刺",
-    "slot": "武器",
+    "slot": "剑·武器",
+    "grade": "B",
+    "mainStat": {
+      "type": "攻击",
+      "value": 165,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "闪避",
+        "value": 3,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "闪避",
+        "value": 3,
+        "format": "percent"
+      }
+    ],
     "rows": [
       {
         "label": "品级",
@@ -938,357 +869,1634 @@
         "value": "3闪避"
       }
     ],
-    "grade": "B",
     "tag": "B·165攻击·3闪避"
   },
   {
-    "id": "eq-ziluoshengchang",
-    "name": "紫罗萦裳",
-    "slot": "护甲",
-    "rows": [
+    "id": "yuquanjian",
+    "name": "玉泉剑",
+    "slot": "剑·武器",
+    "grade": "B",
+    "mainStat": {
+      "type": "攻击",
+      "value": 206,
+      "format": "flat"
+    },
+    "subStats": [
       {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": "900血 5闪避"
+        "type": "暴击几率",
+        "value": 6,
+        "format": "percent"
       }
     ],
-    "grade": "A",
-    "tag": "A·900血·5闪避"
-  },
-  {
-    "id": "eq-yuban",
-    "name": "玉扳指",
-    "slot": "饰品",
+    "forgeStats": [],
     "rows": [
       {
         "label": "品级",
         "value": "B"
-      },
-      {
-        "label": "属性",
-        "value": "300血 3%暴击"
       }
     ],
-    "grade": "B",
-    "tag": "B·300血 3%暴击"
+    "tag": "206攻击，6%暴击"
   },
   {
-    "id": "eq-xuanyudaopao",
-    "name": "玄羽道袍",
-    "slot": "护甲",
+    "id": "yuntiejian",
+    "name": "陨铁剑",
+    "slot": "剑·武器",
+    "grade": "B",
+    "mainStat": {
+      "type": "攻击",
+      "value": 210,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "格挡",
+        "value": 8,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
     "rows": [
       {
         "label": "品级",
         "value": "B"
-      },
-      {
-        "label": "属性",
-        "value": "800血 8速度"
       }
     ],
-    "grade": "B",
-    "tag": "B·800血·8速度"
+    "tag": "210攻击，8%格挡"
   },
   {
-    "id": "eq-xuanbingjie",
-    "name": "玄冰戒",
-    "slot": "饰品",
-    "rows": [
+    "id": "minghongren",
+    "name": "鸣鸿刃",
+    "slot": "刀·武器",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 850,
+      "format": "flat"
+    },
+    "subStats": [
       {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": "5减伤 2%暴击"
+        "type": "速度",
+        "value": 15,
+        "format": "flat"
       }
     ],
-    "grade": "A",
-    "tag": "A·5减伤 2%暴击"
-  },
-  {
-    "id": "eq-xiangmojiasha",
-    "name": "降魔袈裟",
-    "slot": "护甲",
-    "rows": [
+    "forgeStats": [
       {
-        "label": "品级",
-        "value": "A"
+        "type": "攻击",
+        "value": 18,
+        "format": "flat"
       },
       {
-        "label": "属性",
-        "value": "1000血 3%攻击"
-      }
-    ],
-    "grade": "A",
-    "tag": "A·1000血·3%攻击"
-  },
-  {
-    "id": "eq-jingangjiasha",
-    "name": "金刚袈裟",
-    "slot": "护甲",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
+        "type": "速度",
+        "value": 12,
+        "format": "flat"
       },
       {
-        "label": "属性",
-        "value": "1290血 6%免伤"
-      }
-    ],
-    "grade": "A",
-    "tag": "A·1290血·6%免伤"
-  },
-  {
-    "id": "eq-jingangzhitao",
-    "name": "金刚指套",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "B"
+        "type": "暴击几率",
+        "value": 12,
+        "format": "percent"
       },
       {
-        "label": "属性",
-        "value": "180攻击 10格挡"
-      }
-    ],
-    "grade": "B",
-    "tag": "B·180攻击 10格挡"
-  },
-  {
-    "id": "eq-xueyu",
-    "name": "血玉戒",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
+        "type": "暴击伤害",
+        "value": 40,
+        "format": "percent"
       },
       {
-        "label": "属性",
-        "value": "血量420 攻击135"
+        "type": "吸血",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 9,
+        "format": "percent"
       }
     ],
-    "grade": "A",
-    "tag": "A·420 攻击135"
-  },
-  {
-    "id": "eq-jinchipengpengpao",
-    "name": "金翅鲲鹏袍",
-    "slot": "护甲",
     "rows": [
       {
         "label": "品级",
         "value": "S"
       },
       {
-        "label": "属性",
-        "value": "1700血 15速度"
+        "label": "基础攻击",
+        "value": "850"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "1462"
+      },
+      {
+        "label": "锻造词条",
+        "value": "18攻击、12速度、12暴击几率、40暴击伤害、12吸血、15格挡、9闪避"
       }
     ],
-    "grade": "S",
-    "tag": "S·1700血·15速度"
+    "tag": "S·850攻击·15速度"
   },
   {
-    "id": "eq-baihuhushou",
-    "name": "白虎护手",
-    "slot": "饰品",
+    "id": "zhenlong",
+    "name": "镇龙",
+    "slot": "刀·武器",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 820,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 20,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 15,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 60,
+        "format": "percent"
+      },
+      {
+        "type": "吸血",
+        "value": 15,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
     "rows": [
       {
         "label": "品级",
         "value": "S"
       },
       {
-        "label": "属性",
-        "value": "45%气血 20格挡"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·45%气血 20格挡"
-  },
-  {
-    "id": "eq-zhuquejie",
-    "name": "朱雀戒",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
+        "label": "基础攻击",
+        "value": "820"
       },
       {
-        "label": "属性",
-        "value": "30%攻击 9%暴击"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·30%攻击 9%暴击"
-  },
-  {
-    "id": "eq-xuanwubaojia",
-    "name": "玄武宝甲",
-    "slot": "护甲",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "属性",
-        "value": "3000血 15格挡"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·3000血·15格挡"
-  },
-  {
-    "id": "eq-xuanwupao",
-    "name": "玄武袍",
-    "slot": "护甲",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "属性",
-        "value": "2400血 20闪避"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·2400血·20闪避"
-  },
-  {
-    "id": "eq-tianyinwan",
-    "name": "天音腕",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "S"
-      },
-      {
-        "label": "属性",
-        "value": "24%血量 10%反伤"
-      }
-    ],
-    "grade": "S",
-    "tag": "S·24%血量 10%反伤"
-  },
-  {
-    "id": "eq-zijin",
-    "name": "紫金戒指",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": "攻击192，暴击6%"
-      }
-    ],
-    "grade": "A",
-    "tag": "A·192·6%"
-  },
-  {
-    "id": "eq-guiyuanshan",
-    "name": "归元衫",
-    "slot": "护甲",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": "血量1420 暴击6%"
-      }
-    ],
-    "grade": "A",
-    "tag": "A·未配置"
-  },
-  {
-    "id": "eq-xuantiehushou",
-    "name": "玄铁护手",
-    "slot": "饰品",
-    "rows": [
-      {
-        "label": "品级",
-        "value": "A"
-      },
-      {
-        "label": "属性",
-        "value": "血量330 免伤8%"
-      }
-    ],
-    "grade": "A",
-    "tag": "A·330 免伤8%"
-  },
-  {
-    "id": "eq-niaoyunishang",
-    "name": "鸟语霓裳",
-    "slot": "护甲",
-    "rows": [
-      {
-        "label": "品级",
+        "label": "完美+9攻击",
         "value": ""
       },
       {
-        "label": "属性",
-        "value": "600血 10速度"
+        "label": "锻造词条",
+        "value": "15攻击、12速度、12暴击几率、60暴击伤害、15吸血、15格挡、9闪避"
       }
     ],
-    "grade": "",
-    "tag": "600血·10速度"
+    "tag": "S·820攻击·20%暴击"
   },
   {
-    "id": "eq-futonglingshifu",
-    "name": "副统领官服",
-    "slot": "护甲",
+    "id": "xieying",
+    "name": "邪影",
+    "slot": "刀·武器",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 780,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 12,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 75,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "格挡",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 6,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "基础攻击",
+        "value": "780"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "1342"
+      },
+      {
+        "label": "锻造词条",
+        "value": "12攻击、12速度、9暴击几率、75暴击伤害、12血量、12格挡、6闪避"
+      }
+    ],
+    "tag": "S·780攻击·12%暴击"
+  },
+  {
+    "id": "qinglongbaodao",
+    "name": "青龙宝刀",
+    "slot": "刀·武器",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 760,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击伤害",
+        "value": 50,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 60,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "基础攻击",
+        "value": "760"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "1307"
+      },
+      {
+        "label": "锻造词条",
+        "value": "12攻击、12速度、9暴击几率、60暴击伤害、15格挡、9闪避"
+      }
+    ],
+    "tag": "S·760攻击·50%暴伤"
+  },
+  {
+    "id": "shenxiao",
+    "name": "神霄",
+    "slot": "刀·武器",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 750,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击伤害",
+        "value": 40,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 14,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 14,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 10,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 50,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 16,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 8,
+        "format": "percent"
+      },
+      {
+        "type": "反伤",
+        "value": 12,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "基础攻击",
+        "value": "750"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": ""
+      },
+      {
+        "label": "锻造词条",
+        "value": "14攻击、14速度、10暴击几率、50暴击伤害、16格挡、8闪避、12反伤"
+      }
+    ],
+    "tag": "S·750攻击·40%暴伤"
+  },
+  {
+    "id": "bitang",
+    "name": "碧螳",
+    "slot": "刀·武器",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 630,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "速度",
+        "value": 9,
+        "format": "flat"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 6,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 24,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "格挡",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "反伤",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "基础攻击",
+        "value": "630"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "1084"
+      },
+      {
+        "label": "锻造词条",
+        "value": "12攻击、6速度、9暴击几率、24暴击伤害、9血量、12格挡、12闪避、15反伤"
+      }
+    ],
+    "tag": "S·630攻击·9速度"
+  },
+  {
+    "id": "taixudao",
+    "name": "太虚刀",
+    "slot": "刀·武器",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 620,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "闪避",
+        "value": 5,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 60,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "格挡",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "基础攻击",
+        "value": "620"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "1066"
+      },
+      {
+        "label": "锻造词条",
+        "value": "12攻击、9速度、9暴击几率、60暴击伤害、12血量、12格挡、9闪避"
+      }
+    ],
+    "tag": "S·620攻击·5%闪避"
+  },
+  {
+    "id": "feigongdao",
+    "name": "非攻刀",
+    "slot": "刀·武器",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 480,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 6,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 21,
+        "format": "percent"
+      },
+      {
+        "type": "吸血",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
     "rows": [
       {
         "label": "品级",
         "value": "A"
       },
       {
-        "label": "属性",
-        "value": "1000血量，3%暴击"
+        "label": "基础攻击",
+        "value": "480"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "826"
+      },
+      {
+        "label": "锻造词条",
+        "value": "9攻击、6暴击几率、21暴击伤害、9吸血、9格挡"
       }
     ],
-    "grade": "A",
-    "tag": "A·1000血·3%暴击"
+    "tag": "A·480攻击·9%暴击"
   },
   {
-    "id": "eq-xuanguihuwan",
-    "name": "玄龟护腕",
-    "slot": "饰品",
+    "id": "xiuluodao",
+    "name": "修罗刀",
+    "slot": "刀·武器",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 362,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击伤害",
+        "value": 10,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 6,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 24,
+        "format": "percent"
+      },
+      {
+        "type": "吸血",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
     "rows": [
       {
         "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "基础攻击",
+        "value": "362"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "623"
+      },
+      {
+        "label": "锻造词条",
+        "value": "9攻击、6暴击几率、24暴击伤害、12吸血、9格挡"
+      }
+    ],
+    "tag": "A·362攻击·10%暴伤"
+  },
+  {
+    "id": "wuxiangdao",
+    "name": "无相刀",
+    "slot": "刀·武器",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 356,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击伤害",
+        "value": 20,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "基础攻击",
+        "value": "356"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "612"
+      },
+      {
+        "label": "锻造词条",
+        "value": "9攻击、12速度、9暴击几率、15暴击伤害"
+      }
+    ],
+    "tag": "A·356攻击·20%暴伤"
+  },
+  {
+    "id": "jinwendao",
+    "name": "金纹刀",
+    "slot": "刀·武器",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 348,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 5,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 6,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 40,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "基础攻击",
+        "value": "348"
+      },
+      {
+        "label": "完美+9攻击",
         "value": ""
       },
       {
-        "label": "属性",
-        "value": "350血 4免伤"
+        "label": "锻造词条",
+        "value": "12攻击、9速度、6暴击几率、40暴击伤害、15格挡"
       }
     ],
-    "grade": "",
-    "tag": "350血 4免伤"
+    "tag": "A·348攻击·5%暴击"
   },
   {
-    "id": "eq-yuenujian",
-    "name": "越女剑",
-    "slot": "武器",
+    "id": "ziwuyuanyangdao",
+    "name": "子午鸳鸯刀",
+    "slot": "刀·武器",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 5,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "格挡",
+        "value": 50,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "速度",
+        "value": 6,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 6,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 18,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 6,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "基础攻击",
+        "value": "320"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "550"
+      },
+      {
+        "label": "锻造词条",
+        "value": "6速度、6暴击几率、9暴击伤害、18格挡、6闪避"
+      }
+    ],
+    "tag": "A·5攻击，50%格挡"
+  },
+  {
+    "id": "canyuedao",
+    "name": "残月刀",
+    "slot": "刀·武器",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 320,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "速度",
+        "value": 7,
+        "format": "flat"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 6,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 21,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "基础攻击",
+        "value": "320"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": ""
+      },
+      {
+        "label": "锻造词条",
+        "value": "9攻击、9速度、6暴击几率、21暴击伤害"
+      }
+    ],
+    "tag": "A·320攻击·7速度"
+  },
+  {
+    "id": "xuanzhongdao",
+    "name": "玄重刀",
+    "slot": "刀·武器",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 400,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 10,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      }
+    ],
+    "tag": "400攻击，10%暴击率"
+  },
+  {
+    "id": "fumodao",
+    "name": "伏魔刀",
+    "slot": "刀·武器",
+    "grade": "B",
+    "mainStat": {
+      "type": "攻击",
+      "value": 220,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 4,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 40,
+        "format": "percent"
+      },
+      {
+        "type": "吸血",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
     "rows": [
       {
         "label": "品级",
         "value": "B"
+      },
+      {
+        "label": "基础攻击",
+        "value": "220"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "722"
+      },
+      {
+        "label": "锻造词条",
+        "value": "12攻击、9速度、9暴击几率、40暴击伤害、12吸血、15格挡"
+      }
+    ],
+    "tag": "B·220攻击·4%暴击率"
+  },
+  {
+    "id": "jindao",
+    "name": "金刀",
+    "slot": "刀·武器",
+    "grade": "B",
+    "mainStat": {
+      "type": "攻击",
+      "value": 278,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击伤害",
+        "value": 20,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 15,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 36,
+        "format": "percent"
+      },
+      {
+        "type": "吸血",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 12,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "B"
+      },
+      {
+        "label": "基础攻击",
+        "value": "278"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "478"
+      },
+      {
+        "label": "锻造词条",
+        "value": "15攻击、12速度、12暴击几率、36暴击伤害、12吸血、12格挡"
+      }
+    ],
+    "tag": "B·278攻击·20%暴伤"
+  },
+  {
+    "id": "baguadao",
+    "name": "八卦刀",
+    "slot": "刀·武器",
+    "grade": "B",
+    "mainStat": {
+      "type": "攻击",
+      "value": 236,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击伤害",
+        "value": 5,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "B"
+      }
+    ],
+    "tag": "236攻击，5%爆伤"
+  },
+  {
+    "id": "benlei",
+    "name": "奔雷",
+    "slot": "拳·武器",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 718,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "速度",
+        "value": 17,
+        "format": "flat"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 18,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 18,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 18,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "反伤",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "基础攻击",
+        "value": "718"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "1235"
+      },
+      {
+        "label": "锻造词条",
+        "value": "9攻击、18速度、12暴击几率、18暴击伤害、18格挡、9闪避、9反伤"
+      }
+    ],
+    "tag": "S·718攻击·17速度"
+  },
+  {
+    "id": "shenwuzhaotao",
+    "name": "神武爪套",
+    "slot": "拳·武器",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 668,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 8,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 15,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 24,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "吸血",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 18,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "基础攻击",
+        "value": "668"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "1149"
+      },
+      {
+        "label": "锻造词条",
+        "value": "12攻击、15速度、12暴击几率、24暴击伤害、12血量、9吸血、18格挡、9闪避"
+      }
+    ],
+    "tag": "S·668攻击·8%暴击"
+  },
+  {
+    "id": "jueming",
+    "name": "绝命",
+    "slot": "拳·武器",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 636,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "格挡",
+        "value": 20,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 18,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 45,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "吸血",
+        "value": 15,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "基础攻击",
+        "value": "636"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "1094"
+      },
+      {
+        "label": "锻造词条",
+        "value": "12攻击、18速度、9暴击几率、45暴击伤害、12血量、15吸血、15格挡"
+      }
+    ],
+    "tag": "S·636攻击·20%格挡"
+  },
+  {
+    "id": "youmingxuezhao",
+    "name": "幽冥血爪",
+    "slot": "拳·武器",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 620,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "吸血",
+        "value": 32,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 18,
+        "format": "percent"
+      },
+      {
+        "type": "吸血",
+        "value": 15,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 18,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "基础攻击",
+        "value": "620"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "1066"
+      },
+      {
+        "label": "锻造词条",
+        "value": "9暴击几率、18暴击伤害、15吸血、18格挡、9闪避"
+      }
+    ],
+    "tag": "S·620攻击·32%吸血"
+  },
+  {
+    "id": "zixiao",
+    "name": "紫啸",
+    "slot": "拳·武器",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 520,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击伤害",
+        "value": 35,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 30,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "反伤",
+        "value": 12,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "基础攻击",
+        "value": "520"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "894"
+      },
+      {
+        "label": "锻造词条",
+        "value": "12攻击、9速度、9暴击几率、30暴击伤害、12血量、15格挡、9闪避、12反伤"
+      }
+    ],
+    "tag": "S·520攻击·35%暴伤"
+  },
+  {
+    "id": "heilong",
+    "name": "黑龙",
+    "slot": "拳·武器",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 360,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 6,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 21,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      },
+      {
+        "type": "反伤",
+        "value": 12,
+        "format": "percent"
+      },
+      {
+        "type": "免伤",
+        "value": 6,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "基础攻击",
+        "value": "360"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "619"
+      },
+      {
+        "label": "锻造词条",
+        "value": "9暴击几率、21暴击伤害、12血量、15格挡、12反伤、6免伤"
+      }
+    ],
+    "tag": "A·360攻击·6%暴击"
+  },
+  {
+    "id": "bingcanzhitao",
+    "name": "冰蚕指套",
+    "slot": "拳·武器",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 300,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "速度",
+        "value": 10,
+        "format": "flat"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 15,
+        "format": "flat"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
       },
       {
         "label": "基础攻击",
@@ -1300,16 +2508,80 @@
       },
       {
         "label": "锻造词条",
-        "value": "12攻击、9速度、9暴击几率、10闪避、15格挡"
+        "value": "12攻击、12速度、9暴击几率、15血量、15格挡、9闪避"
       }
     ],
-    "grade": "B",
-    "tag": "B·300攻击·10闪避"
+    "tag": "A·300攻击·10速度"
   },
   {
-    "id": "eq-fumodao",
-    "name": "伏魔刀",
-    "slot": "武器",
+    "id": "xuanshezhitao",
+    "name": "玄蛇指套",
+    "slot": "拳·武器",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 290,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "免伤",
+        "value": 5,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 6,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 30,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "吸血",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 6,
+        "format": "percent"
+      },
+      {
+        "type": "反伤",
+        "value": 6,
+        "format": "percent"
+      },
+      {
+        "type": "免伤",
+        "value": 6,
+        "format": "percent"
+      }
+    ],
     "rows": [
       {
         "label": "品级",
@@ -1317,18 +2589,1620 @@
       },
       {
         "label": "基础攻击",
-        "value": "420"
+        "value": "290"
       },
       {
         "label": "完美+9攻击",
-        "value": "722"
+        "value": "499"
       },
       {
         "label": "锻造词条",
-        "value": "12攻击、9速度、9暴击几率、40暴击伤害、12吸血、15格挡"
+        "value": "12攻击、12速度、6暴击几率、30暴击伤害、9血量、9吸血、15格挡、6闪避、6反伤、6免伤"
       }
     ],
+    "tag": "A·290攻击·5%免伤"
+  },
+  {
+    "id": "tiancanyinsishoutao",
+    "name": "天蚕银丝手套",
+    "slot": "拳·武器",
     "grade": "A",
-    "tag": "A·420攻击·40暴伤"
+    "mainStat": {
+      "type": "攻击",
+      "value": 285,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 5,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 6,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 30,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "吸血",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 6,
+        "format": "percent"
+      },
+      {
+        "type": "反伤",
+        "value": 6,
+        "format": "percent"
+      },
+      {
+        "type": "免伤",
+        "value": 6,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "基础攻击",
+        "value": "285"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "490"
+      },
+      {
+        "label": "锻造词条",
+        "value": "12攻击、12速度、6暴击几率、30暴击伤害、9血量、9吸血、15格挡、6闪避、6反伤、6免伤"
+      }
+    ],
+    "tag": "A·285攻击·5%暴击"
+  },
+  {
+    "id": "xuantiezhitao",
+    "name": "玄铁指套",
+    "slot": "拳·武器",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 280,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "格挡",
+        "value": 18,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 15,
+        "format": "flat"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      },
+      {
+        "type": "闪避",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "基础攻击",
+        "value": "280"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": ""
+      },
+      {
+        "label": "锻造词条",
+        "value": "12攻击、12速度、9暴击几率、15血量、15格挡、9闪避"
+      }
+    ],
+    "tag": "A·280攻击·18%格挡"
+  },
+  {
+    "id": "qianjunquantao",
+    "name": "千钧拳套",
+    "slot": "拳·武器",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 330,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "免伤",
+        "value": 8,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      }
+    ],
+    "tag": "攻击330，8%免伤"
+  },
+  {
+    "id": "yinyanghunxuzhi",
+    "name": "阴阳混虚指",
+    "slot": "拳·武器",
+    "grade": "B",
+    "mainStat": {
+      "type": "攻击",
+      "value": 200,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "速度",
+        "value": 10,
+        "format": "flat"
+      }
+    ],
+    "forgeStats": [
+      {
+        "type": "攻击",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "速度",
+        "value": 12,
+        "format": "flat"
+      },
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      },
+      {
+        "type": "暴击伤害",
+        "value": 15,
+        "format": "percent"
+      },
+      {
+        "type": "血量",
+        "value": 9,
+        "format": "flat"
+      },
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "B"
+      },
+      {
+        "label": "基础攻击",
+        "value": "200"
+      },
+      {
+        "label": "完美+9攻击",
+        "value": "344"
+      },
+      {
+        "label": "锻造词条",
+        "value": "12攻击、12速度、9暴击几率、15暴击伤害、9血量、15格挡"
+      }
+    ],
+    "tag": "B·200攻击·10速度"
+  },
+  {
+    "id": "jingangzhitao",
+    "name": "金刚指套",
+    "slot": "拳·武器",
+    "grade": "B",
+    "mainStat": {
+      "type": "攻击",
+      "value": 180,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "格挡",
+        "value": 10,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "B"
+      },
+      {
+        "label": "属性",
+        "value": "180攻击 10格挡"
+      }
+    ],
+    "tag": "B·180攻击 10%格挡"
+  },
+  {
+    "id": "liuguangzhitao",
+    "name": "流光指套",
+    "slot": "拳·武器",
+    "grade": "B",
+    "mainStat": {
+      "type": "攻击",
+      "value": 196,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "速度",
+        "value": 9,
+        "format": "flat"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "B"
+      }
+    ],
+    "tag": "196攻击，9速度"
+  },
+  {
+    "id": "dagoubang",
+    "name": "打狗棒",
+    "slot": "棍·武器",
+    "grade": "S",
+    "mainStat": null,
+    "subStats": [],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      }
+    ],
+    "tag": ""
+  },
+  {
+    "id": "fumochanzhang",
+    "name": "伏魔禅杖",
+    "slot": "棍·武器",
+    "grade": "B",
+    "mainStat": null,
+    "subStats": [],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "B"
+      }
+    ],
+    "tag": ""
+  },
+  {
+    "id": "shuimochanzhang",
+    "name": "水墨禅杖",
+    "slot": "棍·武器",
+    "grade": "B",
+    "mainStat": null,
+    "subStats": [],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "B"
+      }
+    ],
+    "tag": ""
+  },
+  {
+    "id": "xuanwubaojia",
+    "name": "玄武宝甲",
+    "slot": "护甲",
+    "grade": "S",
+    "mainStat": {
+      "type": "血量",
+      "value": 3000,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "属性",
+        "value": "3000血 15格挡"
+      }
+    ],
+    "tag": "S·3000血·15%格挡"
+  },
+  {
+    "id": "xuanwupao",
+    "name": "玄武袍",
+    "slot": "护甲",
+    "grade": "S",
+    "mainStat": {
+      "type": "血量",
+      "value": 2400,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "闪避",
+        "value": 20,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "属性",
+        "value": "2400血 20闪避"
+      }
+    ],
+    "tag": "S·2400血·20%闪避"
+  },
+  {
+    "id": "jinchikunpengpao",
+    "name": "金翅鲲鹏袍",
+    "slot": "护甲",
+    "grade": "S",
+    "mainStat": {
+      "type": "血量",
+      "value": 1700,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "速度",
+        "value": 15,
+        "format": "flat"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "属性",
+        "value": "1700血 15速度"
+      }
+    ],
+    "tag": "S·1700血·15速度"
+  },
+  {
+    "id": "bailongjia",
+    "name": "白龙甲",
+    "slot": "护甲",
+    "grade": "S",
+    "mainStat": {
+      "type": "血量",
+      "value": 2200,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "反伤",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      }
+    ],
+    "tag": "2200血量，15%反伤"
+  },
+  {
+    "id": "hupojia",
+    "name": "虎魄甲",
+    "slot": "护甲",
+    "grade": "S",
+    "mainStat": {
+      "type": "血量",
+      "value": 2100,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "免伤",
+        "value": 11,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      }
+    ],
+    "tag": "2100血量，11%免伤"
+  },
+  {
+    "id": "tianjishan",
+    "name": "天机衫",
+    "slot": "护甲",
+    "grade": "S",
+    "mainStat": {
+      "type": "血量",
+      "value": 2100,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      }
+    ],
+    "tag": "2100血量，9%暴击"
+  },
+  {
+    "id": "guiyuanshan",
+    "name": "归元衫",
+    "slot": "护甲",
+    "grade": "A",
+    "mainStat": null,
+    "subStats": [],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "属性",
+        "value": "血量1420 暴击6%"
+      }
+    ],
+    "tag": "A·未配置"
+  },
+  {
+    "id": "jingangjiasha",
+    "name": "金刚袈裟",
+    "slot": "护甲",
+    "grade": "A",
+    "mainStat": {
+      "type": "血量",
+      "value": 1290,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "免伤",
+        "value": 6,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "属性",
+        "value": "1290血 6%免伤"
+      }
+    ],
+    "tag": "A·1290血·6%免伤"
+  },
+  {
+    "id": "futonglingguanfu",
+    "name": "副统领官服",
+    "slot": "护甲",
+    "grade": "A",
+    "mainStat": {
+      "type": "血量",
+      "value": 1000,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 3,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "属性",
+        "value": "1000血量，3%暴击"
+      }
+    ],
+    "tag": "A·1000血·3%暴击"
+  },
+  {
+    "id": "xiangmojiasha",
+    "name": "降魔袈裟",
+    "slot": "护甲",
+    "grade": "A",
+    "mainStat": {
+      "type": "血量",
+      "value": 1000,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "攻击",
+        "value": 3,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "属性",
+        "value": "1000血 3%攻击"
+      }
+    ],
+    "tag": "A·1000血·3%攻击"
+  },
+  {
+    "id": "ziluoyingshang",
+    "name": "紫罗萦裳",
+    "slot": "护甲",
+    "grade": "A",
+    "mainStat": {
+      "type": "血量",
+      "value": 900,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "闪避",
+        "value": 5,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "属性",
+        "value": "900血 5闪避"
+      }
+    ],
+    "tag": "A·900血·5闪避"
+  },
+  {
+    "id": "niaoyunishang",
+    "name": "鸟语霓裳",
+    "slot": "护甲",
+    "grade": "A",
+    "mainStat": {
+      "type": "血量",
+      "value": 600,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "速度",
+        "value": 10,
+        "format": "flat"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "属性",
+        "value": "600血 10速度"
+      }
+    ],
+    "tag": "A·600血·10速度"
+  },
+  {
+    "id": "wulvyi",
+    "name": "乌缕衣",
+    "slot": "护甲",
+    "grade": "A",
+    "mainStat": {
+      "type": "血量",
+      "value": 1240,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "闪避",
+        "value": 6,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      }
+    ],
+    "tag": "1240血量，6%闪避"
+  },
+  {
+    "id": "jincanbaojia",
+    "name": "金蚕保甲",
+    "slot": "护甲",
+    "grade": "A",
+    "mainStat": {
+      "type": "血量",
+      "value": 1628,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "免伤",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      }
+    ],
+    "tag": "1628血量，9%免伤"
+  },
+  {
+    "id": "xuanyudaopao",
+    "name": "玄羽道袍",
+    "slot": "护甲",
+    "grade": "B",
+    "mainStat": {
+      "type": "血量",
+      "value": 800,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "速度",
+        "value": 8,
+        "format": "flat"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "B"
+      },
+      {
+        "label": "属性",
+        "value": "800血 8速度"
+      }
+    ],
+    "tag": "B·800血·8速度"
+  },
+  {
+    "id": "xiaoyaoshan",
+    "name": "逍遥衫",
+    "slot": "护甲",
+    "grade": "B",
+    "mainStat": {
+      "type": "血量",
+      "value": 820,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "闪避",
+        "value": 6,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "B"
+      }
+    ],
+    "tag": "血量820，闪避6%"
+  },
+  {
+    "id": "wugangjia",
+    "name": "乌钢甲",
+    "slot": "护甲",
+    "grade": "B",
+    "mainStat": {
+      "type": "血量",
+      "value": 900,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "免伤",
+        "value": 7,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "B"
+      }
+    ],
+    "tag": "血量900，免伤7%"
+  },
+  {
+    "id": "zhuquejie",
+    "name": "朱雀戒",
+    "slot": "戒指",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 30,
+      "format": "percent"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 9,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "属性",
+        "value": "30%攻击 9%暴击"
+      }
+    ],
+    "tag": "S·30%攻击 9%暴击"
+  },
+  {
+    "id": "hanyubanzhi",
+    "name": "寒玉扳指",
+    "slot": "戒指",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 20,
+      "format": "percent"
+    },
+    "subStats": [
+      {
+        "type": "速度",
+        "value": 20,
+        "format": "flat"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      }
+    ],
+    "tag": "20%攻击，20速度"
+  },
+  {
+    "id": "senluojie",
+    "name": "森罗戒",
+    "slot": "戒指",
+    "grade": "S",
+    "mainStat": {
+      "type": "攻击",
+      "value": 12,
+      "format": "percent"
+    },
+    "subStats": [
+      {
+        "type": "吸血",
+        "value": 20,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      }
+    ],
+    "tag": "12%攻击，20%吸血"
+  },
+  {
+    "id": "lingxiaojie",
+    "name": "凌霄戒",
+    "slot": "戒指",
+    "grade": "S",
+    "mainStat": {
+      "type": "免伤",
+      "value": 8,
+      "format": "percent"
+    },
+    "subStats": [
+      {
+        "type": "反伤",
+        "value": 18,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      }
+    ],
+    "tag": "8%免伤，18%反伤"
+  },
+  {
+    "id": "xuanyuanjie",
+    "name": "轩辕戒",
+    "slot": "戒指",
+    "grade": "S",
+    "mainStat": {
+      "type": "速度",
+      "value": 12,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "吸血",
+        "value": 16,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      }
+    ],
+    "tag": "12速度，16%吸血"
+  },
+  {
+    "id": "xueyujie",
+    "name": "血玉戒",
+    "slot": "戒指",
+    "grade": "A",
+    "mainStat": {
+      "type": "血量",
+      "value": 420,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "攻击",
+        "value": 135,
+        "format": "flat"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "属性",
+        "value": "血量420 攻击135"
+      }
+    ],
+    "tag": "A·420血量 攻击135"
+  },
+  {
+    "id": "zijinbaojie",
+    "name": "紫金宝戒",
+    "slot": "戒指",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 192,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 6,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "属性",
+        "value": "攻击192，暴击6%"
+      }
+    ],
+    "tag": "A·192攻击·6%暴击"
+  },
+  {
+    "id": "xuanbingjie",
+    "name": "玄冰戒",
+    "slot": "戒指",
+    "grade": "A",
+    "mainStat": {
+      "type": "免伤",
+      "value": 5,
+      "format": "percent"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 2,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "属性",
+        "value": "5减伤 2%暴击"
+      }
+    ],
+    "tag": "A·5%免伤 2%暴击"
+  },
+  {
+    "id": "qingyunjie",
+    "name": "青云戒",
+    "slot": "戒指",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 156,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "速度",
+        "value": 7,
+        "format": "flat"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      }
+    ],
+    "tag": "攻击156，速度7"
+  },
+  {
+    "id": "chixuejie",
+    "name": "赤血戒",
+    "slot": "戒指",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 170,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "吸血",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      }
+    ],
+    "tag": "170攻击，15%吸血"
+  },
+  {
+    "id": "mingbujiezhi",
+    "name": "名捕戒指",
+    "slot": "戒指",
+    "grade": "A",
+    "mainStat": {
+      "type": "血量",
+      "value": 450,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "攻击",
+        "value": 180,
+        "format": "flat"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      }
+    ],
+    "tag": "450血量，180攻击"
+  },
+  {
+    "id": "fengming",
+    "name": "凤鸣",
+    "slot": "戒指",
+    "grade": "A",
+    "mainStat": {
+      "type": "攻击",
+      "value": 15,
+      "format": "percent"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 4,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      }
+    ],
+    "tag": "15%攻击，4%暴击"
+  },
+  {
+    "id": "yubanzhi",
+    "name": "玉扳指",
+    "slot": "戒指",
+    "grade": "B",
+    "mainStat": {
+      "type": "血量",
+      "value": 300,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 3,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "B"
+      },
+      {
+        "label": "属性",
+        "value": "300血 3%暴击"
+      }
+    ],
+    "tag": "B·300血 3%暴击"
+  },
+  {
+    "id": "liangyijie",
+    "name": "两仪戒",
+    "slot": "戒指",
+    "grade": "B",
+    "mainStat": {
+      "type": "攻击",
+      "value": 96,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "速度",
+        "value": 6,
+        "format": "flat"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "B"
+      }
+    ],
+    "tag": "96攻击，6速度"
+  },
+  {
+    "id": "biluojie",
+    "name": "碧螺戒",
+    "slot": "戒指",
+    "grade": "B",
+    "mainStat": {
+      "type": "攻击",
+      "value": 115,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 6,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "B"
+      }
+    ],
+    "tag": "攻击115，暴击6%"
+  },
+  {
+    "id": "xiangsi",
+    "name": "相思",
+    "slot": "戒指",
+    "grade": "B",
+    "mainStat": null,
+    "subStats": [],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "B"
+      }
+    ],
+    "tag": ""
+  },
+  {
+    "id": "miaofajie",
+    "name": "妙法戒",
+    "slot": "戒指",
+    "grade": "B",
+    "mainStat": null,
+    "subStats": [],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "B"
+      }
+    ],
+    "tag": ""
+  },
+  {
+    "id": "baihuhushou",
+    "name": "白虎护手",
+    "slot": "护腕",
+    "grade": "S",
+    "mainStat": {
+      "type": "血量",
+      "value": 45,
+      "format": "percent"
+    },
+    "subStats": [
+      {
+        "type": "格挡",
+        "value": 20,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "属性",
+        "value": "45%气血 20格挡"
+      }
+    ],
+    "tag": "S·45%气血 20%格挡"
+  },
+  {
+    "id": "tianyinwan",
+    "name": "天音腕",
+    "slot": "护腕",
+    "grade": "S",
+    "mainStat": {
+      "type": "血量",
+      "value": 24,
+      "format": "percent"
+    },
+    "subStats": [
+      {
+        "type": "反伤",
+        "value": 10,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      },
+      {
+        "label": "属性",
+        "value": "24%血量 10%反伤"
+      }
+    ],
+    "tag": "S·24%血量 10%反伤"
+  },
+  {
+    "id": "biqilin",
+    "name": "碧麒麟",
+    "slot": "护腕",
+    "grade": "S",
+    "mainStat": {
+      "type": "血量",
+      "value": 30,
+      "format": "percent"
+    },
+    "subStats": [
+      {
+        "type": "免伤",
+        "value": 10,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      }
+    ],
+    "tag": "30%血量，10%免伤"
+  },
+  {
+    "id": "chiguiwang",
+    "name": "赤鬼王",
+    "slot": "护腕",
+    "grade": "S",
+    "mainStat": {
+      "type": "血量",
+      "value": 36,
+      "format": "percent"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "S"
+      }
+    ],
+    "tag": "血量36%，暴击15%"
+  },
+  {
+    "id": "xuantiehushou",
+    "name": "玄铁护手",
+    "slot": "护腕",
+    "grade": "A",
+    "mainStat": {
+      "type": "血量",
+      "value": 330,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "免伤",
+        "value": 8,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      },
+      {
+        "label": "属性",
+        "value": "血量330 免伤8%"
+      }
+    ],
+    "tag": "A·330血量 免伤8%"
+  },
+  {
+    "id": "zijinhushou",
+    "name": "紫金护手",
+    "slot": "护腕",
+    "grade": "A",
+    "mainStat": {
+      "type": "血量",
+      "value": 445,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "格挡",
+        "value": 20,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      }
+    ],
+    "tag": "445血量，20%格挡"
+  },
+  {
+    "id": "qingyunhushou",
+    "name": "青云护手",
+    "slot": "护腕",
+    "grade": "A",
+    "mainStat": {
+      "type": "血量",
+      "value": 386,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "闪避",
+        "value": 5,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      }
+    ],
+    "tag": "386血量，5%闪避"
+  },
+  {
+    "id": "mingbuhuwan",
+    "name": "名捕护腕",
+    "slot": "护腕",
+    "grade": "A",
+    "mainStat": {
+      "type": "血量",
+      "value": 610,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "攻击",
+        "value": 100,
+        "format": "flat"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "A"
+      }
+    ],
+    "tag": "610血量，100攻击"
+  },
+  {
+    "id": "bintiehuwan",
+    "name": "镔铁护腕",
+    "slot": "护腕",
+    "grade": "B",
+    "mainStat": {
+      "type": "攻击",
+      "value": 4,
+      "format": "percent"
+    },
+    "subStats": [
+      {
+        "type": "暴击几率",
+        "value": 3,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "B"
+      },
+      {
+        "label": "属性",
+        "value": "4%攻击 3%暴击"
+      }
+    ],
+    "tag": "B·4%攻击 3%暴击"
+  },
+  {
+    "id": "tanlanghushou",
+    "name": "贪狼护手",
+    "slot": "护腕",
+    "grade": "B",
+    "mainStat": {
+      "type": "血量",
+      "value": 245,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "格挡",
+        "value": 15,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "B"
+      }
+    ],
+    "tag": "245血量，15%格挡"
+  },
+  {
+    "id": "chiwenhushou",
+    "name": "赤纹护手",
+    "slot": "护腕",
+    "grade": "B",
+    "mainStat": {
+      "type": "血量",
+      "value": 300,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "免伤",
+        "value": 5,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": "B"
+      }
+    ],
+    "tag": "300血量，5%免伤"
+  },
+  {
+    "id": "xuanguihuwan",
+    "name": "玄龟护腕",
+    "slot": "护腕",
+    "grade": "",
+    "mainStat": {
+      "type": "血量",
+      "value": 350,
+      "format": "flat"
+    },
+    "subStats": [
+      {
+        "type": "免伤",
+        "value": 4,
+        "format": "percent"
+      }
+    ],
+    "forgeStats": [],
+    "rows": [
+      {
+        "label": "品级",
+        "value": ""
+      },
+      {
+        "label": "属性",
+        "value": "350血 4免伤"
+      }
+    ],
+    "tag": "350血 4%免伤"
   }
 ]

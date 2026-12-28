@@ -114,7 +114,6 @@ class CharacterInfo {
     required this.role,
     required this.hpCoef,
     required this.atkCoef,
-    required this.bio,
     required this.talentId,
     required this.skills,
   });
@@ -124,7 +123,6 @@ class CharacterInfo {
   final String role;
   final double hpCoef;
   final double atkCoef;
-  final String bio;
   final String talentId;
   final List<SkillRef> skills;
 
@@ -136,7 +134,6 @@ class CharacterInfo {
         role: json['role'] as String,
         hpCoef: (json['hpCoef'] as num?)?.toDouble() ?? 0,
         atkCoef: (json['atkCoef'] as num?)?.toDouble() ?? 0,
-        bio: json['bio'] as String? ?? '',
         talentId: json['talentId'] as String? ?? '',
         skills: (json['skills'] as List<dynamic>? ?? const <dynamic>[])
             .map((s) => SkillRef(
@@ -157,10 +154,11 @@ class SkillEntry {
     this.range = '',
     required this.effect,
     required this.obtain,
-    this.defenseBreak = '',
-    this.critRate = '',
-    this.critDamage = '',
     this.breakDodge = '',
+    this.sortCrit = '',
+    this.sortCritDamage = '',
+    this.sortPierceBlock = '',
+    this.sortPierceDodge = '',
     this.effects = const <String>[],
   });
 
@@ -174,14 +172,16 @@ class SkillEntry {
   final String range;
   final String effect;
   final String obtain;
-  /// 破防属性（如「破招」）
-  final String defenseBreak;
-  /// 暴击率（如「10%」）
-  final String critRate;
-  /// 暴击倍率（如「3」）
-  final String critDamage;
   /// 破闪避（无视对方闪避的概率）
   final String breakDodge;
+  /// 暴击率（如「10%」）
+  final String sortCrit;
+  /// 暴击倍率（如「150%」）
+  final String sortCritDamage;
+  /// 破格挡（如「破招」）
+  final String sortPierceBlock;
+  /// 破闪避数值
+  final String sortPierceDodge;
   /// 特殊效果列表，每条为「标题：作用」
   final List<String> effects;
 
@@ -196,10 +196,11 @@ class SkillEntry {
         range: json['range'] as String? ?? '',
         effect: json['effect'] as String,
         obtain: json['obtain'] as String,
-        defenseBreak: json['defenseBreak'] as String? ?? '',
-        critRate: json['critRate'] as String? ?? '',
-        critDamage: json['critDamage'] as String? ?? '',
         breakDodge: json['breakDodge'] as String? ?? '',
+        sortCrit: json['sortCrit'] as String? ?? '',
+        sortCritDamage: json['sortCritDamage'] as String? ?? '',
+        sortPierceBlock: json['sortPierceBlock'] as String? ?? '',
+        sortPierceDodge: json['sortPierceDodge'] as String? ?? '',
         effects: (json['effects'] as List<dynamic>? ?? const <dynamic>[])
             .cast<String>()
             .toList(),
@@ -444,6 +445,24 @@ class NeigongEntry {
       );
 }
 
+class EquipmentStat {
+  final String type;
+  final num value;
+  final String format;
+
+  const EquipmentStat({
+    required this.type,
+    required this.value,
+    required this.format,
+  });
+
+  factory EquipmentStat.fromJson(Map<String, dynamic> json) => EquipmentStat(
+        type: json['type'] as String,
+        value: json['value'] as num,
+        format: json['format'] as String? ?? 'flat',
+      );
+}
+
 class EquipmentEntry {
   const EquipmentEntry({
     required this.id,
@@ -451,6 +470,9 @@ class EquipmentEntry {
     required this.slot,
     this.grade = '',
     this.tag = '',
+    this.mainStat,
+    this.subStats = const <EquipmentStat>[],
+    this.forgeStats = const <EquipmentStat>[],
     required this.rows,
   });
 
@@ -459,6 +481,9 @@ class EquipmentEntry {
   final String slot;
   final String grade;
   final String tag;
+  final EquipmentStat? mainStat;
+  final List<EquipmentStat> subStats;
+  final List<EquipmentStat> forgeStats;
   final List<(String, String)> rows;
 
   factory EquipmentEntry.fromJson(Map<String, dynamic> json) =>
@@ -468,6 +493,15 @@ class EquipmentEntry {
         slot: json['slot'] as String? ?? '其他',
         grade: json['grade'] as String? ?? '',
         tag: json['tag'] as String? ?? '',
+        mainStat: json['mainStat'] == null
+            ? null
+            : EquipmentStat.fromJson(json['mainStat'] as Map<String, dynamic>),
+        subStats: (json['subStats'] as List<dynamic>? ?? const <dynamic>[])
+            .map((e) => EquipmentStat.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        forgeStats: (json['forgeStats'] as List<dynamic>? ?? const <dynamic>[])
+            .map((e) => EquipmentStat.fromJson(e as Map<String, dynamic>))
+            .toList(),
         rows: (json['rows'] as List<dynamic>? ?? const <dynamic>[])
             .map((r) => (
                   r['label'] as String,
@@ -881,7 +915,7 @@ class MapEntry {
     required this.desc,
     required this.location,
     this.materials = '',
-    this.effects = const <String>[],
+    this.effects = const <(String, String)>[],
   });
 
   final String id;
@@ -891,7 +925,7 @@ class MapEntry {
   final String desc;
   final String location;
   final String materials;
-  final List<String> effects;
+  final List<(String, String)> effects;
 
   factory MapEntry.fromJson(Map<String, dynamic> json) {
     final desc = json['desc'] as String? ?? '';
@@ -908,16 +942,19 @@ class MapEntry {
       location = rawLocation?.toString() ?? '';
     }
     final parsedEffects = (json['effects'] as List<dynamic>? ?? const <dynamic>[])
-        .cast<String>()
+        .map((e) => e is Map<String, dynamic>
+            ? (e['label'] as String? ?? '', e['value'] as String? ?? '')
+            : ('', (e ?? '').toString()))
+        .where((pair) => pair.$1.isNotEmpty || pair.$2.isNotEmpty)
         .toList();
     // 兼容旧数据：无 effects 时用 desc（再空则用 location）补一条介绍。
-    final effectiveEffects = <String>[];
+    final effectiveEffects = <(String, String)>[];
     if (parsedEffects.isNotEmpty) {
       effectiveEffects.addAll(parsedEffects);
     } else if (desc.isNotEmpty) {
-      effectiveEffects.add(desc);
+      effectiveEffects.add(('描述', desc));
     } else if (location.isNotEmpty) {
-      effectiveEffects.add(location);
+      effectiveEffects.add(('位置', location));
     }
     return MapEntry(
       id: json['id'] as String,

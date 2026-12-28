@@ -88,8 +88,8 @@ class MapEntryCard extends StatelessWidget {
       if (entry.location.isNotEmpty) ('位置', entry.location),
       if (entry.desc.isNotEmpty) ('描述', entry.desc),
       if (entry.materials.isNotEmpty) ('材料', entry.materials),
-      for (var i = 0; i < entry.effects.length; i++)
-        ('效果${i + 1}', entry.effects[i]),
+      for (final (label, value) in entry.effects)
+        (label, value),
     ];
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
