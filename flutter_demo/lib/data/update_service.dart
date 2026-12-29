@@ -34,8 +34,14 @@ class DataUpdateService {
       final dir = await _cacheDir();
       if (dir == null) return (false, '本地存储不可用');
       final prefs = await SharedPreferences.getInstance();
-      final remote = await _fetchRemoteManifest();
-      if (remote == null) return (false, '网络不可用，检查更新失败');
+      final fetched = await _fetchRemoteManifest();
+      if (fetched == null) {
+        return (false, '网络不可用，检查更新失败');
+      }
+      if (fetched.missing) {
+        return (false, '远端更新清单不存在，请先发布数据到 $branch 分支');
+      }
+      final remote = fetched.manifest!;
       final localVersion = prefs.getInt(_versionKey) ?? 0;
       if (remote.version <= localVersion) {
         if (localVersion > 0) encCacheDir = dir;
@@ -87,49 +93,66 @@ class DataUpdateService {
     }
   }
 
-  static Future<_RemoteManifest?> _fetchRemoteManifest() async {
-    for (final url in [_jsDelivr('remote-manifest.json'), _raw('remote-manifest.json')]) {
-      final body = await _download(url);
+  static Future<_RemoteFetch?> _fetchRemoteManifest() async {
+    var saw404 = false;
+    for (final url in [
+      _jsDelivr('remote-manifest.json'),
+      _raw('remote-manifest.json'),
+    ]) {
+      final (status, body) = await _downloadWithStatus(url);
+      if (status == 404) {
+        saw404 = true;
+        continue;
+      }
       if (body == null) continue;
       try {
         final json = jsonDecode(utf8.decode(body)) as Map<String, dynamic>;
         final version = json['version'];
         final files = json['files'];
-        if (version is! int || files is! Map) return null;
+        if (version is! int || files is! Map) return const _RemoteFetch();
         final hashes = <String, String>{};
         for (final e in files.entries) {
           final v = e.value;
-          if (e.key is! String || v is! String || v.length != 64) return null;
+          if (e.key is! String || v is! String || v.length != 64) {
+            return const _RemoteFetch();
+          }
           hashes[e.key as String] = v;
         }
-        return _RemoteManifest(version, hashes);
+        return _RemoteFetch(
+            manifest: _RemoteManifest(version, hashes));
       } catch (_) {
-        return null;
+        return const _RemoteFetch();
       }
     }
-    return null;
+    // 两个源都返回 404：清单尚未发布；其余视为网络故障
+    return saw404 ? const _RemoteFetch(missing: true) : null;
   }
 
-  static Future<Uint8List?> _download(String url) async {
+  static Future<(int?, Uint8List?)> _downloadWithStatus(String url) async {
     try {
       final client = HttpClient();
       client.connectionTimeout = _timeout;
       final req = await client.getUrl(Uri.parse(url));
       final res = await req.close().timeout(_timeout);
-      if (res.statusCode != 200) {
+      final status = res.statusCode;
+      if (status != 200) {
         await res.drain<void>();
         client.close();
-        return null;
+        return (status, null);
       }
       final builder = BytesBuilder();
       await for (final chunk in res) {
         builder.add(chunk);
       }
       client.close();
-      return builder.takeBytes();
+      return (status, builder.takeBytes());
     } catch (_) {
-      return null;
+      return (null, null);
     }
+  }
+
+  static Future<Uint8List?> _download(String url) async {
+    return (await _downloadWithStatus(url)).$2;
   }
 
   static String _sha256Hex(List<int> bytes) =>
@@ -140,4 +163,11 @@ class _RemoteManifest {
   final int version;
   final Map<String, String> files;
   const _RemoteManifest(this.version, this.files);
+}
+
+/// 远端清单拉取结果：manifest 为空且 missing 为 true 表示清单尚未发布。
+class _RemoteFetch {
+  final _RemoteManifest? manifest;
+  final bool missing;
+  const _RemoteFetch({this.manifest, this.missing = false});
 }

@@ -18,16 +18,23 @@ class AppUpdateManager {
   static const _apiUrl =
       'https://api.github.com/repos/$owner/$repo/releases/latest';
 
-  static Future<AppRelease?> fetchLatest() async {
-    final body = await _get(_apiUrl, headers: {
+  /// 拉取最新 Release。返回 [AppRelease?，错误码?]：
+  /// 错误码 'missing' 表示仓库还没有任何 Release，null 表示网络故障。
+  static Future<(AppRelease?, String?)> fetchLatestDetailed() async {
+    final (status, body) = await _getBytesWithStatus(_apiUrl, headers: {
       'Accept': 'application/vnd.github+json',
       'User-Agent': 'manual_turbid',
     });
-    if (body == null) return null;
+    if (status == 404) return (null, 'missing');
+    if (body == null) return (null, null);
     try {
-      return AppRelease.fromJson(jsonDecode(body) as Map<String, dynamic>);
+      return (
+        AppRelease.fromJson(
+            jsonDecode(utf8.decode(body)) as Map<String, dynamic>),
+        null,
+      );
     } catch (_) {
-      return null;
+      return (null, null);
     }
   }
 
@@ -95,7 +102,7 @@ class AppUpdateManager {
     }
   }
 
-  static Future<Uint8List?> _getBytes(String url,
+  static Future<(int?, Uint8List?)> _getBytesWithStatus(String url,
       {Map<String, String> headers = const {}}) async {
     try {
       final client = HttpClient();
@@ -103,26 +110,21 @@ class AppUpdateManager {
       final req = await client.getUrl(Uri.parse(url));
       headers.forEach(req.headers.set);
       final res = await req.close().timeout(_timeout);
-      if (res.statusCode != 200) {
+      final status = res.statusCode;
+      if (status != 200) {
         await res.drain<void>();
         client.close();
-        return null;
+        return (status, null);
       }
       final builder = BytesBuilder();
       await for (final chunk in res) {
         builder.add(chunk);
       }
       client.close();
-      return builder.takeBytes();
+      return (status, builder.takeBytes());
     } catch (_) {
-      return null;
+      return (null, null);
     }
-  }
-
-  static Future<String?> _get(String url,
-      {Map<String, String> headers = const {}}) async {
-    final bytes = await _getBytes(url, headers: headers);
-    return bytes == null ? null : utf8.decode(bytes);
   }
 
   /// 语义化版本比较：v1 大于 v2 返回 1，小于返回 -1，相等返回 0。

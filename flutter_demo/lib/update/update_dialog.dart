@@ -10,11 +10,15 @@ Future<void> checkAndShowUpdate(
   bool manual = false,
 }) async {
   final messenger = ScaffoldMessenger.of(context);
-  final release = await AppUpdateManager.fetchLatest();
-  if (release == null || release.tagName.isEmpty) {
+  final (release, error) = await AppUpdateManager.fetchLatestDetailed();
+  if (release == null) {
     if (manual) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('网络不可用，检查更新失败')),
+        SnackBar(
+          content: Text(error == 'missing'
+              ? '仓库还没有发布任何 Release'
+              : '网络不可用，检查更新失败'),
+        ),
       );
     }
     return;
