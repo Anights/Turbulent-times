@@ -210,7 +210,7 @@ class SkillDetailPage extends StatelessWidget {
                       TableRow(
                         children: [
                           _statCellBox('吸血', '-', false),
-                          _statCellBox('破闪避', skill.breakDodge.isEmpty ? '-' : skill.breakDodge, false),
+                          _statCellBox('破闪避', skill.sortPierceDodge.isEmpty ? '-' : skill.sortPierceDodge, false),
                           _statCellBox('破格挡', skill.sortPierceBlock.isEmpty ? '-' : skill.sortPierceBlock, false),
                         ],
                       ),

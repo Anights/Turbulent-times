@@ -1241,7 +1241,8 @@ class _CompendiumPageState extends State<CompendiumPage> {
       id: 'neigong:${entry.id}',
       name: entry.name,
       badge: entry.grade.isEmpty ? null : entry.grade,
-      summary: entry.rows.firstOrNull?.$2 ?? '',
+      summary:
+          '${entry.grade.isEmpty ? '?' : entry.grade} · 免伤 ${entry.sortDamageReduction}% · 血量 ${entry.sortHp}% · 攻击 ${entry.sortAtk}%',
       rows: entry.effectRows,
     );
   }
@@ -1251,7 +1252,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
       id: 'equipment:${entry.id}',
       name: entry.name,
       badge: entry.grade.isEmpty ? null : entry.grade,
-      summary: entry.tag,
+      summary: entry.statTag,
       rows: entry.rows,
     );
   }
@@ -1261,7 +1262,7 @@ class _CompendiumPageState extends State<CompendiumPage> {
       id: 'craft:${entry.id}',
       name: entry.name,
       badge: null,
-      summary: entry.rows.firstOrNull?.$2 ?? '',
+      summary: '${entry.scope} · 上限 ${entry.levelCap} 级',
       rows: entry.rows,
     );
   }

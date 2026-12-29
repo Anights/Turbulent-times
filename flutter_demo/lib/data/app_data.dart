@@ -154,11 +154,10 @@ class SkillEntry {
     this.range = '',
     required this.effect,
     required this.obtain,
-    this.breakDodge = '',
-    this.sortCrit = '',
-    this.sortCritDamage = '',
     this.sortPierceBlock = '',
     this.sortPierceDodge = '',
+    this.sortCrit = '',
+    this.sortCritDamage = '',
     this.effects = const <String>[],
   });
 
@@ -172,15 +171,13 @@ class SkillEntry {
   final String range;
   final String effect;
   final String obtain;
-  /// 破闪避（无视对方闪避的概率）
-  final String breakDodge;
   /// 暴击率（如「10%」）
   final String sortCrit;
   /// 暴击倍率（如「150%」）
   final String sortCritDamage;
   /// 破格挡（如「破招」）
   final String sortPierceBlock;
-  /// 破闪避数值
+  /// 破闪避（无视对方闪避的概率）
   final String sortPierceDodge;
   /// 特殊效果列表，每条为「标题：作用」
   final List<String> effects;
@@ -196,7 +193,6 @@ class SkillEntry {
         range: json['range'] as String? ?? '',
         effect: json['effect'] as String,
         obtain: json['obtain'] as String,
-        breakDodge: json['breakDodge'] as String? ?? '',
         sortCrit: json['sortCrit'] as String? ?? '',
         sortCritDamage: json['sortCritDamage'] as String? ?? '',
         sortPierceBlock: json['sortPierceBlock'] as String? ?? '',
@@ -461,6 +457,8 @@ class EquipmentStat {
         value: json['value'] as num,
         format: json['format'] as String? ?? 'flat',
       );
+
+  String get display => format == 'percent' ? '$value%$type' : '$value$type';
 }
 
 class EquipmentEntry {
@@ -469,7 +467,6 @@ class EquipmentEntry {
     required this.name,
     required this.slot,
     this.grade = '',
-    this.tag = '',
     this.mainStat,
     this.subStats = const <EquipmentStat>[],
     this.forgeStats = const <EquipmentStat>[],
@@ -480,11 +477,16 @@ class EquipmentEntry {
   final String name;
   final String slot;
   final String grade;
-  final String tag;
   final EquipmentStat? mainStat;
   final List<EquipmentStat> subStats;
   final List<EquipmentStat> forgeStats;
   final List<(String, String)> rows;
+
+  String get statTag => [
+        if (grade.isNotEmpty) grade,
+        if (mainStat != null) mainStat!.display,
+        ...subStats.map((s) => s.display),
+      ].join('·');
 
   factory EquipmentEntry.fromJson(Map<String, dynamic> json) =>
       EquipmentEntry(
@@ -492,7 +494,6 @@ class EquipmentEntry {
         name: json['name'] as String,
         slot: json['slot'] as String? ?? '其他',
         grade: json['grade'] as String? ?? '',
-        tag: json['tag'] as String? ?? '',
         mainStat: json['mainStat'] == null
             ? null
             : EquipmentStat.fromJson(json['mainStat'] as Map<String, dynamic>),
@@ -568,16 +569,22 @@ class CraftEntry {
   const CraftEntry({
     required this.id,
     required this.name,
+    required this.levelCap,
+    required this.scope,
     required this.rows,
   });
 
   final String id;
   final String name;
+  final String levelCap;
+  final String scope;
   final List<(String, String)> rows;
 
   factory CraftEntry.fromJson(Map<String, dynamic> json) => CraftEntry(
         id: json['id'] as String,
         name: json['name'] as String,
+        levelCap: json['levelCap'] as String? ?? '',
+        scope: json['scope'] as String? ?? '',
         rows: (json['rows'] as List<dynamic>? ?? const <dynamic>[])
             .map((r) => (
                   r['label'] as String,
