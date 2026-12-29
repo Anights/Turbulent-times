@@ -13,4 +13,4 @@ const s0 = 'JH-MANUAL-AS';
 
 const s1 = 'SET-SEED-7f3c';
 
-const manifestHmacHex = '440bee13c53680fff70de5e90c48d5940abea9c6b3d5736e270f39efc1d5ce30';
+const manifestHmacHex = 'a55826599aba6b5845b1b021a39587fdc35c131379fa326db07db331e91234e9';

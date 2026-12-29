@@ -4,7 +4,8 @@ import 'dart:async';
 import 'data/app_data.dart';
 import 'data/favorites.dart';
 import 'data/titles_store.dart';
-import 'data/update_service.dart';
+// 数据热更新暂时禁用（见 ToDone.md），恢复时取消此导入与 initState 中的静默检查
+// import 'data/update_service.dart';
 import 'data/collection_store.dart';
 import 'pages/compendium_page.dart';
 
@@ -13,6 +14,7 @@ import 'pages/guide_directory_page.dart';
 import 'pages/home_page.dart';
 import 'pages/map_page.dart';
 import 'ui/theme.dart';
+import 'update/update_dialog.dart';
 
 void main() {
   runApp(const BootstrapApp());
@@ -47,9 +49,9 @@ class _RootLoaderState extends State<RootLoader> {
   void initState() {
     super.initState();
     _future = _load();
-    // 启动后延迟静默检查数据更新，下载结果在下次启动生效
-    unawaited(Future<void>.delayed(const Duration(seconds: 3))
-        .then((_) => DataUpdateService.silentInit()));
+    // 数据热更新静默检查暂时禁用（入口已隐藏，见 ToDone.md）；恢复时取消下行注释
+    // unawaited(Future<void>.delayed(const Duration(seconds: 3))
+    //     .then((_) => DataUpdateService.silentInit()));
   }
 
   Future<(AppData, FavoritesStore, TitlesStore, CollectionStore)>
@@ -113,6 +115,17 @@ class _RootShellState extends State<RootShell> {
   int _index = 0;
   String _compendiumCategory = '角色';
   String? _compendiumExpandedId;
+
+  @override
+  void initState() {
+    super.initState();
+    // 冷启动延迟数秒后静默检查 App 更新；仅 initState 执行一次，
+    // 从后台切回（热启动）不会重新触发
+    Future<void>.delayed(const Duration(seconds: 5)).then((_) {
+      if (!mounted) return;
+      checkAndShowUpdate(context);
+    });
+  }
 
   void _openCompendium(String category, {String? expandId}) {
     setState(() {

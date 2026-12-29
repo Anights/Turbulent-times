@@ -144,9 +144,12 @@ GitHub Releases 打 Release          GET api.github.com/repos/.../releases/lates
 
 **要点：**
 
-1. **版本对比**：语义化比较（major.minor.patch），tag 统一 `v` 开头，比较前去掉前缀；`[force]` 标记使弹窗不可关闭、不能忽略。
-2. **「忽略此版本」**：用 `shared_preferences` 存被忽略的 tag；强制更新无视忽略设置。
-3. **安装流程**：APK 下载到应用临时目录 → `MainActivity.kt` 的 MethodChannel（`manual.turbid/install`）→ `FileProvider` 提供 URI → 系统安装器；需要 `REQUEST_INSTALL_PACKAGES` 权限与 `res/xml/file_paths.xml` 配置（均已在 Manifest 配好）。
+1. **自动检测时机**：冷启动（RootShell `initState`）延迟 5 秒静默检测一次，
+   有新版才弹窗；从后台切回的热启动不会重复检测。手动入口仍在主页按钮。
+2. **版本对比**：语义化比较（major.minor.patch），tag 统一 `v` 开头，比较前去掉前缀；`[force]` 标记使弹窗不可关闭、不能忽略。
+3. **「忽略此版本」**：用 `shared_preferences` 存被忽略的 tag；强制更新无视忽略设置。
+4. **安装流程**：APK 下载到应用临时目录 → `MainActivity.kt` 的 MethodChannel（`manual.turbid/install`）→ `FileProvider` 提供 URI → 系统安装器；需要 `REQUEST_INSTALL_PACKAGES` 权限与 `res/xml/file_paths.xml` 配置（均已在 Manifest 配好）。
+5. **仅 Android**：本项目不走 App Store，无 iOS 跳转逻辑。
 4. **仅 Android**：本项目不走 App Store，无 iOS 跳转逻辑。
 
 ### 3.2 发布流程

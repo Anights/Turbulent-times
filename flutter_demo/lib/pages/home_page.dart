@@ -27,10 +27,12 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  // ignore: unused_field
   String _syncStatus = '数据已是最新';
   bool _checking = false;
   Timer? _copyCooldown;
 
+  // ignore: unused_element
   Future<void> _checkUpdate() async {
     if (_checking) return;
     setState(() {
@@ -243,27 +245,28 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    OutlinedButton(
-                      onPressed: _checking ? null : _checkUpdate,
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: primary,
-                        side: const BorderSide(color: primary, width: 1.2),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 8,
-                        ),
-                        minimumSize: const Size(0, 0),
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      ),
-                      child: const Text(
-                        '检查数据更新',
-                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-                      ),
-                    ),
+                    // 数据更新入口暂时隐藏：逻辑保留（_checkUpdate），需要时恢复此按钮
+                    // const SizedBox(width: 12),
+                    // OutlinedButton(
+                    //   onPressed: _checking ? null : _checkUpdate,
+                    //   style: OutlinedButton.styleFrom(
+                    //     foregroundColor: primary,
+                    //     side: const BorderSide(color: primary, width: 1.2),
+                    //     shape: RoundedRectangleBorder(
+                    //       borderRadius: BorderRadius.circular(8),
+                    //     ),
+                    //     padding: const EdgeInsets.symmetric(
+                    //       horizontal: 14,
+                    //       vertical: 8,
+                    //     ),
+                    //     minimumSize: const Size(0, 0),
+                    //     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    //   ),
+                    //   child: const Text(
+                    //     '检查数据更新',
+                    //     style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                    //   ),
+                    // ),
                     const SizedBox(width: 8),
                     OutlinedButton(
                       onPressed: () => checkAndShowUpdate(context, manual: true),
@@ -296,10 +299,11 @@ class _HomePageState extends State<HomePage> {
                         style: const TextStyle(fontSize: 13, color: sub),
                       ),
                     ),
-                    Text(
-                      _syncStatus,
-                      style: const TextStyle(fontSize: 13, color: sub),
-                    ),
+                    // 数据更新状态小字暂时隐藏：逻辑保留（_syncStatus），需要时恢复
+                    // Text(
+                    //   _syncStatus,
+                    //   style: const TextStyle(fontSize: 13, color: sub),
+                    // ),
                   ],
                 ),
               ],
