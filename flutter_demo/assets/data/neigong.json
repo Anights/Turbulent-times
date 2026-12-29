@@ -1951,5 +1951,44 @@
     "sortPierceDodge": null,
     "sortPierceBlock": null,
     "sortCritResist": null
-  }
+  },
+  {
+  "id": "ng-qianzhudaojue",
+  "name": "千铸刀诀",
+  "grade": "S",
+  "内功介绍": "天刀门镇派绝学内功，千锤百炼以躯为刃。九重【傲啸】：受敌主动攻击叠1层（上限3层，持续3回合可刷新），每层每回合回血+5%、吸血+3%；打通任督二脉9重额外+10%暴击伤害。",
+  "effects": [
+    {
+      "label": "千锤锻体",
+      "value": "气血增加34%"
+    },
+    {
+      "label": "百炼锋芒",
+      "value": "攻击增加37%"
+    },
+    {
+      "label": "玄铁罡衣",
+      "value": "吸收16%的伤害"
+    },
+    {
+      "label": "傲啸",
+      "value": "受敌主动攻击叠1层（上限3层，持续3回合可刷新），每层每回合回血+5%、吸血+3%；任督二脉9重+10%暴击伤害"
+    }
+  ],
+  "获取方式": "天刀门",
+  "limited": false,
+  "sortHp": 34,
+  "sortAtk": 37,
+  "sortDamageReduction": 16,
+  "sortSpeed": null,
+  "sortDodge": null,
+  "sortBlock": null,
+  "sortVamp": null,
+  "sortRebound": null,
+  "sortCrit": null,
+  "sortCritDamage": 10,
+  "sortPierceDodge": null,
+  "sortPierceBlock": null,
+  "sortCritResist": null
+}
 ]

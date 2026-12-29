@@ -8,7 +8,7 @@
     "power": 86,
     "speed": 110,
     "range": "随机一个",
-    "effect": "50%几率攻击两人·暴击伤害按200%计算·几率眩晕敌人一回合",
+    "effect": "50%几率攻击两人·暴击率增加15%·几率眩晕敌人一回合",
     "obtain": "汉阳武馆·3200银两",
     "grade": "D",
     "effects": [],
@@ -20,10 +20,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "",
-    "sortCritDamage": "200%",
+    "sortCrit": "15%",
+    "sortCritDamage": "125%",
     "sortPierceDodge": null,
-    "sortPierceBlock": "",
+    "sortPierceBlock": null,
     "sortCritResist": null
   },
   {
@@ -35,7 +35,7 @@
     "power": 91,
     "speed": 115,
     "range": "随机一个",
-    "effect": "几率减速15%·每攻击一次额外附加10%基础伤害",
+    "effect": "无法招架·降低敌人速度15%·每次攻击额外附加10%基础伤害",
     "obtain": "汉阳武馆·3000银两",
     "grade": "D",
     "effects": [],
@@ -47,10 +47,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "",
+    "sortCrit": "10%",
     "sortCritDamage": "125%",
     "sortPierceDodge": null,
-    "sortPierceBlock": "破招",
+    "sortPierceBlock": null,
     "sortCritResist": null
   },
   {
@@ -74,10 +74,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "",
-    "sortCritDamage": "",
-    "sortPierceDodge": null,
-    "sortPierceBlock": "无法招架·无法闪避",
+    "sortCrit": null,
+    "sortCritDamage": "125",
+    "sortPierceDodge": "5%",
+    "sortPierceBlock": "5%",
     "sortCritResist": null
   },
   {
@@ -89,7 +89,7 @@
     "power": 173,
     "speed": 112,
     "range": "随机一个",
-    "effect": "30%几率中毒三回合·运行毒龙心经威力+15%",
+    "effect": "30%几率中毒3回合·搭配毒龙心经威力+15%",
     "obtain": "汉阳毒龙帮宝箱·裴啸云掉落",
     "grade": "C",
     "effects": [],
@@ -101,10 +101,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "",
+    "sortCrit": "10%",
     "sortCritDamage": "125%",
-    "sortPierceDodge": null,
-    "sortPierceBlock": "",
+    "sortPierceDodge": "5%",
+    "sortPierceBlock": "5%",
     "sortCritResist": null
   },
   {
@@ -116,7 +116,7 @@
     "power": 183,
     "speed": 110,
     "range": "随机一个",
-    "effect": "几率减速",
+    "effect": "无法招架·几率减速",
     "obtain": "洛郊徐猛掉落残页",
     "grade": "C",
     "effects": [],
@@ -128,10 +128,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "",
+    "sortCrit": "10%",
     "sortCritDamage": "125%",
-    "sortPierceDodge": null,
-    "sortPierceBlock": "破招",
+    "sortPierceDodge": "5%",
+    "sortPierceBlock": "5%",
     "sortCritResist": null
   },
   {
@@ -143,7 +143,7 @@
     "power": 193,
     "speed": 106,
     "range": "随机一个",
-    "effect": "暴击率+15%·暴击伤害按150%计算·每三回合额外附加50%基础伤害",
+    "effect": "暴击率+15%，暴击伤害+150%·每3回合额外附加人物50%基础伤害",
     "obtain": "圣教笑弥陀、白鹰法王传授·180贡献",
     "grade": "C",
     "effects": [],
@@ -157,8 +157,8 @@
     "sortRebound": null,
     "sortCrit": "15%",
     "sortCritDamage": "150%",
-    "sortPierceDodge": null,
-    "sortPierceBlock": "",
+    "sortPierceDodge": "5%",
+    "sortPierceBlock": "5%",
     "sortCritResist": null
   },
   {
@@ -170,7 +170,7 @@
     "power": 204,
     "speed": 108,
     "range": "随机一个",
-    "effect": "暴击率+15%·暴伤按150%计算·道学加成·20%减速20%(2回合)",
+    "effect": "暴击率+15%，暴击伤害+150%·道学加成·20%几率减速20%(2回合)",
     "obtain": "武当俞莲舟、宋远桥、张真人传授·180贡献",
     "grade": "C",
     "effects": [],
@@ -184,8 +184,8 @@
     "sortRebound": null,
     "sortCrit": "15%",
     "sortCritDamage": "150%",
-    "sortPierceDodge": null,
-    "sortPierceBlock": "",
+    "sortPierceDodge": "5%",
+    "sortPierceBlock": "5%",
     "sortCritResist": null
   },
   {
@@ -197,7 +197,7 @@
     "power": 204,
     "speed": 115,
     "range": "随机一个",
-    "effect": "20%减速15%·每三回合额外附加15%基础伤害",
+    "effect": "20%几率减速15%·每三回合额外附加15%基础伤害",
     "obtain": "少林旃檀/降龙罗汉、玄痛、玄苦传授·200功德",
     "grade": "C",
     "effects": [],
@@ -211,8 +211,8 @@
     "sortRebound": null,
     "sortCrit": "",
     "sortCritDamage": "125%",
-    "sortPierceDodge": null,
-    "sortPierceBlock": "破招",
+    "sortPierceDodge": "5%",
+    "sortPierceBlock": "5%",
     "sortCritResist": null
   },
   {
@@ -238,8 +238,8 @@
     "sortRebound": null,
     "sortCrit": "20%",
     "sortCritDamage": "125%",
-    "sortPierceDodge": null,
-    "sortPierceBlock": "",
+    "sortPierceDodge": "5%",
+    "sortPierceBlock": "5%",
     "sortCritResist": null
   },
   {
@@ -251,7 +251,7 @@
     "power": 357,
     "speed": 114,
     "range": "随机一个",
-    "effect": "20%几率眩晕一回合",
+    "effect": "20%几率眩晕1回合",
     "obtain": "少林旃檀罗汉、玄痛传授·500功德·100佛法(前置:罗汉拳)",
     "grade": "B",
     "effects": [],
@@ -265,8 +265,8 @@
     "sortRebound": null,
     "sortCrit": "",
     "sortCritDamage": "",
-    "sortPierceDodge": null,
-    "sortPierceBlock": "破招",
+    "sortPierceDodge": "5%",
+    "sortPierceBlock": "5%",
     "sortCritResist": null
   },
   {
@@ -293,7 +293,7 @@
     "sortCrit": "",
     "sortCritDamage": "125%",
     "sortPierceDodge": null,
-    "sortPierceBlock": "破闪",
+    "sortPierceBlock": null,
     "sortCritResist": null
   },
   {
@@ -319,7 +319,7 @@
     "sortRebound": null,
     "sortCrit": "",
     "sortCritDamage": "125%",
-    "sortPierceDodge": null,
+    "sortPierceDodge": "",
     "sortPierceBlock": "",
     "sortCritResist": null
   },
@@ -413,7 +413,7 @@
     "power": 397,
     "speed": 110,
     "range": "随机一个",
-    "effect": "25%减速15%(2回合)",
+    "effect": "25%几率减速15%(2回合)",
     "obtain": "圣教笑弥陀、白鹰法王传授·500贡献(前置:霹雳拳)",
     "grade": "B",
     "effects": [],
@@ -425,10 +425,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "",
+    "sortCrit": "10%",
     "sortCritDamage": "150%",
-    "sortPierceDodge": null,
-    "sortPierceBlock": "破招",
+    "sortPierceDodge": "10%",
+    "sortPierceBlock": "10%",
     "sortCritResist": null
   },
   {
@@ -454,8 +454,8 @@
     "sortRebound": null,
     "sortCrit": "20%",
     "sortCritDamage": "125%",
-    "sortPierceDodge": null,
-    "sortPierceBlock": "破招",
+    "sortPierceDodge": "10%",
+    "sortPierceBlock": "10%",
     "sortCritResist": null
   },
   {
@@ -482,7 +482,7 @@
     "sortCrit": "",
     "sortCritDamage": "150%",
     "sortPierceDodge": null,
-    "sortPierceBlock": "破招",
+    "sortPierceBlock": "",
     "sortCritResist": null
   },
   {
@@ -671,7 +671,7 @@
     "sortCrit": "",
     "sortCritDamage": "175%",
     "sortPierceDodge": null,
-    "sortPierceBlock": "破闪",
+    "sortPierceBlock": "",
     "sortCritResist": null
   },
   {
@@ -737,7 +737,7 @@
     "power": 683,
     "speed": 104,
     "range": "随机一个",
-    "effect": "12%降低敌人16%攻击(3回合)·每次攻击额外附加10%武器伤害",
+    "effect": "12%几率降低敌人16%攻击(3回合)·每次攻击额外附加10%武器伤害",
     "obtain": "圣教白鹰法王传授·1500贡献(前置:大风云掌)",
     "grade": "A",
     "effects": [],
@@ -749,10 +749,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "",
+    "sortCrit": "5%",
     "sortCritDamage": "150%",
-    "sortPierceDodge": null,
-    "sortPierceBlock": "无法招架·无法闪避",
+    "sortPierceDodge": "15%",
+    "sortPierceBlock": "15%",
     "sortCritResist": null
   },
   {
@@ -764,7 +764,7 @@
     "power": 714,
     "speed": 108,
     "range": "相邻两个",
-    "effect": "暴击率+10%·暴伤按150%计算·20%降低10%气血与速度·拳劲越强威力越大",
+    "effect": "暴击率+10%·20%几率降低10%气血与速度（2回合）·拳劲越强威力越大",
     "obtain": "圣教笑弥陀传授·1500贡献(前置:大风云掌)",
     "grade": "A",
     "effects": [],
@@ -776,10 +776,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "10%",
+    "sortCrit": "15%",
     "sortCritDamage": "150%",
-    "sortPierceDodge": null,
-    "sortPierceBlock": "",
+    "sortPierceDodge": "15%",
+    "sortPierceBlock": "15%",
     "sortCritResist": null
   },
   {
@@ -872,7 +872,7 @@
     "power": 387,
     "speed": 106,
     "range": "随机一个",
-    "effect": "运行毒龙心经威力+20%·30%流血(3回合)·几率攻击两人",
+    "effect": "搭配毒龙心经威力+20%·30%几率造成流血(3回合)·几率攻击两人",
     "obtain": "裴惊天支线(1本)",
     "grade": "B",
     "effects": [],
@@ -884,10 +884,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "",
+    "sortCrit": "8%",
     "sortCritDamage": "125%",
-    "sortPierceDodge": null,
-    "sortPierceBlock": "",
+    "sortPierceDodge": "10%",
+    "sortPierceBlock": "10%",
     "sortCritResist": null
   },
   {
@@ -968,7 +968,7 @@
     "sortCrit": "",
     "sortCritDamage": "175%",
     "sortPierceDodge": null,
-    "sortPierceBlock": "破闪",
+    "sortPierceBlock": "",
     "sortCritResist": null
   },
   {
@@ -1049,10 +1049,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "15.00%",
+    "sortCrit": "15%",
     "sortCritDamage": "200%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -1079,10 +1079,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "10.00%",
+    "sortCrit": "10%",
     "sortCritDamage": "175%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -1110,10 +1110,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "15.00%",
+    "sortCrit": "15%",
     "sortCritDamage": "200%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -1141,10 +1141,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "5.00%",
+    "sortCrit": "5%",
     "sortCritDamage": "150%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -1174,8 +1174,8 @@
     "sortRebound": null,
     "sortCrit": "10%",
     "sortCritDamage": "180%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -1203,10 +1203,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "7.00%",
+    "sortCrit": "7%",
     "sortCritDamage": "150%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -1234,10 +1234,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "6.00%",
+    "sortCrit": "6%",
     "sortCritDamage": "100%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -1264,10 +1264,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "10.00%",
+    "sortCrit": "10%",
     "sortCritDamage": "300%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -1295,10 +1295,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "5.00%",
+    "sortCrit": "5%",
     "sortCritDamage": "150%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -1326,10 +1326,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "5.00%",
+    "sortCrit": "5%",
     "sortCritDamage": "180%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -1383,7 +1383,7 @@
     "sortCrit": "",
     "sortCritDamage": "150%",
     "sortPierceDodge": null,
-    "sortPierceBlock": "破闪",
+    "sortPierceBlock": "",
     "sortCritResist": null
   },
   {
@@ -1410,7 +1410,7 @@
     "sortCrit": "提升",
     "sortCritDamage": "150%",
     "sortPierceDodge": null,
-    "sortPierceBlock": "破闪",
+    "sortPierceBlock": "",
     "sortCritResist": null
   },
   {
@@ -1572,7 +1572,7 @@
     "sortCrit": "",
     "sortCritDamage": "150%",
     "sortPierceDodge": null,
-    "sortPierceBlock": "破闪",
+    "sortPierceBlock": "",
     "sortCritResist": null
   },
   {
@@ -1680,7 +1680,7 @@
     "sortCrit": "",
     "sortCritDamage": "150%",
     "sortPierceDodge": null,
-    "sortPierceBlock": "破闪",
+    "sortPierceBlock": "",
     "sortCritResist": null
   },
   {
@@ -1815,7 +1815,7 @@
     "sortCrit": "",
     "sortCritDamage": "150%",
     "sortPierceDodge": null,
-    "sortPierceBlock": "破闪",
+    "sortPierceBlock": "",
     "sortCritResist": null
   },
   {
@@ -1950,7 +1950,7 @@
     "sortCrit": "",
     "sortCritDamage": "150%",
     "sortPierceDodge": null,
-    "sortPierceBlock": "破闪",
+    "sortPierceBlock": "",
     "sortCritResist": null
   },
   {
@@ -2031,7 +2031,7 @@
     "sortCrit": "",
     "sortCritDamage": "150%",
     "sortPierceDodge": null,
-    "sortPierceBlock": "破闪",
+    "sortPierceBlock": "",
     "sortCritResist": null
   },
   {
@@ -2166,7 +2166,7 @@
     "sortCrit": "",
     "sortCritDamage": "150%",
     "sortPierceDodge": null,
-    "sortPierceBlock": "破闪",
+    "sortPierceBlock": "",
     "sortCritResist": null
   },
   {
@@ -2275,10 +2275,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "15.00%",
-    "sortCritDamage": "200.00%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortCrit": "15%",
+    "sortCritDamage": "200%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -2306,10 +2306,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "5.00%",
+    "sortCrit": "5%",
     "sortCritDamage": "200%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -2337,10 +2337,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "10.00%",
+    "sortCrit": "10%",
     "sortCritDamage": "200%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -2368,10 +2368,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "4.00%",
+    "sortCrit": "4%",
     "sortCritDamage": "220%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -2695,7 +2695,7 @@
     "sortCrit": "",
     "sortCritDamage": "200%",
     "sortPierceDodge": null,
-    "sortPierceBlock": "破闪",
+    "sortPierceBlock": "",
     "sortCritResist": null
   },
   {
@@ -2911,7 +2911,7 @@
     "sortCrit": "",
     "sortCritDamage": "200%",
     "sortPierceDodge": null,
-    "sortPierceBlock": "破闪",
+    "sortPierceBlock": "",
     "sortCritResist": null
   },
   {
@@ -3020,10 +3020,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "10.00%",
+    "sortCrit": "10%",
     "sortCritDamage": "200%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -3051,10 +3051,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "7.00%",
+    "sortCrit": "7%",
     "sortCritDamage": "200%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -3082,10 +3082,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "5.00%",
+    "sortCrit": "5%",
     "sortCritDamage": "300%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -3112,10 +3112,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "3.00%",
+    "sortCrit": "3%",
     "sortCritDamage": "230%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -3209,7 +3209,7 @@
     "speed": 132,
     "range": "随机三个",
     "effect": "孤鹤人归未：10%降敌15%攻与10%格挡，持续2回合 · 独照峨眉峰：枪意如月，30%概率重击敌方5人",
-    "obtain": "",
+    "obtain": "西厂兑换",
     "grade": "A",
     "effects": [],
     "sortHp": null,
@@ -3371,7 +3371,7 @@
     "speed": 132,
     "range": "随机三个",
     "effect": "毒浪滔天：受击触发毒气反击并使攻者中毒2回合 · 白蛇吐信：命中80%使目标中毒掉血2回合",
-    "obtain": "",
+    "obtain": "西厂兑换",
     "grade": "A",
     "effects": [],
     "sortHp": null,
@@ -3398,7 +3398,7 @@
     "speed": 132,
     "range": "随机三个",
     "effect": "獒口夺杖：命中15%概率使目标7%气血流血2回合；缠字诀：命中35%降低目标15%攻击与10%格挡，持续2回合；天下无狗：棒影漫天，45%概率重击敌方5人",
-    "obtain": "",
+    "obtain": "西厂兑换",
     "grade": "S",
     "effects": [
       "獒口夺杖：命中15%概率使目标7%气血流血2回合",
@@ -3413,10 +3413,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "15.00%",
+    "sortCrit": "15%",
     "sortCritDamage": "150%",
-    "sortPierceDodge": "18.00%",
-    "sortPierceBlock": "18.00%",
+    "sortPierceDodge": "18%",
+    "sortPierceBlock": "18%",
     "sortCritResist": null
   },
   {
@@ -3434,7 +3434,7 @@
       "破锋：专破锋刃，20%几率降低敌人攻击40%，持续2回合",
       "破天：这天蔽我，我便破天，每三回合造成一次巨额伤害"
     ],
-    "obtain": "",
+    "obtain": "残页",
     "grade": "S",
     "sortHp": null,
     "sortAtk": null,
@@ -3444,10 +3444,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "5.00%",
+    "sortCrit": "5%",
     "sortCritDamage": "250%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -3465,7 +3465,7 @@
       "绝魂绝命：20%几率在2回合内降低20%气血和10%攻击",
       "玄天一剑：攻击时有10%概率将伤害转化为自己的气血"
     ],
-    "obtain": "",
+    "obtain": "凤鸣山",
     "grade": "S",
     "sortHp": null,
     "sortAtk": null,
@@ -3475,10 +3475,10 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "5.00%",
+    "sortCrit": "5%",
     "sortCritDamage": "200%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
   },
   {
@@ -3496,7 +3496,7 @@
       "如鸷似魅：剑招鬼魅异常，30%几率降低敌人20%的气血，持续2回合",
       "群邪辟易：以剑尖破空，毁灭面前的敌人"
     ],
-    "obtain": "",
+    "obtain": "华山林青文支线任务",
     "grade": "S",
     "sortHp": null,
     "sortAtk": null,
@@ -3506,10 +3506,41 @@
     "sortBlock": null,
     "sortVamp": null,
     "sortRebound": null,
-    "sortCrit": "15.00%",
+    "sortCrit": "15%",
     "sortCritDamage": "150%",
-    "sortPierceDodge": "20.00%",
-    "sortPierceBlock": "20.00%",
+    "sortPierceDodge": "20%",
+    "sortPierceBlock": "20%",
     "sortCritResist": null
-  }
+  },
+  {
+  "id": "skill-tiandosanshi",
+  "name": "天刀三式",
+  "profession": "刀法",
+  "loneBook": true,
+  "type": "主动",
+  "power": 1428,
+  "speed": 92,
+  "range": "随机两个",
+  "effect": "刀芒裂空：随机横斩2名敌人，自带10%暴击与2.3倍暴伤；9重起30%几率波及随机3名敌人；寒锋蚀骨：6重后有25%几率降低目标7%攻击并流血2回合（每回合-6%气血）；绝命一刀：9重后被主动攻击击杀时，挥出必暴反斩（1.00系数必暴，吃免伤防爆，每场限1次，不连锁）；任督二脉9重替换为+7%暴击率",
+  "obtain": "天刀门",
+  "grade": "S",
+  "effects": [
+    "刀芒裂空：随机横斩2名敌人，自带10%暴击与2.3倍暴伤；9重起30%几率波及随机3名敌人",
+    "寒锋蚀骨：6重后有25%几率降低目标7%攻击并流血2回合（每回合-6%气血）",
+    "绝命一刀：9重后被主动攻击击杀时，挥出必暴反斩（1.00系数必暴，吃免伤防爆，每场限1次，不连锁）；任督二脉9重替换为+7%暴击率"
+  ],
+  "sortHp": null,
+  "sortAtk": null,
+  "sortDamageReduction": null,
+  "sortSpeed": null,
+  "sortDodge": null,
+  "sortBlock": null,
+  "sortVamp": null,
+  "sortRebound": null,
+  "sortCrit": "10%",
+  "sortCritDamage": "230%",
+  "sortPierceDodge": null,
+  "sortPierceBlock": null,
+  "sortCritResist": null
+}
 ]
