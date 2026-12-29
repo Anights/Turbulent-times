@@ -24,8 +24,7 @@ Future<void> checkAndShowUpdate(
     return;
   }
   final local = (await PackageInfo.fromPlatform()).version;
-  if (!await AppUpdateManager.isNewer(release, local) ||
-      await AppUpdateManager.isIgnored(release)) {
+  if (!await AppUpdateManager.isNewer(release, local)) {
     if (manual) {
       messenger.showSnackBar(
         SnackBar(content: Text('已是最新版本（${release.tagName}）')),
@@ -60,20 +59,13 @@ class _UpdateDialog extends StatelessWidget {
       canPop: !release.force,
       child: AlertDialog(
         title: Text('发现新版本 ${release.tagName}'),
-        content: SingleChildScrollView(
-          child: Text(
-            release.body.isEmpty ? '发现新版本，是否更新？' : release.body.replaceAll('[force]', ''),
-          ),
-        ),
+        content: release.body.isEmpty
+            ? const Text('发现新版本，是否更新？')
+            // 更新内容（Release 日志）暂时隐藏不删除，需要时恢复下面一行
+            // : Text(release.body.replaceAll('[force]', ''))
+            : null,
+        contentTextStyle: const TextStyle(fontSize: 16),
         actions: [
-          if (!release.force)
-            TextButton(
-              onPressed: () async {
-                await AppUpdateManager.ignore(release);
-                if (context.mounted) Navigator.pop(context);
-              },
-              child: const Text('忽略此版本'),
-            ),
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: const Text('稍后'),

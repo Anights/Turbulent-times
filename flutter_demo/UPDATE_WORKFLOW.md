@@ -135,8 +135,8 @@ flutter build apk               主页点「检查App更新」
 GitHub Releases 打 Release          GET api.github.com/repos/.../releases/latest
    ├─ tag：v1.0.1（v+语义化版本）        ↓
    ├─ body：更新日志（可含 [force]）     解析 tag_name，与 pubspec version 对比
-   └─ assets：上传 app-release.apk      ├─ 远端 ≤ 本地 或 已被忽略 → 「已是最新」
-                                       └─ 远端 > 本地 → 弹更新窗（日志、忽略、立即更新）
+   └─ assets：上传 app-release.apk      ├─ 远端 ≤ 本地 → 「已是最新」
+                                       └─ 远端 > 本地 → 弹更新窗（立即更新 / 稍后）
                                              ↓ 下载 APK（进度条，临时目录）
                                              ↓ 调起系统安装器（MethodChannel → FileProvider）
                                              ↓ Android 8+ 未授权时先跳「未知应用」设置页
@@ -147,10 +147,10 @@ GitHub Releases 打 Release          GET api.github.com/repos/.../releases/lates
 1. **自动检测时机**：冷启动（RootShell `initState`）延迟 5 秒静默检测一次，
    有新版才弹窗；从后台切回的热启动不会重复检测。手动入口仍在主页按钮。
 2. **版本对比**：语义化比较（major.minor.patch），tag 统一 `v` 开头，比较前去掉前缀；`[force]` 标记使弹窗不可关闭、不能忽略。
-3. **「忽略此版本」**：用 `shared_preferences` 存被忽略的 tag；强制更新无视忽略设置。
-4. **安装流程**：APK 下载到应用临时目录 → `MainActivity.kt` 的 MethodChannel（`manual.turbid/install`）→ `FileProvider` 提供 URI → 系统安装器；需要 `REQUEST_INSTALL_PACKAGES` 权限与 `res/xml/file_paths.xml` 配置（均已在 Manifest 配好）。
+3. **安装流程**：APK 下载到应用临时目录 → `MainActivity.kt` 的 MethodChannel（`manual.turbid/install`）→ `FileProvider` 提供 URI → 系统安装器；需要 `REQUEST_INSTALL_PACKAGES` 权限与 `res/xml/file_paths.xml` 配置（均已在 Manifest 配好）。
 5. **仅 Android**：本项目不走 App Store，无 iOS 跳转逻辑。
-4. **仅 Android**：本项目不走 App Store，无 iOS 跳转逻辑。
+4. **更新弹窗**：正文暂不显示 Release 日志（隐藏不删除），无「忽略此版本」功能；`[force]` 强更时弹窗不可关闭。
+5. **仅 Android**：本项目不走 App Store，无 iOS 跳转逻辑。
 
 ### 3.2 发布流程
 
@@ -179,7 +179,7 @@ flutter build apk --release
 
 | 文件 | 职责 |
 |---|---|
-| `lib/update/update_manager.dart` | Releases API 请求、版本对比、忽略版本、APK 下载（进度回调）、MethodChannel 安装 |
+| `lib/update/update_manager.dart` | Releases API 请求、版本对比、APK 下载（进度回调）、MethodChannel 安装 |
 | `lib/update/update_dialog.dart` | `checkAndShowUpdate()` 入口；更新弹窗与下载进度弹窗 |
 | `android/.../MainActivity.kt` | `installApk` MethodChannel：未知来源授权引导 + FileProvider 调起安装 |
 | `android/.../AndroidManifest.xml` | `REQUEST_INSTALL_PACKAGES` 权限、FileProvider 声明 |
@@ -251,4 +251,3 @@ git push
 | 解密全部失败、回退旧数据 | 密钥被重新生成过（asset_keys.dart 重置） | 恢复密钥或走层 2 重装；今后勿动 asset_keys.dart |
 | 检查更新提示「网络不可用」 | GitHub API 限流（60 次/时/IP）或国内网络波动 | 数据更新有 jsDelivr 双源回退；App 更新检测稍后重试 |
 | 下载完成但无法安装 | 未授予「安装未知应用」权限 | App 会自动跳系统设置页授权后重试 |
-| 忽略版本后不再提示 | 正常行为；强更版本（`[force]`）不受影响 | 清除应用数据或等下一个 tag |

@@ -4,7 +4,6 @@ import 'dart:typed_data';
 
 import 'package:flutter/services.dart' show MethodChannel;
 import 'package:path_provider/path_provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 /// App 整包更新：以 GitHub Releases 作为更新源。
 /// 检测新版本（语义化版本对比）、下载 APK 并调起安装。
@@ -12,7 +11,6 @@ class AppUpdateManager {
   static const owner = 'Anights';
   static const repo = 'Turbulent-times';
 
-  static const _ignoreKey = 'update_ignored_tag';
   static const _timeout = Duration(seconds: 10);
 
   static const _apiUrl =
@@ -42,17 +40,8 @@ class AppUpdateManager {
   static Future<bool> isNewer(AppRelease release, String localVersion) async =>
       _compareVersion(release.version, localVersion) > 0;
 
-  /// 用户是否选择过忽略该版本。强制更新（body 含 [force]）忽略此设置。
-  static Future<bool> isIgnored(AppRelease release) async {
-    if (release.force) return false;
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(_ignoreKey) == release.tagName;
-  }
-
-  static Future<void> ignore(AppRelease release) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_ignoreKey, release.tagName);
-  }
+  /// 用户是否选择过忽略该版本（忽略版本功能已删除，不再生效）。
+  static Future<bool> isIgnored(AppRelease release) async => false;
 
   /// 下载 Release 中第一个 .apk 资产到临时目录，返回本地路径。
   static Future<String?> downloadApk(

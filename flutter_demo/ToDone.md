@@ -32,7 +32,27 @@
 - 注意：重新启用后，之前发布到 ceshi 分支的数据（版本 9）会立即生效；
   发布数据流程见 `UPDATE_WORKFLOW.md`。
 
-## 4. 相关说明
+## 4. 更新弹窗的更新内容提示（已隐藏，2026-12-29）
+
+- 位置：`lib/update/update_dialog.dart` 的 `_UpdateDialog.build`
+- 隐藏内容：弹窗正文中的 Release 更新日志
+  （`release.body.replaceAll('[force]', '')`，已注释）
+- 保留的逻辑：`AppRelease.body` 字段与解析不变，`[force]` 强更标记仍生效；
+  body 为空时显示「发现新版本，是否更新？」
+- **恢复方法**：在 update_dialog.dart 中搜索 `更新内容（Release 日志）暂时隐藏`，
+  取消该行注释。
+
+## 5. 忽略版本功能（已删除，2026-12-29）
+
+- 位置：`lib/update/update_manager.dart`
+- 删除内容：`isIgnored()`、`ignore()` 方法与 `update_ignored_tag`
+  shared_preferences 存储；弹窗中的「忽略此版本」按钮一并删除；
+  检测流程不再检查忽略记录
+- **恢复方法**：在 update_manager.dart 中重新实现忽略逻辑（存 tag 到
+  shared_preferences，检测时比对），并在 update_dialog.dart 的 actions
+  中加回「忽略此版本」按钮（可参考 git 历史）。
+
+## 6. 相关说明
 
 - 数据热更新本身仍在工作：启动 3 秒后静默检查并下载新版数据，
   重启 App 生效；只是用户看不到入口和状态。
