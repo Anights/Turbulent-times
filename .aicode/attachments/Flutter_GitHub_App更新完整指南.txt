@@ -1,0 +1,484 @@
+========================================================
+  Flutter APP 使用 GitHub 作为更新服务器 —— 完整开发指南
+  适用：Android（可下载安装） / iOS（仅提示跳转）
+  版本：v1.0
+========================================================
+
+【目录】
+一、方案原理
+二、GitHub 端配置
+三、Flutter 项目依赖
+四、版本检测核心代码
+五、更新弹窗 UI
+六、下载与安装（Android）
+七、iOS 处理
+八、权限与平台配置
+九、完整集成示例
+十、更新策略建议
+十一、常见问题
+========================================================
+
+
+========================================================
+一、方案原理
+========================================================
+
+GitHub Releases 充当“更新服务器”，APP 主动拉取最新 Release
+信息，与本地版本对比，决定是否更新。
+
+流程：
+  APP 启动/进设置页
+    -> 读取本地版本 (pubspec.yaml version)
+    -> 请求 GitHub Releases/latest API
+    -> 解析 tag_name 与本地版本对比
+    -> 有新版 -> 弹窗 -> 下载 APK -> 安装
+
+优点：免费、稳定、无需自建后端、透明可审计。
+
+GitHub API（获取最新版本）：
+  GET https://api.github.com/repos/{owner}/{repo}/releases/latest
+
+返回关键字段：
+  tag_name            版本号，如 v1.0.1
+  name                版本名称
+  body                更新日志
+  assets[].name       资源文件名，如 app-release.apk
+  assets[].browser_download_url   下载地址
+
+
+========================================================
+二、GitHub 端配置
+========================================================
+
+1. 新建仓库（公开或私有均可，公开最简单）
+   https://github.com/{owner}/{repo}
+
+2. 打 Release（每次发版）：
+   - 进入仓库 -> Releases -> Draft a new release
+   - Tag：v1.0.1（tag 用 v + 语义化版本）
+   - Title：v1.0.1
+   - 描述：写更新日志
+   - 上传 APK 到 Assets（把 app-release.apk 拖进去）
+   - Publish release
+
+3. 约定：
+   - tag 统一用 v 开头，如 v1.0.0、v1.0.1
+   - APK 文件名固定，方便定位，如 app-release.apk
+
+注意：GitHub API 未认证限流 60 次/小时/IP，
+      正常 APP 检测频率完全够用。
+
+
+========================================================
+三、Flutter 项目依赖 (pubspec.yaml)
+========================================================
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dio: ^5.4.0                    # 网络请求
+  package_info_plus: ^8.0.0      # 读取本地版本
+  url_launcher: ^6.2.5           # 打开浏览器/iOS跳商店
+  path_provider: ^2.1.2          # 获取存储路径
+  permission_handler: ^11.3.0    # 权限(Android安装/存储)
+  install_plugin: ^2.1.0         # Android 安装 APK（可选，也可用原生）
+  shared_preferences: ^2.2.3     # 存储“忽略版本”
+
+版本也要写在 pubspec.yaml 顶部：
+  version: 1.0.0+1      # versionName+versionCode
+
+
+========================================================
+四、版本检测核心代码
+========================================================
+
+新建 lib/update/update_model.dart：
+
+--------------------------------------------------------
+class GithubRelease {
+  final String tagName;
+  final String name;
+  final String body;
+  final List<GithubAsset> assets;
+
+  GithubRelease({
+    required this.tagName,
+    required this.name,
+    required this.body,
+    required this.assets,
+  });
+
+  factory GithubRelease.fromJson(Map<String, dynamic> json) {
+    return GithubRelease(
+      tagName: json['tag_name'] ?? '',
+      name: json['name'] ?? '',
+      body: json['body'] ?? '',
+      assets: (json['assets'] as List? ?? [])
+          .map((e) => GithubAsset.fromJson(e))
+          .toList(),
+    );
+  }
+}
+
+class GithubAsset {
+  final String name;
+  final String downloadUrl;
+
+  GithubAsset({required this.name, required this.downloadUrl});
+
+  factory GithubAsset.fromJson(Map<String, dynamic> json) {
+    return GithubAsset(
+      name: json['name'] ?? '',
+      downloadUrl: json['browser_download_url'] ?? '',
+    );
+  }
+}
+--------------------------------------------------------
+
+新建 lib/update/update_manager.dart（检测逻辑）：
+
+--------------------------------------------------------
+import 'package:dio/dio.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'update_model.dart';
+
+class UpdateManager {
+  static const String owner = 'yourname';   // 改成你的
+  static const String repo = 'your-app';    // 改成你的
+  static const String apiUrl =
+      'https://api.github.com/repos/$owner/$repo/releases/latest';
+
+  final Dio _dio = Dio();
+
+  // 获取最新版本信息
+  Future<GithubRelease?> fetchLatest() async {
+    try {
+      final res = await _dio.get(
+        apiUrl,
+        options: Options(headers: {
+          'Accept': 'application/vnd.github+json',
+        }),
+      );
+      if (res.statusCode == 200) {
+        return GithubRelease.fromJson(res.data);
+      }
+    } catch (e) {
+      print('获取版本失败: $e');
+    }
+    return null;
+  }
+
+  // 获取本地版本
+  Future<String> getLocalVersion() async {
+    final info = await PackageInfo.fromPlatform();
+    return info.version; // 如 1.0.0
+  }
+
+  // 版本对比：远程 > 本地 返回 true
+  Future<bool> isNeedUpdate(GithubRelease release) async {
+    final local = await getLocalVersion();
+    final remote = release.tagName.replaceFirst('v', '');
+    return _compare(remote, local) > 0;
+  }
+
+  // 语义化版本比较 1.0.1 vs 1.0.0
+  int _compare(String v1, String v2) {
+    final a = v1.split('.').map(int.tryParse).whereType<int>().toList();
+    final b = v2.split('.').map(int.tryParse).whereType<int>().toList();
+    for (int i = 0; i < a.length || i < b.length; i++) {
+      final x = i < a.length ? a[i] : 0;
+      final y = i < b.length ? b[i] : 0;
+      if (x != y) return x.compareTo(y);
+    }
+    return 0;
+  }
+
+  // 找到 APK 下载地址
+  String? getApkUrl(GithubRelease release) {
+    for (final asset in release.assets) {
+      if (asset.name.toLowerCase().endsWith('.apk')) {
+        return asset.downloadUrl;
+      }
+    }
+    return null;
+  }
+}
+--------------------------------------------------------
+
+
+========================================================
+五、更新弹窗 UI
+========================================================
+
+新建 lib/update/update_dialog.dart：
+
+--------------------------------------------------------
+import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'update_model.dart';
+import 'update_manager.dart';
+
+class UpdateDialog extends StatelessWidget {
+  final GithubRelease release;
+  final VoidCallback? onDownload;
+
+  const UpdateDialog({super.key, required this.release, this.onDownload});
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text('发现新版本 ${release.tagName}'),
+      content: SingleChildScrollView(
+        child: Text(release.body.isEmpty ? '发现新版本，是否更新？' : release.body),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('稍后'),
+        ),
+        ElevatedButton(
+          onPressed: () {
+            Navigator.pop(context);
+            onDownload?.call();
+          },
+          child: const Text('立即更新'),
+        ),
+      ],
+    );
+  }
+
+  // 便捷调用：检测并弹窗
+  static Future<void> checkAndShow(
+    BuildContext context, {
+    required Function(GithubRelease) onDownload,
+  }) async {
+    final manager = UpdateManager();
+    final release = await manager.fetchLatest();
+    if (release == null) return;
+    final need = await manager.isNeedUpdate(release);
+    if (!need) return;
+    if (!context.mounted) return;
+    showDialog(
+      context: context,
+      builder: (_) => UpdateDialog(
+        release: release,
+        onDownload: () => onDownload(release),
+      ),
+    );
+  }
+}
+--------------------------------------------------------
+
+
+========================================================
+六、下载与安装（Android）
+========================================================
+
+方案 A：用 install_plugin（简单，推荐快速集成）
+
+下载并安装：
+--------------------------------------------------------
+import 'package:install_plugin/install_plugin.dart';
+import 'package:permission_handler/permission_handler.dart';
+
+Future<void> downloadAndInstall(String apkUrl) async {
+  // Android 8+ 需要安装未知来源权限
+  if (await Permission.requestInstallPackages.isDenied) {
+    await Permission.requestInstallPackages.request();
+  }
+  // install_plugin 会调起系统下载并安装
+  await InstallPlugin.installApk(apkUrl, 'your_app_file_provider');
+}
+--------------------------------------------------------
+
+方案 B：自己下载 + FileProvider 安装（可控，推荐正式项目）
+
+1) 用 dio 下载到应用缓存目录：
+--------------------------------------------------------
+import 'package:dio/dio.dart';
+import 'package:path_provider/path_provider.dart';
+import 'dart:io';
+
+Future<String> downloadApk(String url, Function(int, int)? onProgress) async {
+  final dir = await getExternalStorageDirectory();
+  final savePath = '${dir!.path}/app-update.apk';
+  await Dio().download(
+    url,
+    savePath,
+    onReceiveProgress: onProgress,
+  );
+  return savePath;
+}
+--------------------------------------------------------
+
+2) 用原生 MethodChannel 或 install_plugin 安装：
+--------------------------------------------------------
+await InstallPlugin.install(apkPath);
+--------------------------------------------------------
+
+显示下载进度可用 DownloadDialog（LinearProgressIndicator）。
+
+
+========================================================
+七、iOS 处理
+========================================================
+
+iOS 无法自动下载安装 IPA。只能：
+- 检测到新版本后，跳转 App Store
+
+--------------------------------------------------------
+Future<void> openAppStore() async {
+  const url = 'https://apps.apple.com/app/idYOUR_APP_ID';
+  await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+}
+--------------------------------------------------------
+
+建议：检测更新时区分平台
+--------------------------------------------------------
+import 'dart:io' show Platform;
+
+if (Platform.isAndroid) {
+  // 下载 APK 安装
+} else if (Platform.isIOS) {
+  // 跳转 App Store
+}
+--------------------------------------------------------
+
+
+========================================================
+八、权限与平台配置
+========================================================
+
+【Android】 android/app/src/main/AndroidManifest.xml
+
+<manifest ...>
+    <!-- 安装未知来源 APK -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+    <application ...>
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="your_app_file_provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>
+
+新建 android/app/src/main/res/xml/file_paths.xml：
+--------------------------------------------------------
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path name="external_files" path="." />
+    <cache-path name="cache" path="." />
+    <files-path name="files" path="." />
+</paths>
+--------------------------------------------------------
+
+targetSdkVersion 33+ 注意存储权限用 MANAGE_EXTERNAL_STORAGE
+或直接用缓存目录(getTemporaryDirectory)避免存储权限。
+
+【iOS】 ios/Runner/Info.plist（仅跳商店，一般无需额外配置）
+
+
+========================================================
+九、完整集成示例
+========================================================
+
+在首页或“设置页”调用：
+
+--------------------------------------------------------
+import 'package:flutter/material.dart';
+import 'update/update_dialog.dart';
+import 'update/update_manager.dart';
+import 'dart:io' show Platform;
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  void _handleDownload(GithubRelease release) async {
+    final manager = UpdateManager();
+    if (Platform.isIOS) {
+      await launchUrl(
+        Uri.parse('https://apps.apple.com/app/idYOUR_APP_ID'),
+        mode: LaunchMode.externalApplication,
+      );
+      return;
+    }
+    // Android
+    final apkUrl = manager.getApkUrl(release);
+    if (apkUrl != null) {
+      await downloadAndInstall(apkUrl); // 见第六节
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('首页')),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () {
+            UpdateDialog.checkAndShow(
+              context,
+              onDownload: _handleDownload,
+            );
+          },
+          child: const Text('检查更新'),
+        ),
+      ),
+    );
+  }
+}
+--------------------------------------------------------
+
+也可在 initState 里自动检查（建议延迟 2 秒，避免影响启动）。
+
+
+========================================================
+十、更新策略建议
+========================================================
+
+1. 手动检查为主（设置页放“检查更新”按钮）
+2. 自动检查可选（启动时静默检测，有新版才提示）
+3. 提供“忽略此版本”：用 shared_preferences 存忽略的 tag
+4. 强制更新：在 Release body 里约定标记，如 [force]
+   解析到 [force] 则弹窗不可取消
+5. 仅在 Wi-Fi 下自动下载（省流量）
+6. 校验 APK：可对比 assets 的 size 或额外放 sha256 校验
+7. 国内网络：GitHub 下载可能慢，可换 CDN 或国内镜像
+
+
+========================================================
+十一、常见问题
+========================================================
+
+Q1: 请求 GitHub API 返回 403？
+A: 触发限流(60次/时)。加请求间隔、缓存结果、或减少检测频率。
+   也可加 GitHub Token（注意别硬编码泄露）。
+
+Q2: Android 下载完无法安装？
+A: 检查 REQUEST_INSTALL_PACKAGES 权限、FileProvider 配置、
+   authorities 与代码一致、Android 8+ 未知来源开关。
+
+Q3: tag_name 带 v 前缀对比出错？
+A: 对比前统一 replaceFirst('v','')。
+
+Q4: APK 文件名变了找不到？
+A: getApkUrl 遍历 assets 找 .apk 结尾，不依赖固定名。
+
+Q5: iOS 能像 Android 一样更新吗？
+A: 不能。iOS 只能跳 App Store / TestFlight。
+
+Q6: 私有仓库怎么访问？
+A: 需要 Personal Access Token，放请求头 Authorization。
+   但 Token 放客户端有泄露风险，私有库建议加一层代理。
+
+========================================================
+  结束。按此文档逐步实现即可完成 Flutter + GitHub 更新。
+========================================================

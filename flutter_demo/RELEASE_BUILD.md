@@ -40,7 +40,10 @@ dart run tool/encrypt_assets.dart
 ```
 
 成功的标志：逐文件打印加密结果、最后输出「回读验证通过」并重新生成
-`lib/data/asset_keys.dart`。每次运行都会重新随机生成密钥，属正常现象。
+`lib/data/asset_keys.dart`。脚本会**复用已有密钥**（仅重新生成 manifest），
+保证热更新下发的密文能被已安装的旧版本 APK 解密；首次运行才会生成新密钥。
+切勿删除或手动改写 `asset_keys.dart`，密钥一变所有旧 APK 全部解密失败，
+热更新体系失效（详见 UPDATE_WORKFLOW.md 第 2.3 节）。
 
 ### 4. 打包
 
@@ -70,6 +73,31 @@ unzip -l $A | grep -c "assets/enc/.*\.bin"
 ```
 
 装到手机确认能正常启动、数据完整后即为可上架版本。
+
+### 6. 发布数据更新（启用热更新后必做）
+
+加密脚本同时会在 `release/` 目录生成热更新发布产物：
+`release/remote-manifest.json`（数据版本号 + 各密文 SHA256）与 `release/enc/*.bin`。
+把这两项上传到 GitHub 数据仓库根目录，用户端下次启动即自动获取：
+
+```
+数据仓库/
+  remote-manifest.json
+  enc/*.bin
+```
+
+不改这一步的话，加密只是更新了 APK 内置数据，已装用户收不到热更新。
+仓库地址已配置为 `https://github.com/Anights/Turbulent-times`
+（数据热更新读取 **ceshi 分支**，见 `lib/data/update_service.dart`）。
+
+### 7. 发布 App 整包更新（可选）
+
+1. 改 `pubspec.yaml` 的 `version:`（versionName+versionCode，versionCode 必须递增）；
+2. 打 release 包（本节流程）；
+3. GitHub Releases 打 tag（`v1.0.0` 格式，与 versionName 一致）、
+   写更新日志（正文中写 `[force]` 可强制更新）、上传 APK、Publish。
+   用户端在主页「检查App更新」检测（`lib/update/update_manager.dart`
+   已指向 `Anights/Turbulent-times`）。
 
 ## 新增 JSON 文件
 

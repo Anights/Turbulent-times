@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:cryptography/cryptography.dart';
@@ -12,6 +13,12 @@ import 'asset_keys.dart';
 const _secret = '$s0$s1';
 
 final _algo = AesGcm.with256bits();
+
+/// 热更新数据缓存目录；由 DataUpdateService 初始化，
+/// 非空且存在对应文件时优先于打包资产。
+/// 缓存文件不解 HMAC 清单，直接用内置密钥解密：
+/// AES-GCM 自带完整性认证，解密失败则回退打包资产。
+String? encCacheDir;
 
 Uint8List _xor(Uint8List a, Uint8List b) {
   final out = Uint8List(a.length);
@@ -78,6 +85,11 @@ Future<Map<String, String>?> loadManifest() async {
 /// 返回 null 表示文件缺失、清单被篡改或该文件不在清单中（完整性校验失败）。
 Future<String?> loadEncryptedAsset(String name) async {
   try {
+    final dir = encCacheDir;
+    if (dir != null) {
+      final cached = await _tryDecryptCached(dir, name);
+      if (cached != null) return cached;
+    }
     final manifest = await loadManifest();
     if (manifest == null) return null;
     final bin = (await rootBundle.load('assets/enc/$name.bin'))
@@ -97,3 +109,15 @@ Future<String?> loadEncryptedAsset(String name) async {
 
 String _hex(List<int> bytes) =>
     bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+
+Future<String?> _tryDecryptCached(String dir, String name) async {
+  try {
+    final f = File('$dir/$name.bin');
+    if (!f.existsSync()) return null;
+    final key = await _deriveKey();
+    final clear = await _decrypt(key, f.readAsBytesSync());
+    return utf8.decode(clear);
+  } catch (_) {
+    return null;
+  }
+}

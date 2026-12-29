@@ -42,6 +42,7 @@ void main() {
       characters: data.characters,
       skills: data.skills,
       entries: data.entries,
+      chaosTasks: data.chaosTasks,
       changelogs: data.changelogs,
       avoidGuide: data.avoidGuide,
       formulas: data.formulas,

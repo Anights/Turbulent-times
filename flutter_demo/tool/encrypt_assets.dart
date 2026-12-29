@@ -12,6 +12,11 @@ import 'package:cryptography/cryptography.dart';
 /// manifest.bin：同样格式，内容为 {文件名: HMAC-SHA256(密文)} 的 JSON，
 /// 其整体 HMAC 以常量形式写入 asset_keys.dart，运行时比对，防止整个清单被替换。
 /// 数据密钥在代码中拆为三段，与代码内字符串混合 SHA-256 派生，不出现明文密钥。
+///
+/// 密钥复用：若 lib/data/asset_keys.dart 已存在则沿用其中的 k0/k1/k2，
+/// 保证热更新下发的密文能被已安装的旧版本 APK 解密；仅在首次运行时生成新密钥。
+/// 同时生成 release/remote-manifest.json（数据版本号 + 各密文 SHA256），
+/// 与 enc/*.bin 一起上传到 GitHub 数据仓库供 App 热更新比对下载。
 
 const sourceDir = 'assets/data';
 const targetDir = 'assets/enc';
@@ -110,6 +115,13 @@ Future<void> main() async {
   final p0 = _randomBytes(32);
   final p1 = _randomBytes(32);
   final p2 = _randomBytes(32);
+  final reused = _loadExistingKeys();
+  if (reused != null) {
+    p0.setAll(0, reused.$1);
+    p1.setAll(0, reused.$2);
+    p2.setAll(0, reused.$3);
+    stdout.writeln('沿用已有密钥（保证旧版本 APK 可解密热更新数据）');
+  }
   final key = await _deriveKey(p0, p1, p2, _secret);
   final kAsset = await _hmacKey(key, 'asset-mac');
   final kManifest = await _hmacKey(key, 'manifest-mac');
@@ -175,5 +187,65 @@ const manifestHmacHex = '$manifestHmac';
 ''';
   File(keysFile).writeAsStringSync(code);
   stdout.writeln('生成 $keysFile');
+
+  await _writeRemoteManifest(files, targetDir);
   stdout.writeln('共 ${files.length} 个文件，密钥与清单 HMAC 已写入代码');
+}
+
+/// 从已有 asset_keys.dart 中解析 k0/k1/k2，不存在或解析失败返回 null。
+(List<int>, List<int>, List<int>)? _loadExistingKeys() {
+  final f = File(keysFile);
+  if (!f.existsSync()) return null;
+  final src = f.readAsStringSync();
+  List<int>? pick(String name) {
+    final prefix = '$name = <int>[';
+    final start = src.indexOf(prefix);
+    if (start < 0) return null;
+    final end = src.indexOf('];', start);
+    if (end < 0) return null;
+    final nums = src
+        .substring(start + prefix.length, end)
+        .split(',')
+        .map((e) => int.tryParse(e.trim()))
+        .toList();
+    if (nums.any((n) => n == null)) return null;
+    return nums.cast<int>();
+  }
+
+  final a = pick('k0');
+  final b = pick('k1');
+  final c = pick('k2');
+  if (a == null || b == null || c == null) return null;
+  return (a, b, c);
+}
+
+/// 生成 release/remote-manifest.json 与 release/enc/*.bin，
+/// 内容整体上传到 GitHub 数据仓库根目录。
+Future<void> _writeRemoteManifest(List<File> files, String encDir) async {
+  final prev = File('release/remote-manifest.json');
+  var version = 1;
+  if (prev.existsSync()) {
+    try {
+      version = (jsonDecode(prev.readAsStringSync()) as Map)['version'] as int;
+    } catch (_) {
+      version = 1;
+    }
+  }
+  final remote = Directory('release/enc');
+  if (remote.existsSync()) remote.deleteSync(recursive: true);
+  remote.createSync(recursive: true);
+  final hashes = <String, String>{};
+  for (final f in files) {
+    final name = f.uri.pathSegments.last;
+    final src = File('$encDir/$name.bin');
+    final bytes = src.readAsBytesSync();
+    File('release/enc/$name.bin').writeAsBytesSync(bytes);
+    hashes[name] = _hex(await Sha256().hash(bytes).then((d) => d.bytes));
+  }
+  final out = {
+    'version': version + 1,
+    'files': hashes,
+  };
+  prev.writeAsStringSync(const JsonEncoder.withIndent('  ').convert(out));
+  stdout.writeln('生成 ${prev.path}（数据版本 ${version + 1}）');
 }

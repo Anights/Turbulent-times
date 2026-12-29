@@ -5,6 +5,8 @@ import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 
 import '../data/app_data.dart';
 import '../data/titles_store.dart';
+import '../data/update_service.dart';
+import '../update/update_dialog.dart';
 import 'data_error_page.dart';
 import 'avoid_guide_page.dart';
 import 'favorites_page.dart';
@@ -35,12 +37,14 @@ class _HomePageState extends State<HomePage> {
       _checking = true;
       _syncStatus = '检查中…';
     });
-    await Future<void>.delayed(const Duration(milliseconds: 1200));
+    final (updated, message) = await DataUpdateService.checkAndApply();
     if (!mounted) return;
     setState(() {
       _checking = false;
-      _syncStatus = '数据已是最新';
+      _syncStatus = updated ? '数据已更新' : '数据已是最新';
     });
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -239,9 +243,8 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ),
                     ),
-                    if (false) ...[
-                      const SizedBox(width: 12),
-                      OutlinedButton(
+                    const SizedBox(width: 12),
+                    OutlinedButton(
                       onPressed: _checking ? null : _checkUpdate,
                       style: OutlinedButton.styleFrom(
                         foregroundColor: primary,
@@ -261,7 +264,27 @@ class _HomePageState extends State<HomePage> {
                         style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
                       ),
                     ),
-                    ],
+                    const SizedBox(width: 8),
+                    OutlinedButton(
+                      onPressed: () => checkAndShowUpdate(context, manual: true),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: primary,
+                        side: const BorderSide(color: primary, width: 1.2),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 8,
+                        ),
+                        minimumSize: const Size(0, 0),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      child: const Text(
+                        '检查App更新',
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 6),
@@ -273,11 +296,10 @@ class _HomePageState extends State<HomePage> {
                         style: const TextStyle(fontSize: 13, color: sub),
                       ),
                     ),
-                    if (false)
-                      Text(
-                        _syncStatus,
-                        style: const TextStyle(fontSize: 13, color: sub),
-                      ),
+                    Text(
+                      _syncStatus,
+                      style: const TextStyle(fontSize: 13, color: sub),
+                    ),
                   ],
                 ),
               ],

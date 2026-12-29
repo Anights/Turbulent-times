@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'dart:async';
 
 import 'data/app_data.dart';
 import 'data/favorites.dart';
 import 'data/titles_store.dart';
+import 'data/update_service.dart';
 import 'data/collection_store.dart';
 import 'pages/compendium_page.dart';
 
@@ -45,6 +47,9 @@ class _RootLoaderState extends State<RootLoader> {
   void initState() {
     super.initState();
     _future = _load();
+    // 启动后延迟静默检查数据更新，下载结果在下次启动生效
+    unawaited(Future<void>.delayed(const Duration(seconds: 3))
+        .then((_) => DataUpdateService.silentInit()));
   }
 
   Future<(AppData, FavoritesStore, TitlesStore, CollectionStore)>

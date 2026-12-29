@@ -1,0 +1,24 @@
+{
+  "version": 8,
+  "files": {
+    "avoid_guide.json": "0f740c45a6fad5f91fdf93c422631cd3a40dee008b48efad6b43b0ae670bb856",
+    "changelogs.json": "41e787978354d72577adaf213dcc706ce37d3818216b10456a3fcaf08dffb8a8",
+    "chaos_tasks.json": "2fcffc0fd772544df8661ddef7d5acdb526292230edd279c1c2ccbcb7c4935e1",
+    "characters.json": "5e19cd263219bde62952a8c5d66c1d62081201664ae21c1b6e4c23115c29a550",
+    "crafts.json": "953f8309461f89fa81cdc6cce372c35975ec976172de1b7f1e99e146a0e05b36",
+    "dungeon_drops.json": "e3d05f8d232901ae21d3736ca2625e0542b8b184414ea0e3a2223bddcf96ae3a",
+    "entries.json": "98bc54c3c50d1635035559be81010b002edf7fdfbd487657b76fb2f7e891911f",
+    "equipment.json": "eb2d6c69632b05af27992c5e025b0e17a1a8fb26f663105365a1b87afec5444d",
+    "filters.json": "5bcb7a66a35218e06475f910001248d276de6a6d68819f8e37db81ae9231afea",
+    "guides.json": "5cdcf68aa846aab623b300cf3f372eece106456b6768b3075a87ac5496f16e1a",
+    "intro.json": "8d42fb78b84cc36043984fef86c33ceeb104af5017d63cdc48a786de9ccae8cd",
+    "map_entries.json": "b34a3269d76fb7002c5b9d82f5a4fcc1f322ff0e0556cfc3cff25887b7b6a21e",
+    "meta.json": "cf7ab0930b67e8bb92ea6132d6480fcfee2ca3a9278128f2725c8761138dde68",
+    "neigong.json": "a8d3052979e9b6cfda67f5a9b7aecaafe30e9691b0f4e0577f021ecf39531f80",
+    "pills.json": "49597ea1591cccec5731d15240ba7356a264efd23aa505d37691a8cc9a3541fe",
+    "recipes.json": "92af24c62a003ddddb496e53d023c9097ec793de815af768235ba2cd95b96abb",
+    "skills.json": "6eb345f11157ca3b63dfe9ffe3a5fcf7a0ae12d92ef283752b97814887f07029",
+    "talents.json": "7924cc8719047a7f3d602567f4a967c956a04ffee007835a9ae9b7bc8ff62799",
+    "titles.json": "965893666943284ab0e8ae8b94b6f2c3a66e168b902f3f3ffb0158f989bd8b68"
+  }
+}
